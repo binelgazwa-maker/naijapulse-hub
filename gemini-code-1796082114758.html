@@ -1,0 +1,3745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="description" content="NaijaPulse Hub — 12 free offline-ready Nigerian student & side-hustle tools: Data Planner, Exam Countdown, CGPA Calculator, POS Fee Calc, WhatsApp Link & Status Flyer Maker, Receipts & Daily Quiz." />
+  <title>NaijaPulse Hub — Smart Tools, Guides &amp; Side-Hustle Starter for Nigeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receiptPrintableArea,
+      #receiptPrintableArea * {
+        visibility: visible !important;
+      }
+      #receiptPrintableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-brand-100 selection:text-brand-900">
+  <!-- Top Announcement Strip -->
+  <div class="bg-brand-900 text-brand-50 text-xs sm:text-sm py-2 px-3 text-center">
+    <div class="max-w-6xl mx-auto flex items-center justify-center gap-3">
+      <p class="truncate">
+        Built for Nigerian students &amp; entrepreneurs · 12 free low-data tools
+      </p>
+      <button
+        type="button"
+        data-share-tool="NaijaPulse Hub — 12 free tools: Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Fee Calc, Flyer Maker & Daily Quiz"
+        class="share-hub-btn shrink-0 inline-flex items-center gap-1 rounded-full bg-brand-700 hover:bg-brand-600 text-white text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 transition-colors"
+      >
+        Share Hub
+      </button>
+    </div>
+  </div>
+
+  <!-- Responsive Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 focus:outline-none focus:ring-2 focus:ring-brand-600 rounded-lg p-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-700 text-white font-bold text-base shrink-0">
+            NP
+          </span>
+          <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 truncate">
+            NaijaPulse <span class="text-brand-700">Hub</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-3.5 text-sm font-medium text-slate-700">
+          <a href="#tools-hub" class="hover:text-brand-700 transition-colors py-2">All 12 Tools</a>
+          <a href="#data-planner" class="hover:text-brand-700 transition-colors py-2">Data Calc</a>
+          <a href="#exam-countdown" class="hover:text-brand-700 transition-colors py-2">Exam Timer</a>
+          <a href="#word-blitz" class="hover:text-brand-700 transition-colors py-2">Word Blitz</a>
+          <a href="#cgpa-tool" class="hover:text-brand-700 transition-colors py-2">CGPA Calc</a>
+          <a href="#flyer-tool" class="hover:text-brand-700 transition-colors py-2">Status Flyer</a>
+          <a href="#daily-quiz" class="hover:text-brand-700 transition-colors py-2">Daily Quiz</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-share-tool="Check out NaijaPulse Hub! 12 free tools for Nigerian students & hustlers — Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Calc & Flyer Maker:"
+            class="share-hub-btn hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold px-4 py-2.5 transition-colors"
+          >
+            Share on WhatsApp
+          </button>
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="lg:hidden inline-flex items-center justify-center p-3 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-600"
+          >
+            <svg id="menuOpenIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuCloseIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="lg:hidden hidden border-t border-slate-200 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
+        <a href="#calculator" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          1. Naira Profit &amp; Capital Calculator
+        </a>
+        <a href="#pos-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          2. POS &amp; Transfer Fee / Profit Calculator
+        </a>
+        <a href="#budget-splitter" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          3. 50/30/20 Naira Allowance &amp; Hustle Splitter
+        </a>
+        <a href="#whatsapp-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          4. WhatsApp Sales Link &amp; Message Maker
+        </a>
+        <a href="#flyer-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          5. WhatsApp Status Flyer &amp; Promo Card Maker (PNG)
+        </a>
+        <a href="#invoice-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          6. Instant Naira Receipt &amp; Invoice Maker
+        </a>
+        <a href="#cgpa-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          7. Nigerian University &amp; Poly CGPA Calculator (5.0 / 4.0)
+        </a>
+        <a href="#daily-quiz" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          8. Daily Nigerian Trivia &amp; Hustle Quiz
+        </a>
+        <a href="#focus-timer" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          9. 25-Min Study &amp; Hustle Focus Timer
+        </a>
+        <a href="#data-planner" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          10. Data &amp; Airtime Cost + Bundle Planner
+        </a>
+        <a href="#exam-countdown" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          11. Exam Countdown &amp; Study Target Tracker
+        </a>
+        <a href="#word-blitz" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          12. Naija Street &amp; Hustle Word/Logic Blitz (60s)
+        </a>
+        <div class="pt-2">
+          <button
+            type="button"
+            data-share-tool="Check out NaijaPulse Hub! 12 free tools for Nigerian students & hustlers — Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Calc & Daily Quiz:"
+            class="share-hub-btn mobile-nav-link block w-full text-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-3 text-base"
+          >
+            Share Hub on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-200 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-brand-800">
+              <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+              12 Free Daily Tools · Zero Heavy Images · Saves Offline
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Everyday smart tools for Nigerian students &amp; phone hustlers.
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              Plan data bundles &amp; remaining GB, count down to exams with daily syllabus targets, play the 60-second Naija Word/Logic Blitz, calculate your CGPA, check POS charges, make Status flyers, and issue receipts—all on one fast mobile page.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="#data-planner" class="inline-flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-6 py-3.5 text-base transition-colors shadow-sm">
+                Plan Data Bundle
+              </a>
+              <a href="#exam-countdown" class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 text-base transition-colors">
+                Track Exam Countdown
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-left">
+              <div>
+                <p class="text-lg sm:text-xl font-bold text-slate-900">12-in-1</p>
+                <p class="text-xs sm:text-sm text-slate-500">Tools, study &amp; games</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-bold text-slate-900">₦0</p>
+                <p class="text-xs sm:text-sm text-slate-500">Free offline-ready storage</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-bold text-slate-900">3G/4G</p>
+                <p class="text-xs sm:text-sm text-slate-500">Instant mobile load</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 shadow-md border border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider font-semibold text-brand-300">Quick Tool Jump</span>
+                <span id="heroStreakBadge" class="rounded-lg bg-brand-800/80 text-brand-200 text-xs font-medium px-2.5 py-1">Quiz Streak: 0 days</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold">Most Popular Tools Right Now</h2>
+              <div class="space-y-2 text-sm">
+                <a href="#data-planner" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">NEW ·</strong> Data &amp; Airtime Bundle Planner</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#exam-countdown" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">NEW ·</strong> Exam Countdown &amp; Syllabus Tracker</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#word-blitz" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">NEW ·</strong> Naija Street &amp; Hustle Word/Logic Blitz</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#cgpa-tool" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">TOP ·</strong> University &amp; Poly CGPA Calc</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#pos-tool" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">TOP ·</strong> POS Fee Calc &amp; Status Flyer</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+              </div>
+              <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Saves data plan, exams &amp; high scores</span>
+                <button
+                  type="button"
+                  data-share-tool="Use NaijaPulse Hub free on your phone — Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Fee Calc & Daily Quiz:"
+                  class="share-hub-btn text-brand-300 hover:text-brand-200 font-semibold"
+                >
+                  Invite a friend &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement Slot 1: Native Banner (83a732a58ebca8db32fe68f34e5d9487) -->
+    <section aria-label="Sponsored or Ad Slot" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div class="rounded-2xl bg-white border border-dashed border-slate-300 p-4 text-center">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Advertisement</p>
+        <div id="topAdSlot" class="text-xs sm:text-sm text-slate-600">
+          <div id="container-83a732a58ebca8db32fe68f34e5d9487"></div>
+          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/83a732a58ebca8db32fe68f34e5d9487"></script>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Pills & Backup/Restore Bar -->
+    <section id="tools-hub" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Filter Tools by Category</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Tap a category pill below to show only the tools you need right now.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="visibleToolsCountBadge" class="rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold px-3 py-1">
+              Showing All 12 Tools
+            </span>
+            <button
+              id="exportWorkspaceBtn"
+              type="button"
+              class="rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-1 transition-colors"
+            >
+              Backup Data
+            </button>
+            <label
+              for="importWorkspaceInput"
+              class="cursor-pointer rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-1 transition-colors"
+            >
+              Restore Data
+              <input id="importWorkspaceInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div role="tablist" aria-label="Tool categories" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            data-filter-cat="all"
+            aria-pressed="true"
+            class="tool-filter-pill shrink-0 rounded-xl bg-brand-700 text-white font-semibold px-4 py-2.5 text-xs sm:text-sm transition-colors"
+          >
+            All Tools (12)
+          </button>
+          <button
+            type="button"
+            data-filter-cat="hustle"
+            aria-pressed="false"
+            class="tool-filter-pill shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-4 py-2.5 text-xs sm:text-sm transition-colors"
+          >
+            Hustle &amp; Money (4)
+          </button>
+          <button
+            type="button"
+            data-filter-cat="student"
+            aria-pressed="false"
+            class="tool-filter-pill shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-4 py-2.5 text-xs sm:text-sm transition-colors"
+          >
+            Student &amp; Exam (4)
+          </button>
+          <button
+            type="button"
+            data-filter-cat="whatsapp"
+            aria-pressed="false"
+            class="tool-filter-pill shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-4 py-2.5 text-xs sm:text-sm transition-colors"
+          >
+            WhatsApp Growth (3)
+          </button>
+          <button
+            type="button"
+            data-filter-cat="data_study_fun"
+            aria-pressed="false"
+            class="tool-filter-pill shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-4 py-2.5 text-xs sm:text-sm transition-colors"
+          >
+            Data, Study &amp; Fun (3)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 1: Naira Profit & Capital Reinvestment Calculator -->
+    <section id="calculator" data-tool-cats="hustle" class="tool-section bg-white border-y border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 01 · Hustle &amp; Money</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Naira Side-Hustle Profit &amp; Reinvestment Calculator
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Enter your item or service numbers in Naira to see your profit per sale, estimated total profit, and suggested capital reinvestment.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-share-tool="Check out this free Naira Side-Hustle Profit & Restock Calculator on NaijaPulse Hub:"
+            class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Tool on WhatsApp
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <form id="profitForm" class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="costPrice" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Cost per Item / Unit (₦)
+                </label>
+                <input
+                  id="costPrice"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="2500"
+                  required
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+
+              <div>
+                <label for="sellingPrice" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Selling Price per Unit (₦)
+                </label>
+                <input
+                  id="sellingPrice"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="3500"
+                  required
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="unitsSold" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Estimated Units Sold
+                </label>
+                <input
+                  id="unitsSold"
+                  type="number"
+                  min="1"
+                  step="1"
+                  value="15"
+                  required
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+
+              <div>
+                <label for="extraExpenses" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Total Extra Costs — Data/Delivery (₦)
+                </label>
+                <input
+                  id="extraExpenses"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="1500"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button
+                type="submit"
+                class="flex-1 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-3.5 text-base transition-colors"
+              >
+                Calculate Net Profit
+              </button>
+              <button
+                id="resetCalcBtn"
+                type="button"
+                class="rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-5 py-3.5 text-base transition-colors"
+              >
+                Reset
+              </button>
+            </div>
+
+            <div id="calcFeedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+          </form>
+
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 class="text-base sm:text-lg font-bold">Estimated Breakdown</h3>
+              <span id="marginBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">
+                28.6% gross margin
+              </span>
+            </div>
+
+            <dl class="space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Gross Profit per Unit</dt>
+                <dd id="unitProfitOut" class="font-bold text-base text-white">₦1,000</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Total Sales Revenue</dt>
+                <dd id="revenueOut" class="font-semibold text-slate-200">₦52,500</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Product Cost + Extra Costs</dt>
+                <dd id="totalCostOut" class="font-semibold text-slate-200">₦39,000</dd>
+              </div>
+              <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                <dt class="text-brand-300 font-semibold">Estimated Net Profit</dt>
+                <dd id="netProfitOut" class="font-extrabold text-xl text-brand-300">₦13,500</dd>
+              </div>
+            </dl>
+
+            <div class="rounded-xl bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <strong class="text-white">Capital Tip:</strong> Keep <span id="reinvestOut" class="font-bold text-brand-300">₦37,500</span> reserved to restock your next batch before spending net profit.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 02: POS & Transfer Fee / Agent Profit Calculator (Nigeria) -->
+    <section id="pos-tool" data-tool-cats="hustle" class="tool-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 02 · Hustle &amp; Money</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            POS &amp; Transfer Fee / Agent Profit Calculator (Nigeria)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Check fair POS withdrawal/transfer charges as a customer, or calculate your true daily net commission as a Nigerian POS agent after aggregator charges.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-share-tool="Check Nigerian POS withdrawal charges and calculate POS agent daily profit on NaijaPulse Hub:"
+          class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+        >
+          Share POS Calc
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Quick Tap Transaction Amount</span>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <button type="button" data-pos-preset="2000" class="pos-preset-btn rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 py-2 text-xs sm:text-sm font-bold text-slate-800 transition-colors">₦2,000</button>
+              <button type="button" data-pos-preset="5000" class="pos-preset-btn rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 py-2 text-xs sm:text-sm font-bold text-slate-800 transition-colors">₦5,000</button>
+              <button type="button" data-pos-preset="10000" class="pos-preset-btn rounded-xl border border-brand-600 bg-brand-50 py-2 text-xs sm:text-sm font-bold text-brand-900 transition-colors">₦10,000</button>
+              <button type="button" data-pos-preset="20000" class="pos-preset-btn rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 py-2 text-xs sm:text-sm font-bold text-slate-800 transition-colors">₦20,000</button>
+              <button type="button" data-pos-preset="50000" class="pos-preset-btn rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 py-2 text-xs sm:text-sm font-bold text-slate-800 transition-colors">₦50,000</button>
+              <button type="button" data-pos-preset="100000" class="pos-preset-btn rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50 py-2 text-xs sm:text-sm font-bold text-slate-800 transition-colors">₦100,000</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="posAmountInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Transaction Amount (₦)
+              </label>
+              <input
+                id="posAmountInput"
+                type="number"
+                min="100"
+                step="any"
+                value="10000"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+            </div>
+
+            <div>
+              <label for="posTxTypeSelect" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Transaction Type
+              </label>
+              <select
+                id="posTxTypeSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              >
+                <option value="withdrawal">Cash Withdrawal (Card / Transfer)</option>
+                <option value="transfer">Bank Transfer / Deposit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="posCustomerChargeInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Customer POS Fee Charged (₦)
+              </label>
+              <input
+                id="posCustomerChargeInput"
+                type="number"
+                min="0"
+                step="any"
+                value="200"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+              <p id="posSuggestedTierNote" class="text-xs text-brand-700 font-medium mt-1">Standard street tier: ₦200</p>
+            </div>
+
+            <div>
+              <label for="posDailyCountInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Similar Transactions per Day
+              </label>
+              <input
+                id="posDailyCountInput"
+                type="number"
+                min="1"
+                step="1"
+                value="25"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+              <p class="text-xs text-slate-500 mt-1">Used to project daily &amp; monthly agent earnings.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base sm:text-lg font-bold">Fee &amp; Agent Profit Summary</h3>
+            <span id="posEffectiveRateBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">
+              2.0% fee
+            </span>
+          </div>
+
+          <dl class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-slate-400">Total Customer Pays (Amount + Fee)</dt>
+              <dd id="posTotalCustomerOut" class="font-bold text-base text-white">₦10,200</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-slate-400">Est. Terminal / Bank Charge (~0.5% cap ₦100)</dt>
+              <dd id="posBankFeeOut" class="font-semibold text-amber-300">-₦50</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-slate-400">Net Agent Profit per Transaction</dt>
+              <dd id="posNetPerTxOut" class="font-bold text-base text-brand-300">₦150</dd>
+            </div>
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+              <dt class="text-brand-300 font-semibold">Projected Daily Agent Profit</dt>
+              <dd id="posDailyProfitOut" class="font-extrabold text-xl text-brand-300">₦3,750</dd>
+            </div>
+          </dl>
+
+          <div class="rounded-xl bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">26-Day Monthly Projection:</strong> <span id="posMonthlyProfitOut" class="font-bold text-brand-300">₦97,500</span> net after terminal fees (before shop rent/paper rolls).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement Slot 2: 160x300 Skyscraper Banner (5f001c92e4aac197ada2b4cd5b8a91b5) -->
+    <section aria-label="Sponsored Banner" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+      <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col items-center justify-center">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-2">Advertisement</p>
+        <div id="banner160x300Slot" class="min-h-[300px] min-w-[160px] flex items-center justify-center">
+          <script>
+            atOptions = {
+              'key' : '5f001c92e4aac197ada2b4cd5b8a91b5',
+              'format' : 'iframe',
+              'height' : 300,
+              'width' : 160,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bicea.org/22/5f001c92e4aac197ada2b4cd5b8a91b5"></script>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 03: 50/30/20 Naira Allowance & Hustle Splitter -->
+    <section id="budget-splitter" data-tool-cats="hustle student" class="tool-section bg-white border-y border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 03 · Student &amp; Hustle Finance</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              50/30/20 Naira Allowance &amp; Hustle Income Splitter
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Split your student allowance, salary, or weekly hustle profit into Essentials (Food/Transport/Data), Savings/Capital Reserve, and Personal Flex—saved right on your phone.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-share-tool="Plan your student allowance or weekly hustle money smartly with the 50/30/20 Naira Splitter on NaijaPulse Hub:"
+            class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Money Splitter
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="budgetIncomeInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Allowance / Income Amount (₦)
+                </label>
+                <input
+                  id="budgetIncomeInput"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="30000"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+
+              <div>
+                <label for="budgetPeriodSelect" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Budget Period
+                </label>
+                <select
+                  id="budgetPeriodSelect"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                >
+                  <option value="7">Weekly (7 Days)</option>
+                  <option value="14">Bi-Weekly (14 Days)</option>
+                  <option value="30" selected>Monthly (30 Days)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-800">Customize Split Ratios (%)</span>
+                <span id="budgetRatioTotalBadge" class="text-xs font-bold text-brand-700">Total: 100%</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label for="pctEssentialsInput" class="block text-xs font-semibold text-slate-600 mb-1">Essentials %</label>
+                  <input id="pctEssentialsInput" type="number" min="0" max="100" value="50" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                </div>
+                <div>
+                  <label for="pctSavingsInput" class="block text-xs font-semibold text-slate-600 mb-1">Savings / Capital %</label>
+                  <input id="pctSavingsInput" type="number" min="0" max="100" value="30" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                </div>
+                <div>
+                  <label for="pctFlexInput" class="block text-xs font-semibold text-slate-600 mb-1">Personal Flex %</label>
+                  <input id="pctFlexInput" type="number" min="0" max="100" value="20" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-split-preset="50,30,20" class="budget-preset-btn rounded-lg bg-brand-700 text-white text-xs font-semibold px-3 py-2">50 / 30 / 20 Student</button>
+              <button type="button" data-split-preset="40,45,15" class="budget-preset-btn rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold px-3 py-2">40 / 45 / 15 Aggressive Saver</button>
+              <button type="button" data-split-preset="60,25,15" class="budget-preset-btn rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold px-3 py-2">60 / 25 / 15 Tight Budget</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="rounded-2xl bg-slate-900 text-white p-5 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-base sm:text-lg font-bold">Your Naira Budget Plan</h3>
+                <span id="budgetDailySafeBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">
+                  Daily Essentials Cap: ₦500/day
+                </span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="rounded-xl bg-slate-800/90 p-3.5">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="font-semibold text-white">1. Essentials (Food, Transport, Data)</span>
+                    <span id="outEssentialsAmt" class="font-extrabold text-base text-brand-300">₦15,000</span>
+                  </div>
+                  <div class="w-full bg-slate-700 h-2 rounded-full mt-2 overflow-hidden">
+                    <div id="barEssentials" class="bg-brand-400 h-2 rounded-full transition-all" style="width: 50%"></div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-800/90 p-3.5">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="font-semibold text-white">2. Savings / Hustle Capital Reserve</span>
+                    <span id="outSavingsAmt" class="font-extrabold text-base text-emerald-300">₦9,000</span>
+                  </div>
+                  <div class="w-full bg-slate-700 h-2 rounded-full mt-2 overflow-hidden">
+                    <div id="barSavings" class="bg-emerald-400 h-2 rounded-full transition-all" style="width: 30%"></div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-800/90 p-3.5">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="font-semibold text-white">3. Personal Flex &amp; Airtime/Treats</span>
+                    <span id="outFlexAmt" class="font-extrabold text-base text-amber-300">₦6,000</span>
+                  </div>
+                  <div class="w-full bg-slate-700 h-2 rounded-full mt-2 overflow-hidden">
+                    <div id="barFlex" class="bg-amber-400 h-2 rounded-full transition-all" style="width: 20%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button
+                  id="copyBudgetSummaryBtn"
+                  type="button"
+                  class="rounded-xl bg-brand-700 hover:bg-brand-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors"
+                >
+                  Copy Budget Plan to Notes / WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 04: WhatsApp Business Link & Pre-filled Sales Message Generator -->
+    <section id="whatsapp-tool" data-tool-cats="whatsapp hustle" class="tool-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 04 · WhatsApp Growth</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            WhatsApp Business Link &amp; Sales Message Generator
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Create a direct <code class="text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">wa.me</code> link with an automatic order message for your Instagram bio, TikTok profile, or WhatsApp Status.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-share-tool="Create free WhatsApp Business sales links for your bio and status on NaijaPulse Hub:"
+          class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+        >
+          Share Link Maker
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="waPhone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Nigerian WhatsApp Number
+              </label>
+              <input
+                id="waPhone"
+                type="tel"
+                value="08012345678"
+                placeholder="08012345678 or 2348012345678"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+              <p class="text-xs text-slate-500 mt-1">Automatically converts 080/081/070/090/091 to +234 format.</p>
+            </div>
+
+            <div>
+              <label for="waTemplatePreset" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Quick Message Template
+              </label>
+              <select
+                id="waTemplatePreset"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              >
+                <option value="order">Product Order Inquiry</option>
+                <option value="data">VTU Data / Airtime Purchase</option>
+                <option value="service">Freelance / Lesson Booking</option>
+                <option value="custom">Custom Message</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="waMessageText" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Pre-filled Customer Message
+            </label>
+            <textarea
+              id="waMessageText"
+              rows="3"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+            >Hello! I saw your post and I want to place an order. Please share available options and delivery fee.</textarea>
+          </div>
+
+          <div id="waFeedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base sm:text-lg font-bold">Your Ready WhatsApp Link</h3>
+            <span id="waFormattedNumberBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">
+              +2348012345678
+            </span>
+          </div>
+
+          <div>
+            <label for="waGeneratedUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Copy &amp; Paste Anywhere
+            </label>
+            <input
+              id="waGeneratedUrl"
+              type="text"
+              readonly
+              class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-3 text-xs sm:text-sm text-brand-200 font-mono focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              id="copyWaLinkBtn"
+              type="button"
+              class="flex-1 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold px-4 py-3 text-sm sm:text-base transition-colors"
+            >
+              Copy Link
+            </button>
+            <a
+              id="testWaLinkBtn"
+              href="https://wa.me/2348012345678"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold px-4 py-3 text-sm sm:text-base transition-colors"
+            >
+              Test in WhatsApp
+            </a>
+          </div>
+
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Tip: Paste this link into your WhatsApp Business catalog, Instagram bio, or TikTok profile so buyers message you without typing your phone number.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 05: WhatsApp Status & Broadcast Flyer / Quote Card Maker (1080x1080 PNG) -->
+    <section id="flyer-tool" data-tool-cats="whatsapp" class="tool-section bg-white border-y border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 05 · WhatsApp Growth (Zero Data Design)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              WhatsApp Status Flyer &amp; Promo Card Maker (1080×1080 PNG)
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Design bold, clean promo cards for your WhatsApp Status, broadcast list, or student announcement—rendered offline right on your phone with instant PNG download.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-share-tool="Design free 1080x1080 WhatsApp Status promo flyers on your phone with NaijaPulse Hub:"
+            class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Flyer Maker
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="block text-sm font-semibold text-slate-800 mb-2">1. Pick Card Theme</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-flyer-theme="naija" class="flyer-theme-btn rounded-xl border-2 border-brand-600 bg-emerald-950 text-white py-2.5 px-2 text-xs font-bold">Naija Emerald</button>
+                <button type="button" data-flyer-theme="midnight" class="flyer-theme-btn rounded-xl border-2 border-transparent bg-slate-900 text-amber-300 py-2.5 px-2 text-xs font-bold">Midnight Gold</button>
+                <button type="button" data-flyer-theme="royal" class="flyer-theme-btn rounded-xl border-2 border-transparent bg-indigo-950 text-sky-200 py-2.5 px-2 text-xs font-bold">Royal Campus</button>
+                <button type="button" data-flyer-theme="sunset" class="flyer-theme-btn rounded-xl border-2 border-transparent bg-rose-950 text-orange-200 py-2.5 px-2 text-xs font-bold">Flash Sale Red</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="flyerBadgeInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Top Tag / Category</label>
+                <input
+                  id="flyerBadgeInput"
+                  type="text"
+                  maxlength="32"
+                  value="FRESH STOCK ALERT"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="flyerPriceInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Price / Key Offer</label>
+                <input
+                  id="flyerPriceInput"
+                  type="text"
+                  maxlength="28"
+                  value="₦1,200 / 5GB"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="flyerHeadlineInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Main Headline</label>
+              <input
+                id="flyerHeadlineInput"
+                type="text"
+                maxlength="68"
+                value="Fast MTN, Airtel & Glo Data Bundles — Instant Delivery!"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+            </div>
+
+            <div>
+              <label for="flyerSubtextInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Details / Bullet Highlights</label>
+              <textarea
+                id="flyerSubtextInput"
+                rows="2"
+                maxlength="120"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              >Valid for 30 days • Works on all devices • DM now to order in 60 seconds.</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="flyerBrandInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Brand / Vendor Name</label>
+                <input
+                  id="flyerBrandInput"
+                  type="text"
+                  maxlength="34"
+                  value="SwiftConnect Data Hub"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="flyerContactInput" class="block text-sm font-semibold text-slate-800 mb-1.5">WhatsApp / Call Number</label>
+                <input
+                  id="flyerContactInput"
+                  type="text"
+                  maxlength="28"
+                  value="WhatsApp: 0801 234 5678"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button
+                id="downloadFlyerPngBtn"
+                type="button"
+                class="w-full rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-3.5 text-base transition-colors shadow-sm"
+              >
+                Download 1080×1080 Status Image (PNG)
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="w-full max-w-md rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900">
+              <canvas id="statusFlyerCanvas" class="w-full h-auto block"></canvas>
+            </div>
+            <p class="text-xs text-slate-500 mt-2.5 text-center">
+              Live 1080×1080 HD square preview — ready for WhatsApp Status, Instagram &amp; Facebook.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 06: Instant Naira Invoice & Receipt Generator -->
+    <section id="invoice-tool" data-tool-cats="whatsapp hustle" class="tool-section py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 06 · Customer Trust</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Instant Naira Invoice &amp; Receipt Generator
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Build a clean, itemized Naira receipt for your customers in seconds—then print, save as PDF, or share the summary via WhatsApp.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-share-tool="Generate free Naira customer receipts and invoices on your phone with NaijaPulse Hub:"
+            class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Receipt Maker
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bizNameInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Your Business Name</label>
+                <input
+                  id="bizNameInput"
+                  type="text"
+                  value="Lagos Express Gadgets"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="customerNameInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Customer Name</label>
+                <input
+                  id="customerNameInput"
+                  type="text"
+                  value="Amina Bello"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="receiptStatusSelect" class="block text-sm font-semibold text-slate-800 mb-1.5">Payment Status</label>
+                <select
+                  id="receiptStatusSelect"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                >
+                  <option value="PAID IN FULL">PAID IN FULL (Receipt)</option>
+                  <option value="UNPAID INVOICE">UNPAID (Invoice)</option>
+                  <option value="PART PAYMENT">PART PAYMENT</option>
+                </select>
+              </div>
+              <div>
+                <label for="deliveryFeeInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Delivery / Service Fee (₦)</label>
+                <input
+                  id="deliveryFeeInput"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="1500"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-800">Items / Services</span>
+                <button
+                  id="addReceiptItemBtn"
+                  type="button"
+                  class="rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold px-3 py-1.5 transition-colors"
+                >
+                  + Add Item
+                </button>
+              </div>
+              <div id="receiptItemsContainer" class="space-y-2.5"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button
+                id="printReceiptBtn"
+                type="button"
+                class="flex-1 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-3 text-sm sm:text-base transition-colors"
+              >
+                Print / Save PDF Receipt
+              </button>
+              <button
+                id="shareReceiptWaBtn"
+                type="button"
+                class="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-3 text-sm sm:text-base transition-colors"
+              >
+                Send Summary on WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div id="receiptPrintableArea" class="bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand-700">Official Receipt</p>
+                  <h3 id="previewBizName" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Lagos Express Gadgets</h3>
+                  <p class="text-xs text-slate-500 mt-1">Ref: <span id="previewReceiptRef">NPH-2026</span> · Date: <span id="previewReceiptDate"></span></p>
+                </div>
+                <span id="previewStatusBadge" class="rounded-full bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 shrink-0">
+                  PAID IN FULL
+                </span>
+              </div>
+
+              <div class="text-sm text-slate-700">
+                <p><span class="text-slate-500">Billed To:</span> <strong id="previewCustomerName" class="text-slate-900">Amina Bello</strong></p>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                      <th class="py-2 font-semibold">Description</th>
+                      <th class="py-2 font-semibold text-center">Qty</th>
+                      <th class="py-2 font-semibold text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="previewItemsTableBody" class="divide-y divide-slate-100 text-slate-800"></tbody>
+                </table>
+              </div>
+
+              <div class="border-t border-slate-200 pt-3 space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                  <span>Subtotal</span>
+                  <span id="previewSubtotal">₦0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Delivery / Fee</span>
+                  <span id="previewDelivery">₦1,500</span>
+                </div>
+                <div class="flex justify-between text-base sm:text-lg font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                  <span>Total (NGN)</span>
+                  <span id="previewGrandTotal" class="text-brand-700">₦0</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slate-400 text-center pt-2">
+                Generated via NaijaPulse Hub · Thank you for your patronage!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 07: Nigerian University & Polytechnic CGPA Calculator -->
+    <section id="cgpa-tool" data-tool-cats="student" class="tool-section bg-white border-y border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 07 · Student &amp; Exam</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Nigerian University &amp; Polytechnic CGPA Calculator
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Calculate your exact semester GPA and cumulative CGPA on either the <strong>5.0 University Scale</strong> or <strong>4.0 Polytechnic/NBTE Scale</strong>. Courses save automatically on your phone.
+            </p>
+          </div>
+          <button
+            id="shareCgpaBtn"
+            type="button"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share GPA on WhatsApp
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="cgpaScaleSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Grading Scale</label>
+                <select
+                  id="cgpaScaleSelect"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                >
+                  <option value="5.0" selected>5.0 Scale (University)</option>
+                  <option value="4.0">4.0 Scale (Polytechnic)</option>
+                </select>
+              </div>
+              <div>
+                <label for="prevCgpaInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Previous CGPA (Opt.)</label>
+                <input
+                  id="prevCgpaInput"
+                  type="number"
+                  min="0"
+                  max="5"
+                  step="0.01"
+                  placeholder="e.g., 4.15"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="prevUnitsInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Prev. Total Units (Opt.)</label>
+                <input
+                  id="prevUnitsInput"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="e.g., 42"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-800">Current Semester Courses</span>
+                <div class="flex items-center gap-2">
+                  <button
+                    id="clearCoursesBtn"
+                    type="button"
+                    class="rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1.5 transition-colors"
+                  >
+                    Reset Sample
+                  </button>
+                  <button
+                    id="addCourseRowBtn"
+                    type="button"
+                    class="rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold px-3 py-1.5 transition-colors"
+                  >
+                    + Add Course
+                  </button>
+                </div>
+              </div>
+
+              <div id="cgpaCoursesContainer" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 class="text-base sm:text-lg font-bold">Academic Standing</h3>
+              <span id="cgpaClassBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1">
+                First Class Honours
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-xl bg-slate-800/90 p-3.5">
+                <p class="text-xs text-slate-400">Semester GPA</p>
+                <p id="semesterGpaOut" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">4.50</p>
+              </div>
+              <div class="rounded-xl bg-brand-900/70 border border-brand-700/60 p-3.5">
+                <p class="text-xs text-brand-200">Cumulative CGPA</p>
+                <p id="cumulativeCgpaOut" class="text-2xl sm:text-3xl font-extrabold text-brand-300 mt-1">4.50</p>
+              </div>
+            </div>
+
+            <dl class="space-y-2.5 text-sm pt-1">
+              <div class="flex items-center justify-between">
+                <dt class="text-slate-400">Semester Credit Units</dt>
+                <dd id="semesterUnitsOut" class="font-semibold text-slate-200">14 Units</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-slate-400">Semester Quality Points</dt>
+                <dd id="semesterPointsOut" class="font-semibold text-slate-200">63.00 Points</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-slate-400">Total Cumulative Units</dt>
+                <dd id="totalCumulativeUnitsOut" class="font-semibold text-slate-200">14 Units</dd>
+              </div>
+            </dl>
+
+            <div id="cgpaAdviceBox" class="rounded-xl bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Strong pace! Keep scoring A's and B's in 3-unit courses to lock in First Class standing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 08: Daily Nigerian Trivia & Hustle Quiz -->
+    <section id="daily-quiz" data-tool-cats="student data_study_fun" class="tool-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 08 · Daily Brain &amp; Hustle Check</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            Daily Nigerian Trivia &amp; Hustle Quiz
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Answer a fresh daily question on Nigerian general knowledge, money smarts, or campus/hustle survival—track your streak and share your score with friends.
+          </p>
+        </div>
+        <button
+          id="shareQuizResultBtn"
+          type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+        >
+          Challenge a Friend on WhatsApp
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm max-w-3xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2">
+            <span id="quizQuestionTag" class="rounded-full bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1">Question 1</span>
+            <span id="quizCategoryLabel" class="text-xs font-semibold text-slate-500">Naija General Knowledge</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <span id="quizScoreDisplay" class="text-slate-800">Score: 0</span>
+            <span id="quizStreakDisplay" class="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1">Streak: 0d</span>
+          </div>
+        </div>
+
+        <h3 id="quizQuestionText" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+          Loading today's question...
+        </h3>
+
+        <div id="quizOptionsContainer" class="space-y-2.5"></div>
+
+        <div id="quizExplanationBox" class="hidden rounded-xl p-4 text-sm leading-relaxed"></div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <button
+            id="nextQuizBtn"
+            type="button"
+            class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-3 text-sm sm:text-base transition-colors"
+          >
+            Next Question &rarr;
+          </button>
+          <button
+            id="practiceBankBtn"
+            type="button"
+            class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-3 text-xs sm:text-sm transition-colors"
+          >
+            Shuffle Question Pool
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 09: 25-Min Study & Hustle Focus Timer + Task List -->
+    <section id="focus-timer" data-tool-cats="student data_study_fun" class="tool-section bg-white border-y border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 09 · Deep Work &amp; Exam Prep</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              25-Min Study &amp; Hustle Focus Timer
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Beat phone distractions during exam reading, coding, or hustle order packing with a focused timer and saved daily checklist.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-share-tool="Lock in for 25 minutes of focused study or hustle work with the free Focus Timer on NaijaPulse Hub:"
+            class="share-hub-btn self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Focus Timer
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 shadow-sm text-center space-y-5">
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" data-timer-mins="25" class="timer-mode-btn rounded-xl bg-brand-700 text-white text-xs font-bold px-3.5 py-2">25m Focus</button>
+              <button type="button" data-timer-mins="5" class="timer-mode-btn rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3.5 py-2">5m Break</button>
+              <button type="button" data-timer-mins="45" class="timer-mode-btn rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3.5 py-2">45m Deep</button>
+            </div>
+
+            <div class="py-2">
+              <p id="timerModeLabel" class="text-xs uppercase tracking-widest text-brand-300 font-semibold mb-1">Focus Session</p>
+              <p id="timerCountdownDisplay" class="text-5xl sm:text-6xl font-extrabold tracking-tight font-mono">25:00</p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+              <button
+                id="toggleTimerBtn"
+                type="button"
+                class="flex-1 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold px-5 py-3 text-base transition-colors"
+              >
+                Start
+              </button>
+              <button
+                id="resetTimerBtn"
+                type="button"
+                class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-3 text-base transition-colors"
+              >
+                Reset
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-400">
+              Completed sessions today: <strong id="completedSessionsOut" class="text-brand-300">0</strong>
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Today's Top 3 Study / Hustle Tasks</h3>
+            <form id="focusTaskForm" class="flex gap-2">
+              <label for="focusTaskInput" class="sr-only">Add a study or hustle task</label>
+              <input
+                id="focusTaskInput"
+                type="text"
+                placeholder="e.g., Revise MTH 201 past questions or pack 5 orders..."
+                class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+              />
+              <button
+                type="submit"
+                class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-2.5 text-sm sm:text-base transition-colors shrink-0"
+              >
+                Add
+              </button>
+            </form>
+
+            <ul id="focusTaskList" class="space-y-2"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 10: Data & Airtime Cost + Bundle Planner -->
+    <section id="data-planner" data-tool-cats="data_study_fun hustle" class="tool-section bg-slate-50 border-b border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 10 · Data, Study &amp; Fun</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Data &amp; Airtime Cost + Bundle Planner
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Estimate your daily, weekly, and monthly GB usage across video, classes, browsing, and downloads, compare against your data budget and remaining balance, and share your plan on WhatsApp.
+            </p>
+          </div>
+          <button
+            id="shareDataPlanBtn"
+            type="button"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Data Plan on WhatsApp
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="dataHorizonSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Plan Window
+                </label>
+                <select
+                  id="dataHorizonSelect"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                >
+                  <option value="1">Daily (1 Day)</option>
+                  <option value="7">Weekly (7 Days)</option>
+                  <option value="30" selected>Monthly (30 Days)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="dataBudgetNairaInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Data &amp; Airtime Budget (₦)
+                </label>
+                <input
+                  id="dataBudgetNairaInput"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="10000"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+
+              <div>
+                <label for="bundleCostPerGbInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Est. Cost per GB (₦)
+                </label>
+                <input
+                  id="bundleCostPerGbInput"
+                  type="number"
+                  min="50"
+                  step="any"
+                  value="450"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <span class="block text-sm font-bold text-slate-800">Average Daily Usage Habits</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="dailyVideoMinsInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                    TikTok / Reels / YouTube Video (mins/day)
+                  </label>
+                  <input
+                    id="dailyVideoMinsInput"
+                    type="number"
+                    min="0"
+                    max="1440"
+                    step="5"
+                    value="60"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1">~8 MB/min standard mobile video</p>
+                </div>
+
+                <div>
+                  <label for="dailyClassMinsInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Online Classes / Audio Calls / Study (mins/day)
+                  </label>
+                  <input
+                    id="dailyClassMinsInput"
+                    type="number"
+                    min="0"
+                    max="1440"
+                    step="5"
+                    value="45"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1">~3.5 MB/min classes, research &amp; voice notes</p>
+                </div>
+
+                <div>
+                  <label for="dailyBrowseMinsInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                    WhatsApp / Browsing / Hustle Chats (mins/day)
+                  </label>
+                  <input
+                    id="dailyBrowseMinsInput"
+                    type="number"
+                    min="0"
+                    max="1440"
+                    step="5"
+                    value="75"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1">~1.5 MB/min chats, feeds &amp; status checks</p>
+                </div>
+
+                <div>
+                  <label for="weeklyDownloadMbInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                    App Updates / PDFs / Media Downloads (MB/week)
+                  </label>
+                  <input
+                    id="weeklyDownloadMbInput"
+                    type="number"
+                    min="0"
+                    step="50"
+                    value="600"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1">Converted evenly across your selected days</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Active Bundle Balance Tracker</span>
+                <span id="dataDaysLeftLabel" class="text-xs font-semibold text-brand-700">20 days left in 30d cycle</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="remainingBundleGbInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Remaining Data Balance Right Now (GB)
+                  </label>
+                  <input
+                    id="remainingBundleGbInput"
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    value="12.5"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                </div>
+                <div>
+                  <label for="daysRemainingInCycleInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Days Remaining in Bundle Cycle
+                  </label>
+                  <input
+                    id="daysRemainingInCycleInput"
+                    type="number"
+                    min="1"
+                    max="90"
+                    step="1"
+                    value="20"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 class="text-base sm:text-lg font-bold">Bundle &amp; Cost Forecast</h3>
+              <span id="dataBudgetFitBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1">
+                Within Budget
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-xl bg-slate-800/90 p-3.5">
+                <p class="text-xs text-slate-400">Est. Data Needed</p>
+                <p id="estDataNeededGbOut" class="text-2xl sm:text-3xl font-extrabold text-brand-300 mt-1">24.3 GB</p>
+              </div>
+              <div class="rounded-xl bg-slate-800/90 p-3.5">
+                <p class="text-xs text-slate-400">Est. Data Cost</p>
+                <p id="estDataCostNairaOut" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">₦10,935</p>
+              </div>
+            </div>
+
+            <dl class="space-y-2.5 text-sm pt-1">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Recommended Bundle Tier</dt>
+                <dd id="recommendedBundleTierOut" class="font-bold text-brand-300">30 GB Monthly Plan</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Safe Daily Allowance (Current GB)</dt>
+                <dd id="safeDailyGbOut" class="font-semibold text-slate-200">0.63 GB / day</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Projected Usage Over Remaining Days</dt>
+                <dd id="projectedRemainingUsageOut" class="font-semibold text-slate-200">16.2 GB</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-slate-400">Budget Delta (Budget vs Est. Cost)</dt>
+                <dd id="dataBudgetDeltaOut" class="font-bold text-emerald-300">-₦935</dd>
+              </div>
+            </dl>
+
+            <div id="dataTipBox" class="rounded-xl bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Video takes the largest share of your data. Trimming 20 mins of daily video saves ~4.8 GB over 30 days.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 11: Exam Countdown & Study Target Tracker -->
+    <section id="exam-countdown" data-tool-cats="student data_study_fun" class="tool-section bg-white border-b border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 11 · Exam Prep</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Exam Countdown &amp; Study Target Tracker
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Set your target exam date (JAMB, WAEC, NECO, Post-UTME, ICAN, or semester exams), track remaining syllabus topics, and see how many topics or pages to cover each day.
+            </p>
+          </div>
+          <button
+            id="shareExamPlanBtn"
+            type="button"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share Exam Target on WhatsApp
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="examNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Exam / Course Name
+                </label>
+                <input
+                  id="examNameInput"
+                  type="text"
+                  maxlength="50"
+                  value="Semester Finals / JAMB Prep"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="examDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Exam Date
+                </label>
+                <input
+                  id="examDateInput"
+                  type="date"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="totalTopicsInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Total Topics / Chapters
+                </label>
+                <input
+                  id="totalTopicsInput"
+                  type="number"
+                  min="1"
+                  max="500"
+                  step="1"
+                  value="24"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="completedTopicsInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Topics Completed
+                </label>
+                <input
+                  id="completedTopicsInput"
+                  type="number"
+                  min="0"
+                  max="500"
+                  step="1"
+                  value="6"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                id="incrementTopicBtn"
+                type="button"
+                class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors"
+              >
+                + Mark 1 Topic Done
+              </button>
+              <button
+                id="resetExamSampleBtn"
+                type="button"
+                class="rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+              >
+                Set +30 Days Target
+              </button>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-slate-200">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>Syllabus Completion</span>
+                <span id="examCompletionPctOut">25% (6 of 24 topics)</span>
+              </div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div id="examProgressBar" class="bg-brand-600 h-2.5 rounded-full transition-all" style="width: 25%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 id="examCardTitleOut" class="text-base sm:text-lg font-bold truncate">Semester Finals / JAMB Prep</h3>
+              <span id="examPaceBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1 shrink-0">
+                Steady Pace
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-xl bg-slate-800/90 p-3.5">
+                <p class="text-xs text-slate-400">Days Left</p>
+                <p id="examDaysLeftOut" class="text-3xl sm:text-4xl font-extrabold text-brand-300 mt-1">30</p>
+              </div>
+              <div class="rounded-xl bg-brand-900/70 border border-brand-700/60 p-3.5">
+                <p class="text-xs text-brand-200">Target / Day</p>
+                <p id="examDailyTargetOut" class="text-3xl sm:text-4xl font-extrabold text-white mt-1">0.6</p>
+                <p class="text-[11px] text-brand-200">topics per day</p>
+              </div>
+            </div>
+
+            <dl class="space-y-2 text-sm pt-1">
+              <div class="flex items-center justify-between">
+                <dt class="text-slate-400">Remaining Topics</dt>
+                <dd id="examRemainingTopicsOut" class="font-semibold text-slate-200">18 topics</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-slate-400">Weekly Pace Needed</dt>
+                <dd id="examWeeklyTargetOut" class="font-semibold text-slate-200">4.2 topics / week</dd>
+              </div>
+            </dl>
+
+            <div id="examCoachNoteBox" class="rounded-xl bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Consistent daily review beats last-minute cramming. Pair one topic with a 25-minute Focus Timer block.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 12: Naija Street & Hustle Word / Logic Blitz (60s) -->
+    <section id="word-blitz" data-tool-cats="data_study_fun" class="tool-section bg-slate-50 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Tool 12 · 60-Second Brain Game</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              Naija Street &amp; Hustle Word / Logic Blitz (60s)
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+              Unscramble Nigerian street, campus, and hustle words or crack quick logic riddles against a 60-second clock. High scores save automatically on your phone.
+            </p>
+          </div>
+          <button
+            id="shareBlitzScoreBtn"
+            type="button"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 transition-colors"
+          >
+            Share High Score on WhatsApp
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm max-w-3xl mx-auto space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-2">
+              <span id="blitzModeBadge" class="rounded-full bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1">Word Scramble</span>
+              <span id="blitzClockBadge" class="rounded-lg bg-slate-900 text-white text-xs font-mono font-bold px-3 py-1">60s</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+              <span id="blitzScoreOut" class="text-slate-900">Points: 0</span>
+              <span id="blitzBestOut" class="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1">Best: 0</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 text-white p-5 space-y-3">
+            <p id="blitzClueLabel" class="text-xs uppercase tracking-wider text-brand-300 font-semibold">Clue &amp; Challenge</p>
+            <p id="blitzPromptText" class="text-2xl sm:text-3xl font-extrabold tracking-wide text-white">A G O L S</p>
+            <p id="blitzHintText" class="text-xs sm:text-sm text-slate-300">Hint: Nigeria's busy commercial hub &amp; island-mainland hustle city.</p>
+          </div>
+
+          <form id="blitzAnswerForm" class="flex flex-col sm:flex-row gap-2.5">
+            <label for="blitzAnswerInput" class="sr-only">Your answer</label>
+            <input
+              id="blitzAnswerInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Type your answer and press Enter..."
+              class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600"
+            />
+            <button
+              id="blitzSubmitBtn"
+              type="submit"
+              class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold px-5 py-3 text-sm sm:text-base transition-colors"
+            >
+              Submit
+            </button>
+            <button
+              id="blitzSkipBtn"
+              type="button"
+              class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-3 text-sm transition-colors"
+            >
+              Skip
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div id="blitzFeedbackMsg" role="status" aria-live="polite" class="text-xs sm:text-sm font-semibold text-brand-700">
+              Start typing anytime — timer starts automatically on your first move!
+            </div>
+            <button
+              id="blitzRestartBtn"
+              type="button"
+              class="text-xs font-bold text-slate-600 hover:text-brand-700 underline"
+            >
+              Restart 60s Round
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Guides & Quick Tips -->
+    <section id="guides" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Practical Playbooks</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Low-Data Habits That Help You Keep More Money &amp; Time
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          Short, realistic habits tailored to Nigerian mobile data costs, WhatsApp commerce, and campus life.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-xs font-bold px-2.5 py-1">01 · Data &amp; Costs</span>
+            <h3 class="text-lg font-bold text-slate-900">Stop Silent Background Data Drain</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Turn off auto-play videos and automatic media downloads on WhatsApp and social feeds. Set app store updates to Wi-Fi only so your bundle lasts through the week.
+            </p>
+          </div>
+          <a href="#data-planner" class="text-sm font-semibold text-brand-700 hover:text-brand-800">
+            Open Data Planner &rarr;
+          </a>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-xs font-bold px-2.5 py-1">02 · WhatsApp Hustle</span>
+            <h3 class="text-lg font-bold text-slate-900">Turn Status Views Into Paid Orders</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Post clear prices, pair a clean square Status flyer with a pre-filled WhatsApp link, and send a neat Naira receipt right after payment to build repeat referrals.
+            </p>
+          </div>
+          <a href="#flyer-tool" class="text-sm font-semibold text-brand-700 hover:text-brand-800">
+            Open Status Flyer Maker &rarr;
+          </a>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-xs font-bold px-2.5 py-1">03 · Exam &amp; CGPA</span>
+            <h3 class="text-lg font-bold text-slate-900">Protect High-Unit Courses Early</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A 3-unit or 4-unit course moves your CGPA far more than a 1-unit course. Track your daily syllabus target and use 25-minute focus blocks before exams pile up.
+            </p>
+          </div>
+          <a href="#exam-countdown" class="text-sm font-semibold text-brand-700 hover:text-brand-800">
+            Open Exam Countdown &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean, Accessible Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm">
+              NP
+            </span>
+            <span class="font-bold text-white text-base">NaijaPulse Hub</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Lightweight, mobile-first tools for Nigerian students, creators, and everyday hustlers. Built for speed on any connection.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Hustle &amp; WhatsApp</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#calculator" class="hover:text-white transition-colors">Naira Profit Calculator</a></li>
+            <li><a href="#pos-tool" class="hover:text-white transition-colors">POS &amp; Transfer Fee Calc</a></li>
+            <li><a href="#budget-splitter" class="hover:text-white transition-colors">50/30/20 Money Splitter</a></li>
+            <li><a href="#whatsapp-tool" class="hover:text-white transition-colors">WhatsApp Link Maker</a></li>
+            <li><a href="#flyer-tool" class="hover:text-white transition-colors">Status Flyer Maker</a></li>
+            <li><a href="#invoice-tool" class="hover:text-white transition-colors">Naira Receipt Maker</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Student, Data &amp; Fun</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#cgpa-tool" class="hover:text-white transition-colors">CGPA Calculator (5.0/4.0)</a></li>
+            <li><a href="#data-planner" class="hover:text-white transition-colors">Data &amp; Bundle Planner</a></li>
+            <li><a href="#exam-countdown" class="hover:text-white transition-colors">Exam Countdown</a></li>
+            <li><a href="#focus-timer" class="hover:text-white transition-colors">25-Min Focus Timer</a></li>
+            <li><a href="#daily-quiz" class="hover:text-white transition-colors">Daily Trivia Quiz</a></li>
+            <li><a href="#word-blitz" class="hover:text-white transition-colors">Naija Word/Logic Blitz</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Spread the Word</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-3">
+            Know a coursemate, POS agent, or vendor who would love these free tools?
+          </p>
+          <button
+            type="button"
+            data-share-tool="Check out NaijaPulse Hub — 12 free tools for Nigerian students & hustlers (Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Calc, Status Flyer & Daily Quiz):"
+            class="share-hub-btn w-full rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold px-4 py-2.5 text-sm transition-colors"
+          >
+            Share on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="yearOut">2026</span> NaijaPulse Hub. All rights reserved.</p>
+        <p>Calculations and plans are estimates for planning purposes; your local data/bank/exam terms may vary.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification for Copy / Share / Backup Actions -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white border border-slate-700 px-4 py-3 text-sm font-medium shadow-lg"
+  ></div>
+
+  <!-- Interactive JavaScript for All 12 Tools, Category Filters, Backup/Restore & Mobile Menu -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year automatically
+      const yearEl = document.getElementById('yearOut');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Toast helper
+      const toastEl = document.getElementById('toastBanner');
+      let toastTimeout = null;
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 3200);
+      }
+
+      // Format Naira currency cleanly
+      function formatNaira(amount) {
+        const num = Number.isFinite(amount) ? amount : 0;
+        const sign = num < 0 ? '-' : '';
+        return sign + '₦' + Math.abs(Math.round(num)).toLocaleString('en-NG');
+      }
+
+      function formatNairaExact(amount) {
+        const num = Number.isFinite(amount) ? amount : 0;
+        const sign = num < 0 ? '-' : '';
+        return sign + '₦' + Math.abs(num).toLocaleString('en-NG', {
+          minimumFractionDigits: Number.isInteger(num) ? 0 : 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      // Copy text helper with fallback
+      async function copyToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'absolute';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+          }
+          showToast(successMsg || 'Copied to clipboard!');
+        } catch (_) {
+          showToast('Copy failed — please copy manually.');
+        }
+      }
+
+      // WhatsApp Share helper
+      function shareOnWhatsApp(text) {
+        const pageUrl = window.location.href.startsWith('http') ? window.location.href : 'https://naijapulse.example';
+        const fullText = `${text} ${pageUrl}`;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      document.querySelectorAll('.share-hub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const msg = btn.getAttribute('data-share-tool') || 'Check out NaijaPulse Hub free tools:';
+          shareOnWhatsApp(msg);
+        });
+      });
+
+      // Mobile Navigation Drawer Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpenIcon = document.getElementById('menuOpenIcon');
+      const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+      function setMobileMenuOpen(isOpen) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (menuOpenIcon) menuOpenIcon.classList.toggle('hidden', isOpen);
+        if (menuCloseIcon) menuCloseIcon.classList.toggle('hidden', !isOpen);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenuOpen(!expanded);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      // Category Filter Pills
+      const filterPills = document.querySelectorAll('.tool-filter-pill');
+      const toolSections = document.querySelectorAll('.tool-section');
+      const visibleToolsCountBadge = document.getElementById('visibleToolsCountBadge');
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const selectedCat = pill.getAttribute('data-filter-cat') || 'all';
+
+          filterPills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-pressed', String(active));
+            p.classList.toggle('bg-brand-700', active);
+            p.classList.toggle('text-white', active);
+            p.classList.toggle('bg-slate-100', !active);
+            p.classList.toggle('text-slate-800', !active);
+          });
+
+          let shownCount = 0;
+          toolSections.forEach((sec) => {
+            const cats = (sec.getAttribute('data-tool-cats') || '').split(/\s+/);
+            const matches = selectedCat === 'all' || cats.includes(selectedCat);
+            sec.classList.toggle('hidden', !matches);
+            if (matches) shownCount += 1;
+          });
+
+          if (visibleToolsCountBadge) {
+            visibleToolsCountBadge.textContent =
+              selectedCat === 'all' ? 'Showing All 12 Tools' : `Showing ${shownCount} Matching Tools`;
+          }
+        });
+      });
+
+      // =========================================================================
+      // TOOL 01: Naira Profit & Capital Reinvestment Calculator
+      // =========================================================================
+      const profitForm = document.getElementById('profitForm');
+      const costPriceEl = document.getElementById('costPrice');
+      const sellingPriceEl = document.getElementById('sellingPrice');
+      const unitsSoldEl = document.getElementById('unitsSold');
+      const extraExpensesEl = document.getElementById('extraExpenses');
+      const resetCalcBtn = document.getElementById('resetCalcBtn');
+      const calcFeedback = document.getElementById('calcFeedback');
+
+      const unitProfitOut = document.getElementById('unitProfitOut');
+      const revenueOut = document.getElementById('revenueOut');
+      const totalCostOut = document.getElementById('totalCostOut');
+      const netProfitOut = document.getElementById('netProfitOut');
+      const reinvestOut = document.getElementById('reinvestOut');
+      const marginBadge = document.getElementById('marginBadge');
+
+      function setCalcFeedback(msg, isError) {
+        if (!calcFeedback) return;
+        calcFeedback.textContent = msg;
+        calcFeedback.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'border', 'border-rose-200', 'bg-brand-50', 'text-brand-800', 'border-brand-200');
+        if (isError) {
+          calcFeedback.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
+        } else {
+          calcFeedback.classList.add('bg-brand-50', 'text-brand-800', 'border', 'border-brand-200');
+        }
+      }
+
+      function calculateProfit(showSuccessMsg) {
+        const cost = parseFloat(costPriceEl.value);
+        const sell = parseFloat(sellingPriceEl.value);
+        const units = parseFloat(unitsSoldEl.value);
+        const extra = parseFloat(extraExpensesEl.value) || 0;
+
+        if (!Number.isFinite(cost) || cost < 0 || !Number.isFinite(sell) || sell < 0) {
+          setCalcFeedback('Please enter valid zero or positive numbers for cost and selling price.', true);
+          return;
+        }
+        if (!Number.isFinite(units) || units < 1) {
+          setCalcFeedback('Estimated units sold must be at least 1.', true);
+          return;
+        }
+        if (extra < 0) {
+          setCalcFeedback('Extra expenses cannot be negative.', true);
+          return;
+        }
+
+        const unitProfit = sell - cost;
+        const revenue = sell * units;
+        const productCostTotal = cost * units;
+        const totalCost = productCostTotal + extra;
+        const netProfit = revenue - totalCost;
+        const marginPct = sell > 0 ? ((unitProfit / sell) * 100).toFixed(1) : '0.0';
+
+        unitProfitOut.textContent = formatNaira(unitProfit);
+        revenueOut.textContent = formatNaira(revenue);
+        totalCostOut.textContent = formatNaira(totalCost);
+        netProfitOut.textContent = formatNaira(netProfit);
+        reinvestOut.textContent = formatNaira(productCostTotal);
+        marginBadge.textContent = `${marginPct}% gross margin`;
+
+        if (unitProfit < 0) {
+          setCalcFeedback('Warning: Your selling price is below cost per unit, so you lose money on each sale.', true);
+        } else if (showSuccessMsg) {
+          setCalcFeedback('Profit breakdown updated successfully.', false);
+        } else if (calcFeedback) {
+          calcFeedback.classList.add('hidden');
+        }
+      }
+
+      if (profitForm) {
+        profitForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          calculateProfit(true);
+        });
+        [costPriceEl, sellingPriceEl, unitsSoldEl, extraExpensesEl].forEach((input) => {
+          input.addEventListener('input', () => calculateProfit(false));
+        });
+      }
+
+      if (resetCalcBtn) {
+        resetCalcBtn.addEventListener('click', () => {
+          costPriceEl.value = '2500';
+          sellingPriceEl.value = '3500';
+          unitsSoldEl.value = '15';
+          extraExpensesEl.value = '1500';
+          calculateProfit(false);
+          showToast('Calculator reset to sample values.');
+        });
+      }
+      calculateProfit(false);
+
+      // =========================================================================
+      // TOOL 02: POS & Transfer Fee / Agent Profit Calculator (Nigeria)
+      // =========================================================================
+      const posAmountInput = document.getElementById('posAmountInput');
+      const posTxTypeSelect = document.getElementById('posTxTypeSelect');
+      const posCustomerChargeInput = document.getElementById('posCustomerChargeInput');
+      const posDailyCountInput = document.getElementById('posDailyCountInput');
+      const posSuggestedTierNote = document.getElementById('posSuggestedTierNote');
+      const posEffectiveRateBadge = document.getElementById('posEffectiveRateBadge');
+      const posTotalCustomerOut = document.getElementById('posTotalCustomerOut');
+      const posBankFeeOut = document.getElementById('posBankFeeOut');
+      const posNetPerTxOut = document.getElementById('posNetPerTxOut');
+      const posDailyProfitOut = document.getElementById('posDailyProfitOut');
+      const posMonthlyProfitOut = document.getElementById('posMonthlyProfitOut');
+
+      function suggestPosFee(amount, txType) {
+        if (txType === 'transfer') {
+          if (amount <= 5000) return 100;
+          if (amount <= 20000) return 200;
+          if (amount <= 50000) return 500;
+          return 1000;
+        }
+        if (amount <= 2500) return 100;
+        if (amount <= 10000) return 200;
+        if (amount <= 20000) return 400;
+        if (amount <= 50000) return 1000;
+        return Math.round(amount * 0.02);
+      }
+
+      function updatePosCalculator(autoSuggestFee) {
+        const amount = Math.max(0, parseFloat(posAmountInput.value) || 0);
+        const txType = posTxTypeSelect.value;
+        if (autoSuggestFee) {
+          posCustomerChargeInput.value = String(suggestPosFee(amount, txType));
+        }
+        const fee = Math.max(0, parseFloat(posCustomerChargeInput.value) || 0);
+        const dailyCount = Math.max(1, parseInt(posDailyCountInput.value, 10) || 1);
+
+        // Typical ~0.5% terminal/nip cost capped around ₦100 for planning
+        const estTerminalCost = amount > 0 ? Math.min(100, Math.max(10, amount * 0.005)) : 0;
+        const netPerTx = fee - estTerminalCost;
+        const dailyProfit = netPerTx * dailyCount;
+        const monthlyProfit = dailyProfit * 26;
+        const effRate = amount > 0 ? ((fee / amount) * 100).toFixed(1) : '0.0';
+
+        posSuggestedTierNote.textContent = `Typical ${txType === 'transfer' ? 'transfer' : 'withdrawal'} tier: ${formatNaira(suggestPosFee(amount, txType))}`;
+        posEffectiveRateBadge.textContent = `${effRate}% fee`;
+        posTotalCustomerOut.textContent = formatNaira(amount + fee);
+        posBankFeeOut.textContent = `-${formatNaira(estTerminalCost)}`;
+        posNetPerTxOut.textContent = formatNaira(netPerTx);
+        posDailyProfitOut.textContent = formatNaira(dailyProfit);
+        posMonthlyProfitOut.textContent = formatNaira(monthlyProfit);
+      }
+
+      document.querySelectorAll('.pos-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-pos-preset') || '10000';
+          posAmountInput.value = val;
+          document.querySelectorAll('.pos-preset-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-brand-600', active);
+            b.classList.toggle('bg-brand-50', active);
+            b.classList.toggle('text-brand-900', active);
+          });
+          updatePosCalculator(true);
+        });
+      });
+
+      [posAmountInput, posTxTypeSelect].forEach((el) => {
+        el.addEventListener('change', () => updatePosCalculator(true));
+        el.addEventListener('input', () => updatePosCalculator(true));
+      });
+      [posCustomerChargeInput, posDailyCountInput].forEach((el) => {
+        el.addEventListener('input', () => updatePosCalculator(false));
+      });
+      updatePosCalculator(false);
+
+      // =========================================================================
+      // TOOL 03: 50/30/20 Naira Allowance & Hustle Splitter
+      // =========================================================================
+      const budgetIncomeInput = document.getElementById('budgetIncomeInput');
+      const budgetPeriodSelect = document.getElementById('budgetPeriodSelect');
+      const pctEssentialsInput = document.getElementById('pctEssentialsInput');
+      const pctSavingsInput = document.getElementById('pctSavingsInput');
+      const pctFlexInput = document.getElementById('pctFlexInput');
+      const budgetRatioTotalBadge = document.getElementById('budgetRatioTotalBadge');
+      const budgetDailySafeBadge = document.getElementById('budgetDailySafeBadge');
+      const outEssentialsAmt = document.getElementById('outEssentialsAmt');
+      const outSavingsAmt = document.getElementById('outSavingsAmt');
+      const outFlexAmt = document.getElementById('outFlexAmt');
+      const barEssentials = document.getElementById('barEssentials');
+      const barSavings = document.getElementById('barSavings');
+      const barFlex = document.getElementById('barFlex');
+      const copyBudgetSummaryBtn = document.getElementById('copyBudgetSummaryBtn');
+
+      const BUDGET_STORAGE_KEY = 'naijapulse_budget_v1';
+
+      function saveBudgetState() {
+        try {
+          localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify({
+            income: budgetIncomeInput.value,
+            period: budgetPeriodSelect.value,
+            ess: pctEssentialsInput.value,
+            sav: pctSavingsInput.value,
+            flex: pctFlexInput.value
+          }));
+        } catch (_) {}
+      }
+
+      function updateBudgetSplitter() {
+        const income = Math.max(0, parseFloat(budgetIncomeInput.value) || 0);
+        const days = Math.max(1, parseInt(budgetPeriodSelect.value, 10) || 30);
+        const pEss = Math.max(0, parseFloat(pctEssentialsInput.value) || 0);
+        const pSav = Math.max(0, parseFloat(pctSavingsInput.value) || 0);
+        const pFlex = Math.max(0, parseFloat(pctFlexInput.value) || 0);
+        const sum = pEss + pSav + pFlex;
+
+        budgetRatioTotalBadge.textContent = `Total: ${sum}%`;
+        budgetRatioTotalBadge.classList.toggle('text-amber-600', sum !== 100);
+        budgetRatioTotalBadge.classList.toggle('text-brand-700', sum === 100);
+
+        const normEss = sum > 0 ? pEss / sum : 0.5;
+        const normSav = sum > 0 ? pSav / sum : 0.3;
+        const normFlex = sum > 0 ? pFlex / sum : 0.2;
+
+        const essAmt = income * normEss;
+        const savAmt = income * normSav;
+        const flexAmt = income * normFlex;
+
+        outEssentialsAmt.textContent = formatNaira(essAmt);
+        outSavingsAmt.textContent = formatNaira(savAmt);
+        outFlexAmt.textContent = formatNaira(flexAmt);
+
+        barEssentials.style.width = `${Math.min(100, Math.round(normEss * 100))}%`;
+        barSavings.style.width = `${Math.min(100, Math.round(normSav * 100))}%`;
+        barFlex.style.width = `${Math.min(100, Math.round(normFlex * 100))}%`;
+
+        budgetDailySafeBadge.textContent = `Daily Essentials Cap: ${formatNaira(essAmt / days)}/day`;
+        saveBudgetState();
+      }
+
+      try {
+        const savedBudget = JSON.parse(localStorage.getItem(BUDGET_STORAGE_KEY) || 'null');
+        if (savedBudget) {
+          if (savedBudget.income !== undefined) budgetIncomeInput.value = savedBudget.income;
+          if (savedBudget.period !== undefined) budgetPeriodSelect.value = savedBudget.period;
+          if (savedBudget.ess !== undefined) pctEssentialsInput.value = savedBudget.ess;
+          if (savedBudget.sav !== undefined) pctSavingsInput.value = savedBudget.sav;
+          if (savedBudget.flex !== undefined) pctFlexInput.value = savedBudget.flex;
+        }
+      } catch (_) {}
+
+      document.querySelectorAll('.budget-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [e, s, f] = (btn.getAttribute('data-split-preset') || '50,30,20').split(',');
+          pctEssentialsInput.value = e;
+          pctSavingsInput.value = s;
+          pctFlexInput.value = f;
+          updateBudgetSplitter();
+        });
+      });
+
+      [budgetIncomeInput, budgetPeriodSelect, pctEssentialsInput, pctSavingsInput, pctFlexInput].forEach((el) => {
+        el.addEventListener('input', updateBudgetSplitter);
+        el.addEventListener('change', updateBudgetSplitter);
+      });
+
+      if (copyBudgetSummaryBtn) {
+        copyBudgetSummaryBtn.addEventListener('click', () => {
+          const text = `My NaijaPulse Budget (${budgetPeriodSelect.options[budgetPeriodSelect.selectedIndex].text} - ${formatNaira(parseFloat(budgetIncomeInput.value) || 0)}):\n• Essentials: ${outEssentialsAmt.textContent} (${budgetDailySafeBadge.textContent})\n• Savings/Capital: ${outSavingsAmt.textContent}\n• Personal Flex: ${outFlexAmt.textContent}`;
+          copyToClipboard(text, 'Budget plan copied!');
+        });
+      }
+      updateBudgetSplitter();
+
+      // =========================================================================
+      // TOOL 04: WhatsApp Business Link & Pre-filled Sales Message Generator
+      // =========================================================================
+      const waPhoneEl = document.getElementById('waPhone');
+      const waTemplatePresetEl = document.getElementById('waTemplatePreset');
+      const waMessageTextEl = document.getElementById('waMessageText');
+      const waFormattedNumberBadge = document.getElementById('waFormattedNumberBadge');
+      const waGeneratedUrlEl = document.getElementById('waGeneratedUrl');
+      const testWaLinkBtn = document.getElementById('testWaLinkBtn');
+      const copyWaLinkBtn = document.getElementById('copyWaLinkBtn');
+      const waFeedbackEl = document.getElementById('waFeedback');
+
+      const WA_TEMPLATES = {
+        order: 'Hello! I saw your post and I want to place an order. Please share available options and delivery fee.',
+        data: 'Hello! I want to buy data/airtime. Please share your available network plans and payment details.',
+        service: 'Hello! I would like to book your service/session. What days and rates are available?',
+        custom: ''
+      };
+
+      function normalizeNigerianPhone(raw) {
+        const digits = (raw || '').replace(/\D+/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('234') && digits.length >= 13) return digits.slice(0, 13);
+        if (digits.startsWith('0') && digits.length === 11) return '234' + digits.slice(1);
+        if (digits.length === 10 && /^[789]/.test(digits)) return '234' + digits;
+        return digits;
+      }
+
+      function updateWhatsAppLink() {
+        const normalized = normalizeNigerianPhone(waPhoneEl.value);
+        const msg = (waMessageTextEl.value || '').trim();
+
+        if (!normalized || normalized.length < 10) {
+          waFormattedNumberBadge.textContent = 'Check number';
+          waGeneratedUrlEl.value = '';
+          testWaLinkBtn.setAttribute('href', '#whatsapp-tool');
+          waFeedbackEl.textContent = 'Enter a valid Nigerian phone number (e.g., 08012345678 or 2348012345678).';
+          waFeedbackEl.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200';
+          waFeedbackEl.classList.remove('hidden');
+          return;
+        }
+
+        waFeedbackEl.classList.add('hidden');
+        waFormattedNumberBadge.textContent = `+${normalized}`;
+        const url = msg
+          ? `https://wa.me/${normalized}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/${normalized}`;
+        waGeneratedUrlEl.value = url;
+        testWaLinkBtn.setAttribute('href', url);
+      }
+
+      waTemplatePresetEl.addEventListener('change', () => {
+        const preset = waTemplatePresetEl.value;
+        if (preset !== 'custom' && WA_TEMPLATES[preset]) {
+          waMessageTextEl.value = WA_TEMPLATES[preset];
+        }
+        updateWhatsAppLink();
+      });
+      waPhoneEl.addEventListener('input', updateWhatsAppLink);
+      waMessageTextEl.addEventListener('input', updateWhatsAppLink);
+      copyWaLinkBtn.addEventListener('click', () => {
+        if (!waGeneratedUrlEl.value) {
+          showToast('Enter a valid WhatsApp number first.');
+          return;
+        }
+        copyToClipboard(waGeneratedUrlEl.value, 'WhatsApp link copied!');
+      });
+      updateWhatsAppLink();
+
+      // =========================================================================
+      // TOOL 05: WhatsApp Status Flyer & Promo Card Maker (1080x1080 PNG)
+      // =========================================================================
+      const flyerCanvas = document.getElementById('statusFlyerCanvas');
+      const flyerCtx = flyerCanvas ? flyerCanvas.getContext('2d') : null;
+      const flyerBadgeInput = document.getElementById('flyerBadgeInput');
+      const flyerPriceInput = document.getElementById('flyerPriceInput');
+      const flyerHeadlineInput = document.getElementById('flyerHeadlineInput');
+      const flyerSubtextInput = document.getElementById('flyerSubtextInput');
+      const flyerBrandInput = document.getElementById('flyerBrandInput');
+      const flyerContactInput = document.getElementById('flyerContactInput');
+      const downloadFlyerPngBtn = document.getElementById('downloadFlyerPngBtn');
+
+      const FLYER_THEMES = {
+        naija: { bg1: '#064e3b', bg2: '#022c22', accent: '#34d399', pillBg: '#065f46', pillText: '#ecfdf5', text: '#ffffff', muted: '#d1fae5' },
+        midnight: { bg1: '#0f172a', bg2: '#020617', accent: '#fbbf24', pillBg: '#1e293b', pillText: '#fde68a', text: '#ffffff', muted: '#cbd5e1' },
+        royal: { bg1: '#1e1b4b', bg2: '#090d16', accent: '#38bdf8', pillBg: '#312e81', pillText: '#e0f2fe', text: '#ffffff', muted: '#c7d2fe' },
+        sunset: { bg1: '#4c0519', bg2: '#1c040c', accent: '#fb923c', pillBg: '#881337', pillText: '#ffedd5', text: '#ffffff', muted: '#fecdd3' }
+      };
+      let activeFlyerTheme = 'naija';
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = (text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let current = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = current ? `${current} ${words[i]}` : words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = words[i];
+            if (maxLines && lines.length >= maxLines) break;
+          }
+        }
+        if (current && (!maxLines || lines.length < maxLines)) {
+          lines.push(current);
+        }
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, x, y + idx * lineHeight);
+        });
+        return y + lines.length * lineHeight;
+      }
+
+      function renderStatusFlyer() {
+        if (!flyerCanvas || !flyerCtx) return;
+        const size = 1080;
+        flyerCanvas.width = size;
+        flyerCanvas.height = size;
+        const theme = FLYER_THEMES[activeFlyerTheme] || FLYER_THEMES.naija;
+
+        const grad = flyerCtx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, theme.bg1);
+        grad.addColorStop(1, theme.bg2);
+        flyerCtx.fillStyle = grad;
+        flyerCtx.fillRect(0, 0, size, size);
+
+        // Subtle decorative circles
+        flyerCtx.fillStyle = 'rgba(255,255,255,0.04)';
+        flyerCtx.beginPath();
+        flyerCtx.arc(940, 160, 240, 0, Math.PI * 2);
+        flyerCtx.fill();
+
+        flyerCtx.beginPath();
+        flyerCtx.arc(140, 940, 200, 0, Math.PI * 2);
+        flyerCtx.fill();
+
+        // Outer border frame
+        flyerCtx.strokeStyle = 'rgba(255,255,255,0.14)';
+        flyerCtx.lineWidth = 4;
+        flyerCtx.strokeRect(44, 44, size - 88, size - 88);
+
+        // Top badge pill
+        const badgeText = (flyerBadgeInput.value || 'SPECIAL OFFER').toUpperCase();
+        flyerCtx.font = 'bold 28px Inter, sans-serif';
+        const badgeW = Math.min(size - 180, flyerCtx.measureText(badgeText).width + 56);
+        flyerCtx.fillStyle = theme.pillBg;
+        flyerCtx.beginPath();
+        flyerCtx.roundRect(96, 96, badgeW, 56, 28);
+        flyerCtx.fill();
+
+        flyerCtx.fillStyle = theme.pillText;
+        flyerCtx.fillText(badgeText, 124, 134);
+
+        // Headline
+        flyerCtx.fillStyle = theme.text;
+        flyerCtx.font = '800 62px Inter, sans-serif';
+        const nextY = drawWrappedText(
+          flyerCtx,
+          flyerHeadlineInput.value || 'Your Headline Here',
+          96,
+          250,
+          size - 192,
+          76,
+          4
+        );
+
+        // Price / Key Offer Callout Box
+        const priceText = flyerPriceInput.value || '₦2,500';
+        flyerCtx.fillStyle = 'rgba(255,255,255,0.08)';
+        flyerCtx.beginPath();
+        flyerCtx.roundRect(96, Math.max(nextY + 24, 520), size - 192, 130, 24);
+        flyerCtx.fill();
+
+        flyerCtx.fillStyle = theme.accent;
+        flyerCtx.font = '800 68px Inter, sans-serif';
+        flyerCtx.fillText(priceText, 132, Math.max(nextY + 24, 520) + 88);
+
+        // Subtext details
+        flyerCtx.fillStyle = theme.muted;
+        flyerCtx.font = '500 34px Inter, sans-serif';
+        drawWrappedText(
+          flyerCtx,
+          flyerSubtextInput.value || '',
+          96,
+          Math.max(nextY + 190, 690),
+          size - 192,
+          48,
+          3
+        );
+
+        // Footer Brand & Contact bar
+        flyerCtx.fillStyle = 'rgba(0,0,0,0.28)';
+        flyerCtx.fillRect(44, size - 170, size - 88, 126);
+
+        flyerCtx.fillStyle = theme.text;
+        flyerCtx.font = '700 34px Inter, sans-serif';
+        flyerCtx.fillText(flyerBrandInput.value || 'NaijaPulse Vendor', 96, size - 108);
+
+        flyerCtx.fillStyle = theme.accent;
+        flyerCtx.font = '700 30px Inter, sans-serif';
+        const contactText = flyerContactInput.value || '';
+        const cw = flyerCtx.measureText(contactText).width;
+        flyerCtx.fillText(contactText, Math.max(96, size - 96 - cw), size - 108);
+      }
+
+      document.querySelectorAll('.flyer-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFlyerTheme = btn.getAttribute('data-flyer-theme') || 'naija';
+          document.querySelectorAll('.flyer-theme-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-brand-600', active);
+            b.classList.toggle('border-transparent', !active);
+          });
+          renderStatusFlyer();
+        });
+      });
+
+      [flyerBadgeInput, flyerPriceInput, flyerHeadlineInput, flyerSubtextInput, flyerBrandInput, flyerContactInput].forEach((el) => {
+        el.addEventListener('input', renderStatusFlyer);
+      });
+
+      if (downloadFlyerPngBtn) {
+        downloadFlyerPngBtn.addEventListener('click', () => {
+          renderStatusFlyer();
+          try {
+            const link = document.createElement('a');
+            link.download = 'naijapulse-status-flyer.png';
+            link.href = flyerCanvas.toDataURL('image/png');
+            link.click();
+            showToast('1080×1080 PNG flyer downloaded!');
+          } catch (_) {
+            showToast('Could not export image in this browser view.');
+          }
+        });
+      }
+      renderStatusFlyer();
+
+      // =========================================================================
+      // TOOL 06: Instant Naira Invoice & Receipt Generator
+      // =========================================================================
+      const bizNameInput = document.getElementById('bizNameInput');
+      const customerNameInput = document.getElementById('customerNameInput');
+      const receiptStatusSelect = document.getElementById('receiptStatusSelect');
+      const deliveryFeeInput = document.getElementById('deliveryFeeInput');
+      const receiptItemsContainer = document.getElementById('receiptItemsContainer');
+      const addReceiptItemBtn = document.getElementById('addReceiptItemBtn');
+      const printReceiptBtn = document.getElementById('printReceiptBtn');
+      const shareReceiptWaBtn = document.getElementById('shareReceiptWaBtn');
+
+      const previewBizName = document.getElementById('previewBizName');
+      const previewCustomerName = document.getElementById('previewCustomerName');
+      const previewStatusBadge = document.getElementById('previewStatusBadge');
+      const previewReceiptDate = document.getElementById('previewReceiptDate');
+      const previewReceiptRef = document.getElementById('previewReceiptRef');
+      const previewItemsTableBody = document.getElementById('previewItemsTableBody');
+      const previewSubtotal = document.getElementById('previewSubtotal');
+      const previewDelivery = document.getElementById('previewDelivery');
+      const previewGrandTotal = document.getElementById('previewGrandTotal');
+
+      if (previewReceiptDate) {
+        previewReceiptDate.textContent = new Date().toLocaleDateString('en-NG', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+      if (previewReceiptRef) {
+        previewReceiptRef.textContent = 'NPH-' + String(Date.now()).slice(-5);
+      }
+
+      let receiptItems = [
+        { name: '20,000mAh Fast Powerbank', qty: 1, price: 18500 },
+        { name: 'Type-C Braided Cable', qty: 2, price: 2500 }
+      ];
+
+      function renderReceiptBuilderAndPreview() {
+        receiptItemsContainer.innerHTML = '';
+        receiptItems.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-12 gap-2 items-center';
+          row.innerHTML = `
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" aria-label="Item name" data-r-idx="${idx}" data-r-field="name" class="r-item-input col-span-5 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm text-slate-900" />
+            <input type="number" min="1" value="${item.qty}" aria-label="Quantity" data-r-idx="${idx}" data-r-field="qty" class="r-item-input col-span-2 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs sm:text-sm text-center text-slate-900" />
+            <input type="number" min="0" value="${item.price}" aria-label="Unit price in Naira" data-r-idx="${idx}" data-r-field="price" class="r-item-input col-span-3 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs sm:text-sm text-right text-slate-900" />
+            <button type="button" data-r-del="${idx}" aria-label="Remove item" class="r-item-del col-span-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-2 text-xs">✕</button>
+          `;
+          receiptItemsContainer.appendChild(row);
+        });
+
+        receiptItemsContainer.querySelectorAll('.r-item-input').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const i = Number(inp.getAttribute('data-r-idx'));
+            const field = inp.getAttribute('data-r-field');
+            if (field === 'name') receiptItems[i].name = inp.value;
+            if (field === 'qty') receiptItems[i].qty = Math.max(1, parseInt(inp.value, 10) || 1);
+            if (field === 'price') receiptItems[i].price = Math.max(0, parseFloat(inp.value) || 0);
+            updateReceiptTotalsOnly();
+          });
+        });
+
+        receiptItemsContainer.querySelectorAll('.r-item-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-r-del'));
+            if (receiptItems.length > 1) {
+              receiptItems.splice(i, 1);
+              renderReceiptBuilderAndPreview();
+            } else {
+              showToast('Keep at least one receipt item.');
+            }
+          });
+        });
+
+        updateReceiptTotalsOnly();
+      }
+
+      function updateReceiptTotalsOnly() {
+        previewBizName.textContent = (bizNameInput.value || 'Business Receipt').trim();
+        previewCustomerName.textContent = (customerNameInput.value || 'Valued Customer').trim();
+        previewStatusBadge.textContent = receiptStatusSelect.value;
+
+        let subtotal = 0;
+        previewItemsTableBody.innerHTML = '';
+        receiptItems.forEach((it) => {
+          const lineTotal = (it.qty || 1) * (it.price || 0);
+          subtotal += lineTotal;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2 pr-2 font-medium">${(it.name || 'Item').replace(/</g, '&lt;')}</td>
+            <td class="py-2 px-2 text-center">${it.qty || 1}</td>
+            <td class="py-2 pl-2 text-right font-semibold">${formatNaira(lineTotal)}</td>
+          `;
+          previewItemsTableBody.appendChild(tr);
+        });
+
+        const delivery = Math.max(0, parseFloat(deliveryFeeInput.value) || 0);
+        const grand = subtotal + delivery;
+        previewSubtotal.textContent = formatNaira(subtotal);
+        previewDelivery.textContent = formatNaira(delivery);
+        previewGrandTotal.textContent = formatNaira(grand);
+      }
+
+      if (addReceiptItemBtn) {
+        addReceiptItemBtn.addEventListener('click', () => {
+          receiptItems.push({ name: 'New Item / Service', qty: 1, price: 2000 });
+          renderReceiptBuilderAndPreview();
+        });
+      }
+      [bizNameInput, customerNameInput, receiptStatusSelect, deliveryFeeInput].forEach((el) => {
+        el.addEventListener('input', updateReceiptTotalsOnly);
+        el.addEventListener('change', updateReceiptTotalsOnly);
+      });
+      if (printReceiptBtn) {
+        printReceiptBtn.addEventListener('click', () => window.print());
+      }
+      if (shareReceiptWaBtn) {
+        shareReceiptWaBtn.addEventListener('click', () => {
+          const lines = receiptItems.map((it) => `- ${it.name} x${it.qty}: ${formatNaira((it.qty || 1) * (it.price || 0))}`).join('\n');
+          const summary = `*${previewBizName.textContent}* (${previewStatusBadge.textContent})\nCustomer: ${previewCustomerName.textContent}\n${lines}\nDelivery: ${previewDelivery.textContent}\n*Total: ${previewGrandTotal.textContent}*`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+      renderReceiptBuilderAndPreview();
+
+      // =========================================================================
+      // TOOL 07: Nigerian University & Polytechnic CGPA Calculator
+      // =========================================================================
+      const cgpaScaleSelect = document.getElementById('cgpaScaleSelect');
+      const prevCgpaInput = document.getElementById('prevCgpaInput');
+      const prevUnitsInput = document.getElementById('prevUnitsInput');
+      const cgpaCoursesContainer = document.getElementById('cgpaCoursesContainer');
+      const addCourseRowBtn = document.getElementById('addCourseRowBtn');
+      const clearCoursesBtn = document.getElementById('clearCoursesBtn');
+      const shareCgpaBtn = document.getElementById('shareCgpaBtn');
+
+      const semesterGpaOut = document.getElementById('semesterGpaOut');
+      const cumulativeCgpaOut = document.getElementById('cumulativeCgpaOut');
+      const semesterUnitsOut = document.getElementById('semesterUnitsOut');
+      const semesterPointsOut = document.getElementById('semesterPointsOut');
+      const totalCumulativeUnitsOut = document.getElementById('totalCumulativeUnitsOut');
+      const cgpaClassBadge = document.getElementById('cgpaClassBadge');
+      const cgpaAdviceBox = document.getElementById('cgpaAdviceBox');
+
+      const CGPA_STORAGE_KEY = 'naijapulse_cgpa_v1';
+      const GRADE_TABLES = {
+        '5.0': [
+          { label: 'A (70–100)', pts: 5.0 },
+          { label: 'B (60–69)', pts: 4.0 },
+          { label: 'C (50–59)', pts: 3.0 },
+          { label: 'D (45–49)', pts: 2.0 },
+          { label: 'E (40–44)', pts: 1.0 },
+          { label: 'F (0–39)', pts: 0.0 }
+        ],
+        '4.0': [
+          { label: 'A (75–100)', pts: 4.0 },
+          { label: 'AB (70–74)', pts: 3.5 },
+          { label: 'B (65–69)', pts: 3.25 },
+          { label: 'BC (60–64)', pts: 3.0 },
+          { label: 'C (55–59)', pts: 2.75 },
+          { label: 'CD (50–54)', pts: 2.5 },
+          { label: 'D (45–49)', pts: 2.25 },
+          { label: 'E (40–44)', pts: 2.0 },
+          { label: 'F (0–39)', pts: 0.0 }
+        ]
+      };
+
+      const DEFAULT_COURSES = [
+        { code: 'CSC 201', units: 3, pts: 5.0 },
+        { code: 'MTH 201', units: 3, pts: 4.0 },
+        { code: 'GST 201', units: 2, pts: 5.0 },
+        { code: 'STA 205', units: 3, pts: 4.0 },
+        { code: 'PHY 203', units: 3, pts: 5.0 }
+      ];
+
+      let courses = DEFAULT_COURSES.map((c) => ({ ...c }));
+
+      function saveCgpaState() {
+        try {
+          localStorage.setItem(CGPA_STORAGE_KEY, JSON.stringify({
+            scale: cgpaScaleSelect.value,
+            prevCgpa: prevCgpaInput.value,
+            prevUnits: prevUnitsInput.value,
+            courses
+          }));
+        } catch (_) {}
+      }
+
+      function getStandingLabel(cgpa, scale) {
+        if (scale === '4.0') {
+          if (cgpa >= 3.5) return 'Distinction';
+          if (cgpa >= 3.0) return 'Upper Credit';
+          if (cgpa >= 2.5) return 'Lower Credit';
+          if (cgpa >= 2.0) return 'Pass';
+          return 'Probation / Carry-Over';
+        }
+        if (cgpa >= 4.5) return 'First Class Honours';
+        if (cgpa >= 3.5) return 'Second Class Upper (2:1)';
+        if (cgpa >= 2.4) return 'Second Class Lower (2:2)';
+        if (cgpa >= 1.5) return 'Third Class';
+        return 'Probation / Pass';
+      }
+
+      function renderCgpaRows() {
+        const scale = cgpaScaleSelect.value;
+        const grades = GRADE_TABLES[scale] || GRADE_TABLES['5.0'];
+        cgpaCoursesContainer.innerHTML = '';
+
+        courses.forEach((c, idx) => {
+          const optionsHtml = grades
+            .map((g) => `<option value="${g.pts}" ${Math.abs(Number(c.pts) - g.pts) < 0.01 ? 'selected' : ''}>${g.label} (${g.pts.toFixed(2)})</option>`)
+            .join('');
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-12 gap-2 items-center';
+          row.innerHTML = `
+            <input type="text" value="${c.code.replace(/"/g, '&quot;')}" aria-label="Course code" data-c-idx="${idx}" data-c-field="code" class="c-inp col-span-4 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-slate-900" />
+            <input type="number" min="1" max="10" value="${c.units}" aria-label="Credit units" data-c-idx="${idx}" data-c-field="units" class="c-inp col-span-2 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs sm:text-sm text-center text-slate-900" />
+            <select aria-label="Grade" data-c-idx="${idx}" data-c-field="pts" class="c-inp col-span-4 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs sm:text-sm text-slate-900">${optionsHtml}</select>
+            <button type="button" data-c-del="${idx}" aria-label="Remove course" class="c-del col-span-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-2 text-xs">✕</button>
+          `;
+          cgpaCoursesContainer.appendChild(row);
+        });
+
+        cgpaCoursesContainer.querySelectorAll('.c-inp').forEach((el) => {
+          el.addEventListener('input', () => {
+            const i = Number(el.getAttribute('data-c-idx'));
+            const field = el.getAttribute('data-c-field');
+            if (field === 'code') courses[i].code = el.value;
+            if (field === 'units') courses[i].units = Math.max(1, parseInt(el.value, 10) || 1);
+            if (field === 'pts') courses[i].pts = parseFloat(el.value) || 0;
+            recalculateCgpa();
+          });
+          el.addEventListener('change', () => {
+            const i = Number(el.getAttribute('data-c-idx'));
+            const field = el.getAttribute('data-c-field');
+            if (field === 'pts') courses[i].pts = parseFloat(el.value) || 0;
+            recalculateCgpa();
+          });
+        });
+
+        cgpaCoursesContainer.querySelectorAll('.c-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-c-del'));
+            if (courses.length > 1) {
+              courses.splice(i, 1);
+              renderCgpaRows();
+              recalculateCgpa();
+            } else {
+              showToast('Keep at least one course row.');
+            }
+          });
+        });
+
+        recalculateCgpa();
+      }
+
+      function recalculateCgpa() {
+        const scale = cgpaScaleSelect.value;
+        const maxScale = parseFloat(scale) || 5.0;
+        const grades = GRADE_TABLES[scale] || GRADE_TABLES['5.0'];
+
+        let semUnits = 0;
+        let semPoints = 0;
+        courses.forEach((c) => {
+          const u = Math.max(1, Number(c.units) || 1);
+          const validPts = grades.some((g) => Math.abs(g.pts - Number(c.pts)) < 0.01)
+            ? Number(c.pts)
+            : Math.min(maxScale, Number(c.pts) || 0);
+          semUnits += u;
+          semPoints += u * validPts;
+        });
+
+        const semGpa = semUnits > 0 ? semPoints / semUnits : 0;
+        const prevCgpaRaw = parseFloat(prevCgpaInput.value);
+        const prevUnitsRaw = parseFloat(prevUnitsInput.value);
+        const hasPrev = Number.isFinite(prevCgpaRaw) && Number.isFinite(prevUnitsRaw) && prevUnitsRaw > 0;
+
+        const prevPoints = hasPrev ? Math.min(maxScale, Math.max(0, prevCgpaRaw)) * prevUnitsRaw : 0;
+        const totalUnits = semUnits + (hasPrev ? prevUnitsRaw : 0);
+        const cumCgpa = totalUnits > 0 ? (semPoints + prevPoints) / totalUnits : semGpa;
+
+        semesterGpaOut.textContent = semGpa.toFixed(2);
+        cumulativeCgpaOut.textContent = cumCgpa.toFixed(2);
+        semesterUnitsOut.textContent = `${semUnits} Units`;
+        semesterPointsOut.textContent = `${semPoints.toFixed(2)} Points`;
+        totalCumulativeUnitsOut.textContent = `${totalUnits} Units`;
+        cgpaClassBadge.textContent = getStandingLabel(cumCgpa, scale);
+
+        if (cumCgpa >= maxScale * 0.88) {
+          cgpaAdviceBox.textContent = 'Top-tier standing! Protect high-unit courses with early past-question revision.';
+        } else if (cumCgpa >= maxScale * 0.7) {
+          cgpaAdviceBox.textContent = 'Solid standing! Targeting A grades in 3-unit courses will lift your CGPA noticeably.';
+        } else {
+          cgpaAdviceBox.textContent = 'Focus on attendance, continuous assessment (CA) marks, and clearing any low-grade or carry-over units.';
+        }
+
+        saveCgpaState();
+      }
+
+      try {
+        const savedCgpa = JSON.parse(localStorage.getItem(CGPA_STORAGE_KEY) || 'null');
+        if (savedCgpa) {
+          if (savedCgpa.scale) cgpaScaleSelect.value = savedCgpa.scale;
+          if (savedCgpa.prevCgpa !== undefined) prevCgpaInput.value = savedCgpa.prevCgpa;
+          if (savedCgpa.prevUnits !== undefined) prevUnitsInput.value = savedCgpa.prevUnits;
+          if (Array.isArray(savedCgpa.courses) && savedCgpa.courses.length) {
+            courses = savedCgpa.courses;
+          }
+        }
+      } catch (_) {}
+
+      cgpaScaleSelect.addEventListener('change', () => {
+        const maxS = parseFloat(cgpaScaleSelect.value) || 5.0;
+        courses = courses.map((c) => ({ ...c, pts: Math.min(maxS, Number(c.pts) || 0) }));
+        renderCgpaRows();
+      });
+      prevCgpaInput.addEventListener('input', recalculateCgpa);
+      prevUnitsInput.addEventListener('input', recalculateCgpa);
+      addCourseRowBtn.addEventListener('click', () => {
+        courses.push({ code: `NEW ${100 + courses.length}`, units: 2, pts: 4.0 });
+        renderCgpaRows();
+      });
+      clearCoursesBtn.addEventListener('click', () => {
+        courses = DEFAULT_COURSES.map((c) => ({ ...c }));
+        prevCgpaInput.value = '';
+        prevUnitsInput.value = '';
+        renderCgpaRows();
+        showToast('Restored sample courses.');
+      });
+      if (shareCgpaBtn) {
+        shareCgpaBtn.addEventListener('click', () => {
+          shareOnWhatsApp(`My Semester GPA is ${semesterGpaOut.textContent} and CGPA is ${cumulativeCgpaOut.textContent} (${cgpaClassBadge.textContent}) — calculated on NaijaPulse Hub:`);
+        });
+      }
+      renderCgpaRows();
+
+      // =========================================================================
+      // TOOL 08: Daily Nigerian Trivia & Hustle Quiz
+      // =========================================================================
+      const QUIZ_BANK = [
+        {
+          tag: 'Naija Facts',
+          q: 'Which Nigerian city is famous for its historic terracotta sculptures and ancient bronze casting traditions?',
+          options: ['Benin City / Ife', 'Calabar', 'Enugu', 'Jos'],
+          ans: 0,
+          why: 'Ancient Ife and Benin are globally celebrated for bronze, brass, and terracotta craftsmanship.'
+        },
+        {
+          tag: 'Hustle Smarts',
+          q: 'If you buy an item for ₦4,000 and sell for ₦5,200, what is your gross profit per unit?',
+          options: ['₦800', '₦1,200', '₦1,500', '₦9,200'],
+          ans: 1,
+          why: '₦5,200 selling price minus ₦4,000 cost equals ₦1,200 gross profit before extra delivery/data costs.'
+        },
+        {
+          tag: 'Campus & Study',
+          q: 'Why do 3-unit or 4-unit courses impact your GPA more than a 1-unit course?',
+          options: [
+            'They are graded out of 200',
+            'Quality points equal course units × grade point',
+            '1-unit courses never count',
+            'They ignore exam scores'
+          ],
+          ans: 1,
+          why: 'Higher credit units carry greater weight when computing total quality points divided by total units.'
+        },
+        {
+          tag: 'Digital Hustle',
+          q: 'What is the cleanest WhatsApp link format to open a direct chat with a Nigerian number 08012345678?',
+          options: ['https://wa.me/2348012345678', 'https://wa.me/08012345678', 'http://whatsapp.com/8012345678', 'wa://234-080'],
+          ans: 0,
+          why: 'wa.me links use international format without the leading zero or plus sign: 2348012345678.'
+        },
+        {
+          tag: 'Money Discipline',
+          q: 'Why should you separate restock capital from net profit in a small hustle?',
+          options: [
+            'So you can buy inventory again without borrowing',
+            'So bank alerts look longer',
+            'Because profit cannot be spent',
+            'To avoid counting sales'
+          ],
+          ans: 0,
+          why: 'Protecting your restock capital keeps your hustle running smoothly instead of running out of stock.'
+        }
+      ];
+
+      const QUIZ_STORAGE_KEY = 'naijapulse_quiz_v1';
+      let quizState = { idx: 0, score: 0, streak: 0, lastDay: '' };
+      try {
+        const parsed = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || 'null');
+        if (parsed) quizState = { ...quizState, ...parsed };
+      } catch (_) {}
+
+      const quizQuestionTag = document.getElementById('quizQuestionTag');
+      const quizCategoryLabel = document.getElementById('quizCategoryLabel');
+      const quizScoreDisplay = document.getElementById('quizScoreDisplay');
+      const quizStreakDisplay = document.getElementById('quizStreakDisplay');
+      const heroStreakBadge = document.getElementById('heroStreakBadge');
+      const quizQuestionText = document.getElementById('quizQuestionText');
+      const quizOptionsContainer = document.getElementById('quizOptionsContainer');
+      const quizExplanationBox = document.getElementById('quizExplanationBox');
+      const nextQuizBtn = document.getElementById('nextQuizBtn');
+      const practiceBankBtn = document.getElementById('practiceBankBtn');
+      const shareQuizResultBtn = document.getElementById('shareQuizResultBtn');
+
+      let answeredCurrent = false;
+
+      function saveQuizState() {
+        try {
+          localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(quizState));
+        } catch (_) {}
+        quizScoreDisplay.textContent = `Score: ${quizState.score}`;
+        quizStreakDisplay.textContent = `Streak: ${quizState.streak}d`;
+        if (heroStreakBadge) heroStreakBadge.textContent = `Quiz Streak: ${quizState.streak} days`;
+      }
+
+      function renderQuizQuestion() {
+        answeredCurrent = false;
+        const item = QUIZ_BANK[quizState.idx % QUIZ_BANK.length];
+        quizQuestionTag.textContent = `Question ${(quizState.idx % QUIZ_BANK.length) + 1}`;
+        quizCategoryLabel.textContent = item.tag;
+        quizQuestionText.textContent = item.q;
+        quizExplanationBox.classList.add('hidden');
+        quizOptionsContainer.innerHTML = '';
+
+        item.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-xl border border-slate-300 hover:border-brand-600 hover:bg-brand-50/60 px-4 py-3 text-sm sm:text-base font-medium text-slate-800 transition-colors';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const isCorrect = optIdx === item.ans;
+
+            quizOptionsContainer.querySelectorAll('button').forEach((b, bIdx) => {
+              b.disabled = true;
+              if (bIdx === item.ans) {
+                b.className = 'w-full text-left rounded-xl border-2 border-brand-600 bg-brand-50 px-4 py-3 text-sm sm:text-base font-bold text-brand-900';
+              } else if (bIdx === optIdx && !isCorrect) {
+                b.className = 'w-full text-left rounded-xl border-2 border-rose-500 bg-rose-50 px-4 py-3 text-sm sm:text-base font-semibold text-rose-900';
+              }
+            });
+
+            quizExplanationBox.classList.remove('hidden', 'bg-brand-50', 'text-brand-900', 'border-brand-200', 'bg-amber-50', 'text-amber-900', 'border-amber-200', 'border');
+            if (isCorrect) {
+              quizState.score += 10;
+              if (quizState.lastDay !== todayStr) {
+                quizState.streak += 1;
+                quizState.lastDay = todayStr;
+              }
+              quizExplanationBox.classList.add('border', 'bg-brand-50', 'text-brand-900', 'border-brand-200');
+              quizExplanationBox.textContent = `Correct (+10 pts)! ${item.why}`;
+            } else {
+              quizExplanationBox.classList.add('border', 'bg-amber-50', 'text-amber-900', 'border-amber-200');
+              quizExplanationBox.textContent = `Not quite. ${item.why}`;
+            }
+            saveQuizState();
+          });
+          quizOptionsContainer.appendChild(btn);
+        });
+        saveQuizState();
+      }
+
+      nextQuizBtn.addEventListener('click', () => {
+        quizState.idx = (quizState.idx + 1) % QUIZ_BANK.length;
+        saveQuizState();
+        renderQuizQuestion();
+      });
+      practiceBankBtn.addEventListener('click', () => {
+        quizState.idx = Math.floor(Math.random() * QUIZ_BANK.length);
+        saveQuizState();
+        renderQuizQuestion();
+      });
+      if (shareQuizResultBtn) {
+        shareQuizResultBtn.addEventListener('click', () => {
+          shareOnWhatsApp(`I scored ${quizState.score} pts (${quizState.streak}d streak) on the NaijaPulse Daily Quiz — beat my score:`);
+        });
+      }
+      renderQuizQuestion();
+
+      // =========================================================================
+      // TOOL 09: 25-Min Study & Hustle Focus Timer + Task List
+      // =========================================================================
+      const timerCountdownDisplay = document.getElementById('timerCountdownDisplay');
+      const timerModeLabel = document.getElementById('timerModeLabel');
+      const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+      const resetTimerBtn = document.getElementById('resetTimerBtn');
+      const completedSessionsOut = document.getElementById('completedSessionsOut');
+      const focusTaskForm = document.getElementById('focusTaskForm');
+      const focusTaskInput = document.getElementById('focusTaskInput');
+      const focusTaskList = document.getElementById('focusTaskList');
+
+      const FOCUS_STORAGE_KEY = 'naijapulse_focus_v1';
+      let selectedMinutes = 25;
+      let secondsLeft = 25 * 60;
+      let timerInterval = null;
+      let completedSessions = 0;
+      let focusTasks = [
+        { text: 'Review 15 past questions or key notes', done: false },
+        { text: 'Reply pending customer/order messages', done: false }
+      ];
+
+      try {
+        const savedFocus = JSON.parse(localStorage.getItem(FOCUS_STORAGE_KEY) || 'null');
+        if (savedFocus) {
+          if (typeof savedFocus.sessions === 'number') completedSessions = savedFocus.sessions;
+          if (Array.isArray(savedFocus.tasks)) focusTasks = savedFocus.tasks;
+        }
+      } catch (_) {}
+
+      function saveFocusState() {
+        try {
+          localStorage.setItem(FOCUS_STORAGE_KEY, JSON.stringify({
+            sessions: completedSessions,
+            tasks: focusTasks
+          }));
+        } catch (_) {}
+        completedSessionsOut.textContent = String(completedSessions);
+      }
+
+      function renderTimerDisplay() {
+        const mins = Math.floor(secondsLeft / 60);
+        const secs = secondsLeft % 60;
+        timerCountdownDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function playCompletionBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 740;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            osc.stop();
+            ctx.close();
+          }, 350);
+        } catch (_) {}
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        toggleTimerBtn.textContent = 'Start';
+      }
+
+      toggleTimerBtn.addEventListener('click', () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        toggleTimerBtn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            secondsLeft = 0;
+            renderTimerDisplay();
+            stopTimer();
+            playCompletionBeep();
+            if (selectedMinutes >= 20) {
+              completedSessions += 1;
+              saveFocusState();
+            }
+            showToast('Focus block complete! Take a short breather.');
+            secondsLeft = selectedMinutes * 60;
+            renderTimerDisplay();
+            return;
+          }
+          renderTimerDisplay();
+        }, 1000);
+      });
+
+      resetTimerBtn.addEventListener('click', () => {
+        stopTimer();
+        secondsLeft = selectedMinutes * 60;
+        renderTimerDisplay();
+      });
+
+      document.querySelectorAll('.timer-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          selectedMinutes = parseInt(btn.getAttribute('data-timer-mins') || '25', 10);
+          secondsLeft = selectedMinutes * 60;
+          timerModeLabel.textContent = selectedMinutes === 5 ? 'Short Break' : 'Focus Session';
+          document.querySelectorAll('.timer-mode-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-brand-700', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-slate-800', !active);
+            b.classList.toggle('text-slate-200', !active);
+          });
+          renderTimerDisplay();
+        });
+      });
+
+      function renderFocusTasks() {
+        focusTaskList.innerHTML = '';
+        focusTasks.forEach((t, idx) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-sm';
+          li.innerHTML = `
+            <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" ${t.done ? 'checked' : ''} data-t-idx="${idx}" class="t-check w-4 h-4 rounded accent-brand-700" />
+              <span class="${t.done ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${t.text.replace(/</g, '&lt;')}</span>
+            </label>
+            <button type="button" data-t-del="${idx}" aria-label="Delete task" class="t-del text-xs font-bold text-slate-400 hover:text-rose-600 px-2">✕</button>
+          `;
+          focusTaskList.appendChild(li);
+        });
+
+        focusTaskList.querySelectorAll('.t-check').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const i = Number(chk.getAttribute('data-t-idx'));
+            focusTasks[i].done = chk.checked;
+            saveFocusState();
+            renderFocusTasks();
+          });
+        });
+
+        focusTaskList.querySelectorAll('.t-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.getAttribute('data-t-del'));
+            focusTasks.splice(i, 1);
+            saveFocusState();
+            renderFocusTasks();
+          });
+        });
+      }
+
+      focusTaskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = (focusTaskInput.value || '').trim();
+        if (!val) return;
+        focusTasks.unshift({ text: val, done: false });
+        focusTaskInput.value = '';
+        saveFocusState();
+        renderFocusTasks();
+      });
+
+      saveFocusState();
+      renderTimerDisplay();
+      renderFocusTasks();
+
+      // =========================================================================
+      // TOOL 10: Data & Airtime Cost + Bundle Planner
+      // =========================================================================
+      const dataHorizonSelect = document.getElementById('dataHorizonSelect');
+      const dataBudgetNairaInput = document.getElementById('dataBudgetNairaInput');
+      const bundleCostPerGbInput = document.getElementById('bundleCostPerGbInput');
+      const dailyVideoMinsInput = document.getElementById('dailyVideoMinsInput');
+      const dailyClassMinsInput = document.getElementById('dailyClassMinsInput');
+      const dailyBrowseMinsInput = document.getElementById('dailyBrowseMinsInput');
+      const weeklyDownloadMbInput = document.getElementById('weeklyDownloadMbInput');
+      const remainingBundleGbInput = document.getElementById('remainingBundleGbInput');
+      const daysRemainingInCycleInput = document.getElementById('daysRemainingInCycleInput');
+      const dataDaysLeftLabel = document.getElementById('dataDaysLeftLabel');
+      const dataBudgetFitBadge = document.getElementById('dataBudgetFitBadge');
+      const estDataNeededGbOut = document.getElementById('estDataNeededGbOut');
+      const estDataCostNairaOut = document.getElementById('estDataCostNairaOut');
+      const recommendedBundleTierOut = document.getElementById('recommendedBundleTierOut');
+      const safeDailyGbOut = document.getElementById('safeDailyGbOut');
+      const projectedRemainingUsageOut = document.getElementById('projectedRemainingUsageOut');
+      const dataBudgetDeltaOut = document.getElementById('dataBudgetDeltaOut');
+      const dataTipBox = document.getElementById('dataTipBox');
+      const shareDataPlanBtn = document.getElementById('shareDataPlanBtn');
+
+      const DATA_PLANNER_KEY = 'naijapulse_data_planner_v1';
+
+      function saveDataPlannerState() {
+        try {
+          localStorage.setItem(DATA_PLANNER_KEY, JSON.stringify({
+            horizon: dataHorizonSelect.value,
+            budget: dataBudgetNairaInput.value,
+            costPerGb: bundleCostPerGbInput.value,
+            video: dailyVideoMinsInput.value,
+            clazz: dailyClassMinsInput.value,
+            browse: dailyBrowseMinsInput.value,
+            dlWeek: weeklyDownloadMbInput.value,
+            remGb: remainingBundleGbInput.value,
+            daysLeft: daysRemainingInCycleInput.value
+          }));
+        } catch (_) {}
+      }
+
+      function updateDataPlanner() {
+        const days = Math.max(1, parseInt(dataHorizonSelect.value, 10) || 30);
+        const budget = Math.max(0, parseFloat(dataBudgetNairaInput.value) || 0);
+        const costPerGb = Math.max(50, parseFloat(bundleCostPerGbInput.value) || 450);
+
+        const videoMins = Math.max(0, parseFloat(dailyVideoMinsInput.value) || 0);
+        const classMins = Math.max(0, parseFloat(dailyClassMinsInput.value) || 0);
+        const browseMins = Math.max(0, parseFloat(dailyBrowseMinsInput.value) || 0);
+        const weeklyDlMb = Math.max(0, parseFloat(weeklyDownloadMbInput.value) || 0);
+
+        const videoMbDay = videoMins * 8;
+        const classMbDay = classMins * 3.5;
+        const browseMbDay = browseMins * 1.5;
+        const dlMbDay = weeklyDlMb / 7;
+
+        const totalMbDay = videoMbDay + classMbDay + browseMbDay + dlMbDay;
+        const totalGbPeriod = (totalMbDay * days) / 1024;
+        const estCost = totalGbPeriod * costPerGb;
+
+        const remGb = Math.max(0, parseFloat(remainingBundleGbInput.value) || 0);
+        const daysLeft = Math.max(1, parseInt(daysRemainingInCycleInput.value, 10) || 20);
+        const safeDailyGb = remGb / daysLeft;
+        const projectedRemGb = (totalMbDay * daysLeft) / 1024;
+        const delta = estCost - budget;
+
+        estDataNeededGbOut.textContent = `${totalGbPeriod.toFixed(1)} GB`;
+        estDataCostNairaOut.textContent = formatNaira(estCost);
+        dataDaysLeftLabel.textContent = `${daysLeft} days left in cycle`;
+        safeDailyGbOut.textContent = `${safeDailyGb.toFixed(2)} GB / day`;
+        projectedRemainingUsageOut.textContent = `${projectedRemGb.toFixed(1)} GB`;
+
+        if (totalGbPeriod <= 2.5) recommendedBundleTierOut.textContent = '2–3 GB Starter Tier';
+        else if (totalGbPeriod <= 7.5) recommendedBundleTierOut.textContent = '7.5–10 GB Regular Tier';
+        else if (totalGbPeriod <= 20) recommendedBundleTierOut.textContent = '20–25 GB Heavy Tier';
+        else recommendedBundleTierOut.textContent = `${Math.ceil(totalGbPeriod / 5) * 5} GB+ Power Tier`;
+
+        if (delta <= 0) {
+          dataBudgetFitBadge.textContent = 'Within Budget';
+          dataBudgetFitBadge.className = 'rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1';
+          dataBudgetDeltaOut.textContent = `${formatNaira(delta)} saved`;
+          dataBudgetDeltaOut.className = 'font-bold text-emerald-300';
+        } else {
+          dataBudgetFitBadge.textContent = 'Over Budget';
+          dataBudgetFitBadge.className = 'rounded-full bg-amber-900 text-amber-200 text-xs font-bold px-3 py-1';
+          dataBudgetDeltaOut.textContent = `+${formatNaira(delta)} above budget`;
+          dataBudgetDeltaOut.className = 'font-bold text-amber-300';
+        }
+
+        if (videoMbDay >= classMbDay && videoMbDay >= browseMbDay) {
+          const savedGb30 = (20 * 8 * 30) / 1024;
+          dataTipBox.textContent = `Video is your biggest data driver. Cutting 20 mins of daily video saves ~${savedGb30.toFixed(1)} GB over 30 days.`;
+        } else if (projectedRemGb > remGb) {
+          dataTipBox.textContent = `At current daily usage (${(totalMbDay / 1024).toFixed(2)} GB/day), you may need ~${(projectedRemGb - remGb).toFixed(1)} GB more before your cycle ends.`;
+        } else {
+          dataTipBox.textContent = `Your remaining ${remGb.toFixed(1)} GB supports ~${safeDailyGb.toFixed(2)} GB/day over the next ${daysLeft} days.`;
+        }
+
+        saveDataPlannerState();
+      }
+
+      try {
+        const savedDp = JSON.parse(localStorage.getItem(DATA_PLANNER_KEY) || 'null');
+        if (savedDp) {
+          if (savedDp.horizon) dataHorizonSelect.value = savedDp.horizon;
+          if (savedDp.budget !== undefined) dataBudgetNairaInput.value = savedDp.budget;
+          if (savedDp.costPerGb !== undefined) bundleCostPerGbInput.value = savedDp.costPerGb;
+          if (savedDp.video !== undefined) dailyVideoMinsInput.value = savedDp.video;
+          if (savedDp.clazz !== undefined) dailyClassMinsInput.value = savedDp.clazz;
+          if (savedDp.browse !== undefined) dailyBrowseMinsInput.value = savedDp.browse;
+          if (savedDp.dlWeek !== undefined) weeklyDownloadMbInput.value = savedDp.dlWeek;
+          if (savedDp.remGb !== undefined) remainingBundleGbInput.value = savedDp.remGb;
+          if (savedDp.daysLeft !== undefined) daysRemainingInCycleInput.value = savedDp.daysLeft;
+        }
+      } catch (_) {}
+
+      [
+        dataHorizonSelect, dataBudgetNairaInput, bundleCostPerGbInput,
+        dailyVideoMinsInput, dailyClassMinsInput, dailyBrowseMinsInput,
+        weeklyDownloadMbInput, remainingBundleGbInput, daysRemainingInCycleInput
+      ].forEach((el) => {
+        el.addEventListener('input', updateDataPlanner);
+        el.addEventListener('change', updateDataPlanner);
+      });
+
+      if (shareDataPlanBtn) {
+        shareDataPlanBtn.addEventListener('click', () => {
+          shareOnWhatsApp(`My NaijaPulse Data Plan: Est. ${estDataNeededGbOut.textContent} (${estDataCostNairaOut.textContent}) · Safe daily cap: ${safeDailyGbOut.textContent} — plan yours free:`);
+        });
+      }
+      updateDataPlanner();
+
+      // =========================================================================
+      // TOOL 11: Exam Countdown & Study Target Tracker
+      // =========================================================================
+      const examNameInput = document.getElementById('examNameInput');
+      const examDateInput = document.getElementById('examDateInput');
+      const totalTopicsInput = document.getElementById('totalTopicsInput');
+      const completedTopicsInput = document.getElementById('completedTopicsInput');
+      const incrementTopicBtn = document.getElementById('incrementTopicBtn');
+      const resetExamSampleBtn = document.getElementById('resetExamSampleBtn');
+      const shareExamPlanBtn = document.getElementById('shareExamPlanBtn');
+
+      const examCompletionPctOut = document.getElementById('examCompletionPctOut');
+      const examProgressBar = document.getElementById('examProgressBar');
+      const examCardTitleOut = document.getElementById('examCardTitleOut');
+      const examPaceBadge = document.getElementById('examPaceBadge');
+      const examDaysLeftOut = document.getElementById('examDaysLeftOut');
+      const examDailyTargetOut = document.getElementById('examDailyTargetOut');
+      const examRemainingTopicsOut = document.getElementById('examRemainingTopicsOut');
+      const examWeeklyTargetOut = document.getElementById('examWeeklyTargetOut');
+      const examCoachNoteBox = document.getElementById('examCoachNoteBox');
+
+      const EXAM_STORAGE_KEY = 'naijapulse_exam_v1';
+
+      function getDefaultExamDateStr() {
+        const d = new Date();
+        d.setDate(d.getDate() + 30);
+        return d.toISOString().slice(0, 10);
+      }
+      examDateInput.value = getDefaultExamDateStr();
+
+      function saveExamState() {
+        try {
+          localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify({
+            name: examNameInput.value,
+            date: examDateInput.value,
+            total: totalTopicsInput.value,
+            done: completedTopicsInput.value
+          }));
+        } catch (_) {}
+      }
+
+      function updateExamTracker() {
+        const title = (examNameInput.value || 'Upcoming Exam').trim();
+        const total = Math.max(1, parseInt(totalTopicsInput.value, 10) || 1);
+        const done = Math.max(0, Math.min(total, parseInt(completedTopicsInput.value, 10) || 0));
+        completedTopicsInput.value = String(done);
+
+        const todayMidnight = new Date();
+        todayMidnight.setHours(0, 0, 0, 0);
+        const targetDate = examDateInput.value ? new Date(examDateInput.value + 'T00:00:00') : new Date(todayMidnight.getTime() + 30 * 86400000);
+        const diffDays = Math.max(0, Math.ceil((targetDate.getTime() - todayMidnight.getTime()) / 86400000));
+
+        const remTopics = Math.max(0, total - done);
+        const pct = Math.round((done / total) * 100);
+        const dailyTarget = diffDays > 0 ? remTopics / diffDays : remTopics;
+        const weeklyTarget = dailyTarget * 7;
+
+        examCardTitleOut.textContent = title;
+        examDaysLeftOut.textContent = String(diffDays);
+        examCompletionPctOut.textContent = `${pct}% (${done} of ${total} topics)`;
+        examProgressBar.style.width = `${pct}%`;
+        examRemainingTopicsOut.textContent = `${remTopics} topic${remTopics === 1 ? '' : 's'}`;
+        examDailyTargetOut.textContent = dailyTarget >= 10 ? String(Math.round(dailyTarget)) : dailyTarget.toFixed(1);
+        examWeeklyTargetOut.textContent = `${weeklyTarget.toFixed(1)} topics / week`;
+
+        if (remTopics === 0) {
+          examPaceBadge.textContent = 'Syllabus Done!';
+          examCoachNoteBox.textContent = 'All syllabus topics marked done! Spend remaining days on past questions and timed mocks.';
+        } else if (diffDays === 0) {
+          examPaceBadge.textContent = 'Exam Day!';
+          examCoachNoteBox.textContent = 'Keep calm, pack your ID/writing materials early, and do light revision only.';
+        } else if (dailyTarget > 2.5) {
+          examPaceBadge.textContent = 'High-Gear Sprint';
+          examCoachNoteBox.textContent = `Sprint mode: aim for ~${dailyTarget.toFixed(1)} topics/day and prioritize high-weight exam areas.`;
+        } else {
+          examPaceBadge.textContent = 'Steady Pace';
+          examCoachNoteBox.textContent = 'Consistent daily review beats last-minute cramming. Pair one topic with a 25-minute Focus Timer block.';
+        }
+
+        saveExamState();
+      }
+
+      try {
+        const savedEx = JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || 'null');
+        if (savedEx) {
+          if (savedEx.name !== undefined) examNameInput.value = savedEx.name;
+          if (savedEx.date) examDateInput.value = savedEx.date;
+          if (savedEx.total !== undefined) totalTopicsInput.value = savedEx.total;
+          if (savedEx.done !== undefined) completedTopicsInput.value = savedEx.done;
+        }
+      } catch (_) {}
+
+      [examNameInput, examDateInput, totalTopicsInput, completedTopicsInput].forEach((el) => {
+        el.addEventListener('input', updateExamTracker);
+        el.addEventListener('change', updateExamTracker);
+      });
+
+      incrementTopicBtn.addEventListener('click', () => {
+        const total = Math.max(1, parseInt(totalTopicsInput.value, 10) || 1);
+        const cur = Math.max(0, parseInt(completedTopicsInput.value, 10) || 0);
+        if (cur < total) {
+          completedTopicsInput.value = String(cur + 1);
+          updateExamTracker();
+          showToast('Marked 1 syllabus topic complete!');
+        } else {
+          showToast('All syllabus topics already completed!');
+        }
+      });
+
+      resetExamSampleBtn.addEventListener('click', () => {
+        examDateInput.value = getDefaultExamDateStr();
+        updateExamTracker();
+        showToast('Exam countdown set to +30 days from today.');
+      });
+
+      if (shareExamPlanBtn) {
+        shareExamPlanBtn.addEventListener('click', () => {
+          shareOnWhatsApp(`Exam Prep Check: ${examCardTitleOut.textContent} — ${examDaysLeftOut.textContent} days left, ${examCompletionPctOut.textContent}, target ${examDailyTargetOut.textContent} topics/day on NaijaPulse Hub:`);
+        });
+      }
+      updateExamTracker();
+
+      // =========================================================================
+      // TOOL 12: Naija Street & Hustle Word / Logic Blitz (60s)
+      // =========================================================================
+      const BLITZ_ITEMS = [
+        { type: 'Word Scramble', prompt: 'A G O L S', hint: 'Nigeria’s busy coastal commercial & hustle hub.', answers: ['LAGOS'] },
+        { type: 'Word Scramble', prompt: 'J O L L O F', hint: 'Classic smoky party rice loved across West Africa.', answers: ['JOLLOF'] },
+        { type: 'Word Scramble', prompt: 'H U S T L E', hint: 'Grinding smartly to make extra Naira or build skills.', answers: ['HUSTLE'] },
+        { type: 'Logic Riddle', prompt: 'I come in 1GB, 5GB, or 30GB, and vanish fast if video auto-plays. What am I?', hint: 'Mobile internet bundle', answers: ['DATA', 'MOBILE DATA', 'DATA BUNDLE', 'BUNDLE'] },
+        { type: 'Word Scramble', prompt: 'A B U J A', hint: 'Nigeria’s Federal Capital Territory.', answers: ['ABUJA'] },
+        { type: 'Logic Riddle', prompt: 'I have a 5.0 scale in Nigerian universities and a 4.0 scale in polytechnics. What am I?', hint: 'Cumulative grade average', answers: ['CGPA', 'GPA'] },
+        { type: 'Word Scramble', prompt: 'R E C E I P T', hint: 'Proof of payment a customer gets after buying.', answers: ['RECEIPT'] },
+        { type: 'Logic Riddle', prompt: 'You buy for ₦2,000, sell for ₦2,700, and spend ₦200 on data. What is your net profit?', hint: '700 minus 200', answers: ['500', '₦500', 'N500'] }
+      ];
+
+      const BLITZ_STORAGE_KEY = 'naijapulse_blitz_v1';
+      let blitzBest = 0;
+      try {
+        const sb = JSON.parse(localStorage.getItem(BLITZ_STORAGE_KEY) || 'null');
+        if (sb && typeof sb.best === 'number') blitzBest = sb.best;
+      } catch (_) {}
+
+      let blitzIdx = 0;
+      let blitzScore = 0;
+      let blitzTimeLeft = 60;
+      let blitzTimer = null;
+      let blitzRunning = false;
+
+      const blitzModeBadge = document.getElementById('blitzModeBadge');
+      const blitzClockBadge = document.getElementById('blitzClockBadge');
+      const blitzScoreOut = document.getElementById('blitzScoreOut');
+      const blitzBestOut = document.getElementById('blitzBestOut');
+      const blitzPromptText = document.getElementById('blitzPromptText');
+      const blitzHintText = document.getElementById('blitzHintText');
+      const blitzAnswerForm = document.getElementById('blitzAnswerForm');
+      const blitzAnswerInput = document.getElementById('blitzAnswerInput');
+      const blitzSkipBtn = document.getElementById('blitzSkipBtn');
+      const blitzFeedbackMsg = document.getElementById('blitzFeedbackMsg');
+      const blitzRestartBtn = document.getElementById('blitzRestartBtn');
+      const shareBlitzScoreBtn = document.getElementById('shareBlitzScoreBtn');
+
+      function renderBlitzCard() {
+        const cur = BLITZ_ITEMS[blitzIdx % BLITZ_ITEMS.length];
+        blitzModeBadge.textContent = cur.type;
+        blitzPromptText.textContent = cur.prompt;
+        blitzHintText.textContent = `Hint: ${cur.hint}`;
+        blitzScoreOut.textContent = `Points: ${blitzScore}`;
+        blitzBestOut.textContent = `Best: ${blitzBest}`;
+        blitzClockBadge.textContent = `${blitzTimeLeft}s`;
+      }
+
+      function startBlitzClockIfNeeded() {
+        if (blitzRunning || blitzTimeLeft <= 0) return;
+        blitzRunning = true;
+        blitzTimer = setInterval(() => {
+          blitzTimeLeft -= 1;
+          blitzClockBadge.textContent = `${blitzTimeLeft}s`;
+          if (blitzTimeLeft <= 0) {
+            blitzTimeLeft = 0;
+            clearInterval(blitzTimer);
+            blitzTimer = null;
+            blitzRunning = false;
+            blitzFeedbackMsg.textContent = `Time up! Final score: ${blitzScore} pts. Tap "Restart 60s Round" to play again.`;
+          }
+        }, 1000);
+      }
+
+      function resetBlitzRound() {
+        if (blitzTimer) {
+          clearInterval(blitzTimer);
+          blitzTimer = null;
+        }
+        blitzRunning = false;
+        blitzTimeLeft = 60;
+        blitzScore = 0;
+        blitzIdx = (blitzIdx + 1) % BLITZ_ITEMS.length;
+        blitzAnswerInput.value = '';
+        blitzFeedbackMsg.textContent = 'Fresh 60s round ready — type an answer to start!';
+        renderBlitzCard();
+      }
+
+      blitzAnswerInput.addEventListener('focus', startBlitzClockIfNeeded);
+      blitzAnswerInput.addEventListener('input', startBlitzClockIfNeeded);
+
+      blitzAnswerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (blitzTimeLeft <= 0) {
+          showToast('Time is up — restart the 60s round to score more!');
+          return;
+        }
+        startBlitzClockIfNeeded();
+        const guess = (blitzAnswerInput.value || '').trim().toUpperCase();
+        if (!guess) return;
+
+        const cur = BLITZ_ITEMS[blitzIdx % BLITZ_ITEMS.length];
+        if (cur.answers.includes(guess)) {
+          blitzScore += 15;
+          if (blitzScore > blitzBest) {
+            blitzBest = blitzScore;
+            try {
+              localStorage.setItem(BLITZ_STORAGE_KEY, JSON.stringify({ best: blitzBest }));
+            } catch (_) {}
+          }
+          blitzFeedbackMsg.textContent = `Spot on! +15 pts (${cur.answers[0]})`;
+          blitzAnswerInput.value = '';
+          blitzIdx = (blitzIdx + 1) % BLITZ_ITEMS.length;
+          renderBlitzCard();
+        } else {
+          blitzFeedbackMsg.textContent = `Not "${guess}" — check the hint or tap Skip.`;
+        }
+      });
+
+      blitzSkipBtn.addEventListener('click', () => {
+        if (blitzTimeLeft <= 0) return;
+        const cur = BLITZ_ITEMS[blitzIdx % BLITZ_ITEMS.length];
+        blitzFeedbackMsg.textContent = `Skipped — answer was ${cur.answers[0]}.`;
+        blitzAnswerInput.value = '';
+        blitzIdx = (blitzIdx + 1) % BLITZ_ITEMS.length;
+        renderBlitzCard();
+      });
+
+      blitzRestartBtn.addEventListener('click', resetBlitzRound);
+      if (shareBlitzScoreBtn) {
+        shareBlitzScoreBtn.addEventListener('click', () => {
+          shareOnWhatsApp(`My best score on NaijaPulse Word/Logic Blitz is ${blitzBest} pts! Try to beat me:`);
+        });
+      }
+      renderBlitzCard();
+
+      // =========================================================================
+      // Workspace Backup / Restore (JSON)
+      // =========================================================================
+      const exportWorkspaceBtn = document.getElementById('exportWorkspaceBtn');
+      const importWorkspaceInput = document.getElementById('importWorkspaceInput');
+
+      if (exportWorkspaceBtn) {
+        exportWorkspaceBtn.addEventListener('click', () => {
+          const payload = {
+            app: 'NaijaPulse Hub',
+            exportedAt: new Date().toISOString(),
+            budget: JSON.parse(localStorage.getItem(BUDGET_STORAGE_KEY) || 'null'),
+            cgpa: JSON.parse(localStorage.getItem(CGPA_STORAGE_KEY) || 'null'),
+            quiz: JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || 'null'),
+            focus: JSON.parse(localStorage.getItem(FOCUS_STORAGE_KEY) || 'null'),
+            dataPlanner: JSON.parse(localStorage.getItem(DATA_PLANNER_KEY) || 'null'),
+            exam: JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || 'null'),
+            blitz: JSON.parse(localStorage.getItem(BLITZ_STORAGE_KEY) || 'null')
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'naijapulse-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Workspace backup downloaded!');
+        });
+      }
+
+      if (importWorkspaceInput) {
+        importWorkspaceInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || '{}'));
+              if (data.budget) localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(data.budget));
+              if (data.cgpa) localStorage.setItem(CGPA_STORAGE_KEY, JSON.stringify(data.cgpa));
+              if (data.quiz) localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(data.quiz));
+              if (data.focus) localStorage.setItem(FOCUS_STORAGE_KEY, JSON.stringify(data.focus));
+              if (data.dataPlanner) localStorage.setItem(DATA_PLANNER_KEY, JSON.stringify(data.dataPlanner));
+              if (data.exam) localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(data.exam));
+              if (data.blitz) localStorage.setItem(BLITZ_STORAGE_KEY, JSON.stringify(data.blitz));
+              showToast('Backup restored! Reloading page to apply...');
+              setTimeout(() => window.location.reload(), 600);
+            } catch (_) {
+              showToast('Invalid backup file.');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Ad Placement Slot 3 / Overlay Script (14/af4c9d511f7c926265cf3c336c913b29) -->
+  <script data-cfasync="false" src="https://bicea.org/14/af4c9d511f7c926265cf3c336c913b29"></script>
+</body>
+</html>
