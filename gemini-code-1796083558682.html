@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="description" content="NaijaPulse Hub — 12 free offline-ready Nigerian student & side-hustle tools in a fast mobile app layout: Data Planner, Exam Countdown, CGPA Calculator, POS Fee Calc, WhatsApp Link & Status Flyer Maker, Receipts & Daily Quiz." />
+  <title>NaijaPulse Hub — Smart Tools &amp; Side-Hustle App for Nigeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate {
+      animation: fadeSlideIn 0.18s ease-out;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receiptPrintableArea,
+      #receiptPrintableArea * {
+        visibility: visible !important;
+      }
+      #receiptPrintableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+        <!-- Brand / Home Trigger -->
+        <button
+          type="button"
+          data-open-view="home"
+          class="view-nav-trigger flex items-center gap-2.5 min-w-0 text-left focus:outline-none rounded-xl p-1"
+        >
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-700 text-white font-extrabold text-sm shrink-0 shadow-xs">
+            NP
+          </span>
+          <div class="min-w-0">
+            <span class="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900 truncate">
+              NaijaPulse <span class="text-brand-700">Hub</span>
+            </span>
+            <span id="headerActiveToolSubtitle" class="block text-[11px] font-medium text-slate-500 truncate">
+              All 12 Tools · App View
+            </span>
+          </div>
+        </button>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            data-open-view="home"
+            id="headerHomeBtn"
+            class="view-nav-trigger hidden rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3 py-2 transition-colors"
+          >
+            &larr; Home
+          </button>
+
+          <button
+            type="button"
+            data-share-tool="Check out NaijaPulse Hub! 12 free tools for Nigerian students & hustlers — Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Calc & Flyer Maker:"
+            class="share-hub-btn inline-flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 transition-colors"
+          >
+            Share
+          </button>
+
+          <button
+            id="mobileDrawerBtn"
+            type="button"
+            aria-label="Open all tools menu"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold px-3 py-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>Tools</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Quick-Switch Strip (Mobile & Tablet) -->
+      <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5 text-xs">
+        <button type="button" data-open-view="home" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-brand-700 text-white font-bold px-3.5 py-1.5">Home</button>
+        <button type="button" data-open-view="data-planner" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Data Calc</button>
+        <button type="button" data-open-view="exam-countdown" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Exam Timer</button>
+        <button type="button" data-open-view="cgpa-tool" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">CGPA Calc</button>
+        <button type="button" data-open-view="pos-tool" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">POS Fee</button>
+        <button type="button" data-open-view="flyer-tool" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Status Flyer</button>
+        <button type="button" data-open-view="whatsapp-tool" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">WA Link</button>
+        <button type="button" data-open-view="invoice-tool" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Receipt</button>
+        <button type="button" data-open-view="calculator" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Profit Calc</button>
+        <button type="button" data-open-view="budget-splitter" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">50/30/20</button>
+        <button type="button" data-open-view="focus-timer" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Focus 25m</button>
+        <button type="button" data-open-view="daily-quiz" class="quick-pill view-nav-trigger shrink-0 rounded-full bg-slate-100 text-slate-700 font-semibold px-3.5 py-1.5">Daily Quiz</button>
+        <button type="button" data-open-view="word-blitz" class
