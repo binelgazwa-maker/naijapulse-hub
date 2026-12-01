@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="description" content="NaijaPulse Hub — 12 free offline-ready Nigerian student & side-hustle tools: Data Planner, Exam Countdown, CGPA Calculator, POS Fee Calc, WhatsApp Link & Status Flyer Maker, Receipts & Daily Quiz." />
+  <title>NaijaPulse Hub — Smart Tools, Guides &amp; Side-Hustle Starter for Nigeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+            },
+            colors: {
+              brand: {
+                50: '#ecfdf5',
+                100: '#d1fae5',
+                600: '#059669',
+                700: '#047857',
+                800: '#065f46',
+                900: '#064e3b'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receiptPrintableArea,
+      #receiptPrintableArea * {
+        visibility: visible !important;
+      }
+      #receiptPrintableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-brand-100 selection:text-brand-900">
+  <!-- App-Style Sticky Top Header + Quick-Jump Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 focus:outline-none focus:ring-2 focus:ring-brand-600 rounded-xl p-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-700 text-white font-extrabold text-sm sm:text-base shrink-0">
+            NP
+          </span>
+          <div class="min-w-0">
+            <span class="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900 truncate leading-tight">
+              NaijaPulse <span class="text-brand-700">Hub</span>
+            </span>
+            <span class="block text-[11px] font-medium text-slate-500 truncate leading-tight">
+              All 12 Tools · App View
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-4 text-sm font-medium text-slate-700">
+          <a href="#tools-hub" class="hover:text-brand-700 transition-colors py-2">All 12 Tools</a>
+          <a href="#data-planner" class="hover:text-brand-700 transition-colors py-2">Data Calc</a>
+          <a href="#exam-countdown" class="hover:text-brand-700 transition-colors py-2">Exam Timer</a>
+          <a href="#word-blitz" class="hover:text-brand-700 transition-colors py-2">Word Blitz</a>
+          <a href="#cgpa-tool" class="hover:text-brand-700 transition-colors py-2">CGPA Calc</a>
+          <a href="#flyer-tool" class="hover:text-brand-700 transition-colors py-2">Status Flyer</a>
+          <a href="#daily-quiz" class="hover:text-brand-700 transition-colors py-2">Daily Quiz</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            data-share-tool="Check out NaijaPulse Hub! 12 free tools for Nigerian students & hustlers — Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Calc & Flyer Maker:"
+            class="share-hub-btn inline-flex items-center justify-center rounded-full bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 transition-colors"
+          >
+            Share
+          </button>
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle all 12 tools menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="lg:hidden inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600"
+          >
+            <svg id="menuOpenIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuCloseIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>Tools</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal App Quick-Jump Strip -->
+      <div class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-2.5 pt-0.5 text-xs font-semibold">
+        <a href="#top" class="shrink-0 rounded-full bg-brand-700 text-white px-3.5 py-1.5">Home</a>
+        <a href="#data-planner" class="shrink-0 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-800 px-3.5 py-1.5">Data Calc</a>
+        <a href="#exam-countdown" class="shrink-0 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-800 px-3.5 py-1.5">Exam Timer</a>
+        <a href="#cgpa-tool" class="shrink-0 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-800 px-3.5 py-1.5">CGPA Calc</a>
+        <a href="#pos-tool" class="shrink-0 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-800 px-3.5 py-1.5">POS Calc</a>
+        <a href="#flyer-tool" class="shrink-0 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-800 px-3.5 py-1.5">Flyer Maker</a>
+        <a href="#word-blitz" class="shrink-0 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-800 px-3.5 py-1.5">Word Blitz</a>
+      </div>
+
+      <!-- Collapsible Full 12-Tool Mobile Drawer -->
+      <div id="mobileMenu" class="lg:hidden hidden border-t border-slate-200 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
+        <a href="#calculator" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          1. Naira Profit &amp; Capital Calculator
+        </a>
+        <a href="#pos-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          2. POS &amp; Transfer Fee / Profit Calculator
+        </a>
+        <a href="#budget-splitter" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          3. 50/30/20 Naira Allowance &amp; Hustle Splitter
+        </a>
+        <a href="#whatsapp-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          4. WhatsApp Sales Link &amp; Message Maker
+        </a>
+        <a href="#flyer-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          5. WhatsApp Status Flyer &amp; Promo Card Maker (PNG)
+        </a>
+        <a href="#invoice-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          6. Instant Naira Receipt &amp; Invoice Maker
+        </a>
+        <a href="#cgpa-tool" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          7. Nigerian University &amp; Poly CGPA Calculator (5.0 / 4.0)
+        </a>
+        <a href="#daily-quiz" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          8. Daily Nigerian Trivia &amp; Hustle Quiz
+        </a>
+        <a href="#focus-timer" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          9. 25-Min Study &amp; Hustle Focus Timer
+        </a>
+        <a href="#data-planner" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          10. Data &amp; Airtime Cost + Bundle Planner
+        </a>
+        <a href="#exam-countdown" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          11. Exam Countdown &amp; Study Target Tracker
+        </a>
+        <a href="#word-blitz" class="mobile-nav-link block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">
+          12. Naija Street &amp; Hustle Word/Logic Blitz (60s)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-18">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+            <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-200 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-brand-800">
+              <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+              12 Free Daily Tools · Zero Heavy Images · Saves Offline
+            </span>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Everyday smart tools for Nigerian students &amp; phone hustlers.
+            </h1>
+            <p class="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              Plan data bundles &amp; remaining GB, count down to exams with daily syllabus targets, play the 60-second Naija Word/Logic Blitz, calculate your CGPA, check POS charges, make Status flyers, and issue receipts—all on one fast mobile page.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a href="#data-planner" class="inline-flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-6 py-3.5 text-sm sm:text-base transition-colors shadow-sm">
+                Plan Data Bundle
+              </a>
+              <a href="#exam-countdown" class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3.5 text-sm sm:text-base transition-colors">
+                Track Exam Countdown
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-left">
+              <div>
+                <p class="text-lg sm:text-xl font-bold text-slate-900">12-in-1</p>
+                <p class="text-xs sm:text-sm text-slate-500">Tools, study &amp; games</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-bold text-slate-900">₦0</p>
+                <p class="text-xs sm:text-sm text-slate-500">Free offline storage</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-bold text-slate-900">3G/4G</p>
+                <p class="text-xs sm:text-sm text-slate-500">Instant mobile load</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 shadow-md border border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider font-semibold text-brand-300">Quick Tool Jump</span>
+                <span id="heroStreakBadge" class="rounded-lg bg-brand-800/80 text-brand-200 text-xs font-medium px-2.5 py-1">Quiz Streak: 0 days</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold">Most Popular Tools Right Now</h2>
+              <div class="space-y-2 text-sm">
+                <a href="#data-planner" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">NEW ·</strong> Data &amp; Airtime Bundle Planner</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#exam-countdown" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">NEW ·</strong> Exam Countdown &amp; Syllabus Tracker</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#word-blitz" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">NEW ·</strong> Naija Street &amp; Hustle Word/Logic Blitz</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#cgpa-tool" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">TOP ·</strong> University &amp; Poly CGPA Calc</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+                <a href="#pos-tool" class="flex items-center justify-between rounded-xl bg-slate-800/80 hover:bg-slate-800 px-3.5 py-2.5 transition-colors">
+                  <span><strong class="text-brand-300">TOP ·</strong> POS Fee Calc &amp; Status Flyer</span>
+                  <span class="text-slate-400">&rarr;</span>
+                </a>
+              </div>
+              <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Saves data plan, exams &amp; high scores</span>
+                <button
+                  type="button"
+                  data-share-tool="Use NaijaPulse Hub free on your phone — Data Planner, Exam Countdown, Word Blitz, CGPA Calc, POS Fee Calc & Daily Quiz:"
+                  class="share-hub-btn text-brand-300 hover:text-brand-200 font-semibold"
+                >
+                  Invite a friend &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement Slot 1: Native Banner (83a732a58ebca8db32fe68f34e5d9487) -->
+    <section aria-label="Sponsored or Ad Slot" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div class="rounded-2xl bg-white border border-dashed border-slate-300 p-4 text-center overflow-hidden">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Advertisement</p>
+        <div id="topAdSlot" class="text-xs sm:text-sm text-slate-60
