@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="description" content="NaijaPulse Hub — App-style 12-in-1 Nigerian student & side-hustle toolkit: Data Planner, Exam Countdown, CGPA Calculator, POS Fee Calc, Status Flyer, Receipts & Daily Quiz." />
+  <title>NaijaPulse Hub — App Toolkit for Nigeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receiptPrintableArea,
+      #receiptPrintableArea * {
+        visibility: visible !important;
+      }
+      #receiptPrintableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased overflow-x-hidden pb-20 selection:bg-brand-100 selection:text-brand-900">
+  <!-- App Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button
+        id="brandHomeBtn"
+        type="button"
+        class="flex items-center gap-2.5 min-w-0 text-left focus:outline-none focus:ring-2 focus:ring-brand-600 rounded-xl p-1"
+      >
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-700 text-white font-extrabold text-sm shrink-0">
+          NP
+        </span>
+        <div class="min-w-0">
+          <span class="block font-extrabold text-base sm:text-lg tracking-tight text-slate-900 truncate">
+            NaijaPulse <span class="text-brand-700">Hub</span>
+          </span>
+          <span id="headerSubtitle" class="block text-[11px] font-medium text-slate-500 truncate">
+            App View · 12 Tools Ready
+          </span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="backToHomeTopBtn"
+          type="button"
+          class="hidden items-center gap-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-3 py-2 transition-colors"
+        >
+          &larr; Home
+        </button>
+        <button
+          type="button"
+          data-share-tool="Try NaijaPulse Hub app toolkit on your phone — 12 free tools for Nigerian students & hustlers:"
+          class="share-hub-btn inline-flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 transition-colors"
+        >
+          Share
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Quick App Switcher -->
+    <div class="border-t border-slate-100 bg-slate-50/90">
+      <div id="quickSwitcherBar" class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-open-view="home" class="app-pill-btn shrink-0 rounded-full bg-brand-700 text-white text-xs font-bold px-3.5 py-1.5 transition-colors">
+          Home
+        </button>
+        <button type="button" data-open-view="calculator" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Profit Calc
+        </button>
+        <button type="button" data-open-view="pos-tool" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          POS Fee
+        </button>
+        <button type="button" data-open-view="budget-splitter" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          50/30/20 Split
+        </button>
+        <button type="button" data-open-view="whatsapp-tool" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          WA Link
+        </button>
+        <button type="button" data-open-view="flyer-tool" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Status Flyer
+        </button>
+        <button type="button" data-open-view="invoice-tool" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Receipt
+        </button>
+        <button type="button" data-open-view="cgpa-tool" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          CGPA Calc
+        </button>
+        <button type="button" data-open-view="daily-quiz" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Daily Quiz
+        </button>
+        <button type="button" data-open-view="focus-timer" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Focus Timer
+        </button>
+        <button type="button" data-open-view="data-planner" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Data Calc
+        </button>
+        <button type="button" data-open-view="exam-countdown" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Exam Timer
+        </button>
+        <button type="button" data-open-view="word-blitz" class="app-pill-btn shrink-0 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-1.5 transition-colors">
+          Word Blitz
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+    <!-- APP HOME / LAUNCHER SCREEN -->
+    <section id="view-home" class="app-view space-y-5">
+      <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-block rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1">
+            Tap Any Tool Card to Open
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            NaijaPulse Pocket Toolkit
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+            No endless scrolling. Open one tool at a time on your phone, save your progress locally, and switch tools in one tap.
+          </p>
+        </div>
+        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+          <span id="heroStreakBadge" class="rounded-xl bg-slate-800 border border-slate-700 text-brand-300 text-xs font-bold px-3 py-2">
+            Quiz Streak: 0 days
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              id="exportWorkspaceBtn"
+              type="button"
+              class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 transition-colors"
+            >
+              Backup
+            </button>
+            <label
+              for="importWorkspaceInput"
+              class="cursor-pointer rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 transition-colors"
+            >
+              Restore
+              <input id="importWorkspaceInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" data-home-filter="all" class="home-cat-btn shrink-0 rounded-xl bg-brand-700 text-white text-xs sm:text-sm font-bold px-4 py-2">
+          All (12)
+        </button>
+        <button type="button" data-home-filter="hustle" class="home-cat-btn shrink-0 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2">
+          Hustle &amp; Money
+        </button>
+        <button type="button" data-home-filter="student" class="home-cat-btn shrink-0 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2">
+          Student &amp; Exams
+        </button>
+        <button type="button" data-home-filter="whatsapp" class="home-cat-btn shrink-0 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2">
+          WhatsApp &amp; Sales
+        </button>
+        <button type="button" data-home-filter="data_study_fun" class="home-cat-btn shrink-0 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2">
+          Data, Focus &amp; Games
+        </button>
+      </div>
+
+      <!-- 12 App Launcher Tiles -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+        <button type="button" data-launcher-cat="hustle" data-open-view="calculator" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">01 · Money</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Profit &amp; Capital Calc</p>
+          <p class="text-xs text-slate-500">Unit margin, net profit &amp; restock reserve.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="hustle" data-open-view="pos-tool" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">02 · POS</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">POS Fee &amp; Agent Calc</p>
+          <p class="text-xs text-slate-500">Check charges &amp; daily/monthly agent profit.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="hustle student" data-open-view="budget-splitter" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">03 · Budget</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">50/30/20 Money Split</p>
+          <p class="text-xs text-slate-500">Allowance &amp; hustle income daily cap.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="whatsapp hustle" data-open-view="whatsapp-tool" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">04 · WhatsApp</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">WA Link Maker</p>
+          <p class="text-xs text-slate-500">Direct chat link + pre-filled order text.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="whatsapp" data-open-view="flyer-tool" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">05 · Design</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Status Flyer (PNG)</p>
+          <p class="text-xs text-slate-500">1080×1080 promo card for WhatsApp Status.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="whatsapp hustle" data-open-view="invoice-tool" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">06 · Billing</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Naira Receipt Maker</p>
+          <p class="text-xs text-slate-500">Itemized receipt, PDF print &amp; WA share.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="student" data-open-view="cgpa-tool" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">07 · Campus</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">CGPA Calculator</p>
+          <p class="text-xs text-slate-500">5.0 University &amp; 4.0 Poly scales.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="student data_study_fun" data-open-view="daily-quiz" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">08 · Trivia</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Daily Naija Quiz</p>
+          <p class="text-xs text-slate-500">Streak tracker, points &amp; friend challenge.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="student data_study_fun" data-open-view="focus-timer" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">09 · Focus</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Study &amp; Hustle Timer</p>
+          <p class="text-xs text-slate-500">Focus blocks + saved daily task list.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="data_study_fun hustle" data-open-view="data-planner" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">10 · Data</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Data &amp; Bundle Calc</p>
+          <p class="text-xs text-slate-500">GB forecast, daily safe cap &amp; cost check.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="student data_study_fun" data-open-view="exam-countdown" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">11 · Exams</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Exam Countdown</p>
+          <p class="text-xs text-slate-500">Days left &amp; daily syllabus topic target.</p>
+        </button>
+
+        <button type="button" data-launcher-cat="data_study_fun" data-open-view="word-blitz" class="launcher-tile text-left rounded-2xl bg-white hover:border-brand-600 border border-slate-200 p-4 shadow-2xs transition-all space-y-1.5">
+          <span class="inline-block rounded-lg bg-brand-50 text-brand-800 text-[11px] font-bold px-2 py-0.5">12 · Game</span>
+          <p class="font-extrabold text-sm sm:text-base text-slate-900">Word &amp; Logic Blitz</p>
+          <p class="text-xs text-slate-500">60-second Naija scramble &amp; riddle rush.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 01: Naira Profit & Capital Reinvestment Calculator -->
+    <section id="view-calculator" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 01 · Hustle &amp; Money</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Naira Profit &amp; Reinvestment Calculator</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <form id="profitForm" class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="costPrice" class="block text-sm font-semibold text-slate-800 mb-1">Cost per Item / Unit (₦)</label>
+              <input id="costPrice" type="number" min="0" step="any" value="2500" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base" />
+            </div>
+            <div>
+              <label for="sellingPrice" class="block text-sm font-semibold text-slate-800 mb-1">Selling Price per Unit (₦)</label>
+              <input id="sellingPrice" type="number" min="0" step="any" value="3500" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="unitsSold" class="block text-sm font-semibold text-slate-800 mb-1">Estimated Units Sold</label>
+              <input id="unitsSold" type="number" min="1" step="1" value="15" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base" />
+            </div>
+            <div>
+              <label for="extraExpenses" class="block text-sm font-semibold text-slate-800 mb-1">Extra Costs — Data/Delivery (₦)</label>
+              <input id="extraExpenses" type="number" min="0" step="any" value="1500" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base" />
+            </div>
+          </div>
+          <div class="flex gap-3 pt-1">
+            <button type="submit" class="flex-1 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-3 text-sm">Calculate</button>
+            <button id="resetCalcBtn" type="button" class="rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-4 py-3 text-sm">Reset</button>
+          </div>
+          <div id="calcFeedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+        </form>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold">Profit Breakdown</h3>
+            <span id="marginBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">28.6% margin</span>
+          </div>
+          <dl class="space-y-2.5 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-400">Profit / Unit</dt><dd id="unitProfitOut" class="font-bold">₦1,000</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Total Revenue</dt><dd id="revenueOut" class="font-semibold">₦52,500</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Stock + Extra Cost</dt><dd id="totalCostOut" class="font-semibold">₦39,000</dd></div>
+            <div class="pt-2.5 border-t border-slate-800 flex justify-between"><dt class="text-brand-300 font-semibold">Net Profit</dt><dd id="netProfitOut" class="font-extrabold text-xl text-brand-300">₦13,500</dd></div>
+          </dl>
+          <p class="rounded-xl bg-slate-800/90 p-3 text-xs text-slate-300">
+            Keep <strong id="reinvestOut" class="text-brand-300">₦37,500</strong> set aside to restock your next batch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 02: POS & Transfer Fee Calculator -->
+    <section id="view-pos-tool" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 02 · Hustle &amp; Money</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">POS &amp; Transfer Fee / Agent Profit Calc</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <button type="button" data-pos-preset="2000" class="pos-preset-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold">₦2,000</button>
+            <button type="button" data-pos-preset="5000" class="pos-preset-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold">₦5,000</button>
+            <button type="button" data-pos-preset="10000" class="pos-preset-btn rounded-xl border border-brand-600 bg-brand-50 py-2 text-xs font-bold text-brand-900">₦10,000</button>
+            <button type="button" data-pos-preset="20000" class="pos-preset-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold">₦20,000</button>
+            <button type="button" data-pos-preset="50000" class="pos-preset-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold">₦50,000</button>
+            <button type="button" data-pos-preset="100000" class="pos-preset-btn rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold">₦100,000</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="posAmountInput" class="block text-sm font-semibold text-slate-800 mb-1">Amount (₦)</label>
+              <input id="posAmountInput" type="number" min="100" step="any" value="10000" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="posTxTypeSelect" class="block text-sm font-semibold text-slate-800 mb-1">Type</label>
+              <select id="posTxTypeSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+                <option value="withdrawal">Cash Withdrawal</option>
+                <option value="transfer">Bank Transfer / Deposit</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="posCustomerChargeInput" class="block text-sm font-semibold text-slate-800 mb-1">Customer Fee (₦)</label>
+              <input id="posCustomerChargeInput" type="number" min="0" step="any" value="200" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+              <p id="posSuggestedTierNote" class="text-xs text-brand-700 font-medium mt-1">Typical withdrawal tier: ₦200</p>
+            </div>
+            <div>
+              <label for="posDailyCountInput" class="block text-sm font-semibold text-slate-800 mb-1">Daily Transactions</label>
+              <input id="posDailyCountInput" type="number" min="1" step="1" value="25" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold">Agent &amp; Fee Summary</h3>
+            <span id="posEffectiveRateBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">2.0% fee</span>
+          </div>
+          <dl class="space-y-2.5 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-400">Customer Pays</dt><dd id="posTotalCustomerOut" class="font-bold">₦10,200</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Est. Terminal Charge</dt><dd id="posBankFeeOut" class="font-semibold text-amber-300">-₦50</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Net Profit / Tx</dt><dd id="posNetPerTxOut" class="font-bold text-brand-300">₦150</dd></div>
+            <div class="pt-2.5 border-t border-slate-800 flex justify-between"><dt class="text-brand-300 font-semibold">Projected Daily Profit</dt><dd id="posDailyProfitOut" class="font-extrabold text-xl text-brand-300">₦3,750</dd></div>
+          </dl>
+          <p class="rounded-xl bg-slate-800/90 p-3 text-xs text-slate-300">
+            26-day estimate: <strong id="posMonthlyProfitOut" class="text-brand-300">₦97,500</strong> net.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 03: 50/30/20 Money Splitter -->
+    <section id="view-budget-splitter" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 03 · Money Plan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">50/30/20 Allowance &amp; Hustle Splitter</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="budgetIncomeInput" class="block text-sm font-semibold text-slate-800 mb-1">Amount (₦)</label>
+              <input id="budgetIncomeInput" type="number" min="0" step="any" value="30000" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="budgetPeriodSelect" class="block text-sm font-semibold text-slate-800 mb-1">Period</label>
+              <select id="budgetPeriodSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+                <option value="7">Weekly (7 Days)</option>
+                <option value="14">Bi-Weekly (14 Days)</option>
+                <option value="30" selected>Monthly (30 Days)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-700">Split Ratios (%)</span>
+            <span id="budgetRatioTotalBadge" class="text-brand-700">Total: 100%</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="pctEssentialsInput" class="block text-xs text-slate-600 mb-1">Essentials %</label>
+              <input id="pctEssentialsInput" type="number" min="0" max="100" value="50" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label for="pctSavingsInput" class="block text-xs text-slate-600 mb-1">Savings %</label>
+              <input id="pctSavingsInput" type="number" min="0" max="100" value="30" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label for="pctFlexInput" class="block text-xs text-slate-600 mb-1">Flex %</label>
+              <input id="pctFlexInput" type="number" min="0" max="100" value="20" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-split-preset="50,30,20" class="budget-preset-btn rounded-lg bg-brand-700 text-white text-xs font-semibold px-3 py-1.5">50/30/20</button>
+            <button type="button" data-split-preset="40,45,15" class="budget-preset-btn rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-semibold px-3 py-1.5">40/45/15</button>
+            <button type="button" data-split-preset="60,25,15" class="budget-preset-btn rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-semibold px-3 py-1.5">60/25/15</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <h3 class="text-base font-bold">Allocation Plan</h3>
+            <span id="budgetDailySafeBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">Daily Cap: ₦500/day</span>
+          </div>
+          <div class="rounded-xl bg-slate-800 p-3">
+            <div class="flex justify-between text-sm"><span class="font-semibold">Essentials</span><span id="outEssentialsAmt" class="font-extrabold text-brand-300">₦15,000</span></div>
+            <div class="w-full bg-slate-700 h-2 rounded-full mt-2"><div id="barEssentials" class="bg-brand-400 h-2 rounded-full" style="width:50%"></div></div>
+          </div>
+          <div class="rounded-xl bg-slate-800 p-3">
+            <div class="flex justify-between text-sm"><span class="font-semibold">Savings / Capital</span><span id="outSavingsAmt" class="font-extrabold text-emerald-300">₦9,000</span></div>
+            <div class="w-full bg-slate-700 h-2 rounded-full mt-2"><div id="barSavings" class="bg-emerald-400 h-2 rounded-full" style="width:30%"></div></div>
+          </div>
+          <div class="rounded-xl bg-slate-800 p-3">
+            <div class="flex justify-between text-sm"><span class="font-semibold">Personal Flex</span><span id="outFlexAmt" class="font-extrabold text-amber-300">₦6,000</span></div>
+            <div class="w-full bg-slate-700 h-2 rounded-full mt-2"><div id="barFlex" class="bg-amber-400 h-2 rounded-full" style="width:20%"></div></div>
+          </div>
+          <button id="copyBudgetSummaryBtn" type="button" class="w-full rounded-xl bg-brand-700 hover:bg-brand-600 text-white text-xs sm:text-sm font-semibold py-2.5">
+            Copy Budget Plan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 04: WhatsApp Link Maker -->
+    <section id="view-whatsapp-tool" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 04 · WhatsApp Sales</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">WhatsApp Link &amp; Message Generator</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="waPhone" class="block text-sm font-semibold text-slate-800 mb-1">Nigerian Number</label>
+              <input id="waPhone" type="tel" value="08012345678" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="waTemplatePreset" class="block text-sm font-semibold text-slate-800 mb-1">Template</label>
+              <select id="waTemplatePreset" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
+                <option value="order">Product Order Inquiry</option>
+                <option value="data">VTU Data / Airtime</option>
+                <option value="service">Service / Lesson Booking</option>
+                <option value="custom">Custom Message</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="waMessageText" class="block text-sm font-semibold text-slate-800 mb-1">Message</label>
+            <textarea id="waMessageText" rows="3" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">Hello! I saw your post and I want to place an order. Please share available options and delivery fee.</textarea>
+          </div>
+          <div id="waFeedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold">Ready Link</h3>
+            <span id="waFormattedNumberBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-semibold px-3 py-1">+2348012345678</span>
+          </div>
+          <input id="waGeneratedUrl" type="text" readonly class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-xs text-brand-200 font-mono" />
+          <div class="flex gap-3">
+            <button id="copyWaLinkBtn" type="button" class="flex-1 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold py-2.5 text-sm">Copy Link</button>
+            <a id="testWaLinkBtn" href="https://wa.me/2348012345678" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl bg-white text-slate-900 font-semibold py-2.5 text-sm">Open WA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 05: WhatsApp Status Flyer Maker -->
+    <section id="view-flyer-tool" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 05 · Status Design</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Status Flyer &amp; Promo Card Maker (1080×1080)</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" data-flyer-theme="naija" class="flyer-theme-btn rounded-xl border-2 border-brand-600 bg-emerald-950 text-white py-2 text-xs font-bold">Emerald</button>
+            <button type="button" data-flyer-theme="midnight" class="flyer-theme-btn rounded-xl border-2 border-transparent bg-slate-900 text-amber-300 py-2 text-xs font-bold">Gold</button>
+            <button type="button" data-flyer-theme="royal" class="flyer-theme-btn rounded-xl border-2 border-transparent bg-indigo-950 text-sky-200 py-2 text-xs font-bold">Royal</button>
+            <button type="button" data-flyer-theme="sunset" class="flyer-theme-btn rounded-xl border-2 border-transparent bg-rose-950 text-orange-200 py-2 text-xs font-bold">Flash Red</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="flyerBadgeInput" class="block text-xs font-semibold text-slate-700 mb-1">Tag</label>
+              <input id="flyerBadgeInput" type="text" maxlength="32" value="FRESH STOCK ALERT" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="flyerPriceInput" class="block text-xs font-semibold text-slate-700 mb-1">Price / Offer</label>
+              <input id="flyerPriceInput" type="text" maxlength="28" value="₦1,200 / 5GB" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label for="flyerHeadlineInput" class="block text-xs font-semibold text-slate-700 mb-1">Headline</label>
+            <input id="flyerHeadlineInput" type="text" maxlength="68" value="Fast MTN, Airtel & Glo Data Bundles — Instant Delivery!" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="flyerSubtextInput" class="block text-xs font-semibold text-slate-700 mb-1">Details</label>
+            <textarea id="flyerSubtextInput" rows="2" maxlength="120" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">Valid for 30 days • Works on all devices • DM now to order in 60 seconds.</textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="flyerBrandInput" class="block text-xs font-semibold text-slate-700 mb-1">Brand</label>
+              <input id="flyerBrandInput" type="text" maxlength="34" value="SwiftConnect Data Hub" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="flyerContactInput" class="block text-xs font-semibold text-slate-700 mb-1">Contact</label>
+              <input id="flyerContactInput" type="text" maxlength="28" value="WhatsApp: 0801 234 5678" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <button id="downloadFlyerPngBtn" type="button" class="w-full rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold py-3 text-sm">
+            Download 1080×1080 PNG
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="w-full max-w-sm rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-900">
+            <canvas id="statusFlyerCanvas" class="w-full h-auto block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 06: Receipt Generator -->
+    <section id="view-invoice-tool" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 06 · Billing</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Instant Naira Invoice &amp; Receipt Maker</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="bizNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Business Name</label>
+              <input id="bizNameInput" type="text" value="Lagos Express Gadgets" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="customerNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Customer Name</label>
+              <input id="customerNameInput" type="text" value="Amina Bello" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="receiptStatusSelect" class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+              <select id="receiptStatusSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                <option value="PAID IN FULL">PAID IN FULL</option>
+                <option value="UNPAID INVOICE">UNPAID INVOICE</option>
+                <option value="PART PAYMENT">PART PAYMENT</option>
+              </select>
+            </div>
+            <div>
+              <label for="deliveryFeeInput" class="block text-xs font-semibold text-slate-700 mb-1">Delivery / Fee (₦)</label>
+              <input id="deliveryFeeInput" type="number" min="0" step="any" value="1500" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Items</span>
+              <button id="addReceiptItemBtn" type="button" class="rounded-lg bg-brand-700 text-white text-xs font-semibold px-3 py-1">+ Add Item</button>
+            </div>
+            <div id="receiptItemsContainer" class="space-y-2"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button id="printReceiptBtn" type="button" class="flex-1 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 text-sm">Print / PDF</button>
+            <button id="shareReceiptWaBtn" type="button" class="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 text-sm">Share on WA</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div id="receiptPrintableArea" class="bg-white rounded-2xl border-2 border-slate-200 p-5 space-y-4">
+            <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase text-brand-700">Official Receipt</p>
+                <h3 id="previewBizName" class="text-lg font-extrabold text-slate-900">Lagos Express Gadgets</h3>
+                <p class="text-xs text-slate-500">Ref: <span id="previewReceiptRef">NPH-2026</span> · <span id="previewReceiptDate"></span></p>
+              </div>
+              <span id="previewStatusBadge" class="rounded-full bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1">PAID IN FULL</span>
+            </div>
+            <p class="text-sm"><span class="text-slate-500">Billed To:</span> <strong id="previewCustomerName">Amina Bello</strong></p>
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-1.5">Item</th>
+                  <th class="py-1.5 text-center">Qty</th>
+                  <th class="py-1.5 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="previewItemsTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+            <div class="border-t border-slate-200 pt-2.5 space-y-1 text-sm">
+              <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="previewSubtotal">₦0</span></div>
+              <div class="flex justify-between text-slate-600"><span>Delivery</span><span id="previewDelivery">₦1,500</span></div>
+              <div class="flex justify-between text-base font-extrabold pt-1.5 border-t border-slate-200"><span>Total</span><span id="previewGrandTotal" class="text-brand-700">₦0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 07: CGPA Calculator -->
+    <section id="view-cgpa-tool" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 07 · Campus</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">University &amp; Polytechnic CGPA Calculator</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shareCgpaBtn" type="button" class="rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold px-3 py-2">Share GPA</button>
+          <button type="button" data-open-view="home" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">All Tools</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="cgpaScaleSelect" class="block text-xs font-bold text-slate-600 mb-1">Scale</label>
+              <select id="cgpaScaleSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                <option value="5.0" selected>5.0 University</option>
+                <option value="4.0">4.0 Polytechnic</option>
+              </select>
+            </div>
+            <div>
+              <label for="prevCgpaInput" class="block text-xs font-bold text-slate-600 mb-1">Prev. CGPA</label>
+              <input id="prevCgpaInput" type="number" min="0" max="5" step="0.01" placeholder="e.g. 4.10" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="prevUnitsInput" class="block text-xs font-bold text-slate-600 mb-1">Prev. Units</label>
+              <input id="prevUnitsInput" type="number" min="0" step="1" placeholder="e.g. 40" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Courses</span>
+              <div class="flex gap-2">
+                <button id="clearCoursesBtn" type="button" class="rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold px-2.5 py-1">Reset</button>
+                <button id="addCourseRowBtn" type="button" class="rounded-lg bg-brand-700 text-white text-xs font-semibold px-3 py-1">+ Add</button>
+              </div>
+            </div>
+            <div id="cgpaCoursesContainer" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold">Standing</h3>
+            <span id="cgpaClassBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1">First Class</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-xl bg-slate-800 p-3">
+              <p class="text-xs text-slate-400">Semester GPA</p>
+              <p id="semesterGpaOut" class="text-2xl font-extrabold mt-0.5">4.50</p>
+            </div>
+            <div class="rounded-xl bg-brand-900/70 border border-brand-700/60 p-3">
+              <p class="text-xs text-brand-200">Cumulative CGPA</p>
+              <p id="cumulativeCgpaOut" class="text-2xl font-extrabold text-brand-300 mt-0.5">4.50</p>
+            </div>
+          </div>
+          <dl class="space-y-2 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-400">Semester Units</dt><dd id="semesterUnitsOut" class="font-semibold">14 Units</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Quality Points</dt><dd id="semesterPointsOut" class="font-semibold">63.00</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Total Units</dt><dd id="totalCumulativeUnitsOut" class="font-semibold">14 Units</dd></div>
+          </dl>
+          <p id="cgpaAdviceBox" class="rounded-xl bg-slate-800 p-3 text-xs text-slate-300"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 08: Daily Trivia Quiz -->
+    <section id="view-daily-quiz" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 08 · Trivia</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Daily Nigerian Trivia &amp; Hustle Quiz</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shareQuizResultBtn" type="button" class="rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold px-3 py-2">Challenge Friend</button>
+          <button type="button" data-open-view="home" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">All Tools</button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+          <div class="flex items-center gap-2">
+            <span id="quizQuestionTag" class="rounded-full bg-brand-100 text-brand-800 px-3 py-1">Q1</span>
+            <span id="quizCategoryLabel" class="text-slate-500">Naija Facts</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quizScoreDisplay">Score: 0</span>
+            <span id="quizStreakDisplay" class="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1">Streak: 0d</span>
+          </div>
+        </div>
+        <h3 id="quizQuestionText" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
+        <div id="quizOptionsContainer" class="space-y-2.5"></div>
+        <div id="quizExplanationBox" class="hidden rounded-xl p-3.5 text-sm"></div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="nextQuizBtn" type="button" class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-2.5 text-sm">Next &rarr;</button>
+          <button id="practiceBankBtn" type="button" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 text-xs">Shuffle</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 09: 25-Min Focus Timer -->
+    <section id="view-focus-timer" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 09 · Focus</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Study &amp; Hustle Focus Timer</h2>
+        </div>
+        <button type="button" data-open-view="home" class="self-start rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">
+          All Tools
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 text-center space-y-4">
+          <div class="flex justify-center gap-2">
+            <button type="button" data-timer-mins="25" class="timer-mode-btn rounded-xl bg-brand-700 text-white text-xs font-bold px-3 py-1.5">25m</button>
+            <button type="button" data-timer-mins="5" class="timer-mode-btn rounded-xl bg-slate-800 text-slate-200 text-xs font-bold px-3 py-1.5">5m</button>
+            <button type="button" data-timer-mins="45" class="timer-mode-btn rounded-xl bg-slate-800 text-slate-200 text-xs font-bold px-3 py-1.5">45m</button>
+          </div>
+          <p id="timerModeLabel" class="text-xs uppercase tracking-widest text-brand-300 font-semibold">Focus Session</p>
+          <p id="timerCountdownDisplay" class="text-5xl font-extrabold font-mono">25:00</p>
+          <div class="flex gap-2.5">
+            <button id="toggleTimerBtn" type="button" class="flex-1 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold py-2.5 text-sm">Start</button>
+            <button id="resetTimerBtn" type="button" class="rounded-xl bg-slate-800 text-slate-200 font-semibold px-4 py-2.5 text-sm">Reset</button>
+          </div>
+          <p class="text-xs text-slate-400">Completed today: <strong id="completedSessionsOut" class="text-brand-300">0</strong></p>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">Today's Tasks</h3>
+          <form id="focusTaskForm" class="flex gap-2">
+            <input id="focusTaskInput" type="text" placeholder="Add study or hustle task..." class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm" />
+            <button type="submit" class="rounded-xl bg-brand-700 text-white font-semibold px-4 py-2 text-sm">Add</button>
+          </form>
+          <ul id="focusTaskList" class="space-y-2"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 10: Data & Bundle Planner -->
+    <section id="view-data-planner" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 10 · Data Planner</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Data &amp; Airtime Cost + Bundle Planner</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shareDataPlanBtn" type="button" class="rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold px-3 py-2">Share Plan</button>
+          <button type="button" data-open-view="home" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">All Tools</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="dataHorizonSelect" class="block text-xs font-bold text-slate-600 mb-1">Window</label>
+              <select id="dataHorizonSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                <option value="1">Daily (1d)</option>
+                <option value="7">Weekly (7d)</option>
+                <option value="30" selected>Monthly (30d)</option>
+              </select>
+            </div>
+            <div>
+              <label for="dataBudgetNairaInput" class="block text-xs font-bold text-slate-600 mb-1">Budget (₦)</label>
+              <input id="dataBudgetNairaInput" type="number" min="0" step="any" value="10000" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="bundleCostPerGbInput" class="block text-xs font-bold text-slate-600 mb-1">₦ / GB</label>
+              <input id="bundleCostPerGbInput" type="number" min="50" step="any" value="450" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="dailyVideoMinsInput" class="block text-xs font-semibold text-slate-700 mb-1">Video (mins/day)</label>
+              <input id="dailyVideoMinsInput" type="number" min="0" max="1440" step="5" value="60" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="dailyClassMinsInput" class="block text-xs font-semibold text-slate-700 mb-1">Classes / Study (mins/day)</label>
+              <input id="dailyClassMinsInput" type="number" min="0" max="1440" step="5" value="45" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="dailyBrowseMinsInput" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Browse (mins/day)</label>
+              <input id="dailyBrowseMinsInput" type="number" min="0" max="1440" step="5" value="75" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="weeklyDownloadMbInput" class="block text-xs font-semibold text-slate-700 mb-1">Downloads (MB/week)</label>
+              <input id="weeklyDownloadMbInput" type="number" min="0" step="50" value="600" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span>Remaining Balance Tracker</span>
+              <span id="dataDaysLeftLabel" class="text-brand-700">20 days left in cycle</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="remainingBundleGbInput" class="block text-xs text-slate-600 mb-1">Remaining GB</label>
+                <input id="remainingBundleGbInput" type="number" min="0" step="0.1" value="12.5" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+              </div>
+              <div>
+                <label for="daysRemainingInCycleInput" class="block text-xs text-slate-600 mb-1">Days Left</label>
+                <input id="daysRemainingInCycleInput" type="number" min="1" max="90" step="1" value="20" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-base font-bold">Bundle Forecast</h3>
+            <span id="dataBudgetFitBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1">Within Budget</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-xl bg-slate-800 p-3">
+              <p class="text-xs text-slate-400">Est. Data</p>
+              <p id="estDataNeededGbOut" class="text-2xl font-extrabold text-brand-300 mt-0.5">24.3 GB</p>
+            </div>
+            <div class="rounded-xl bg-slate-800 p-3">
+              <p class="text-xs text-slate-400">Est. Cost</p>
+              <p id="estDataCostNairaOut" class="text-2xl font-extrabold mt-0.5">₦10,935</p>
+            </div>
+          </div>
+          <dl class="space-y-2 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-400">Suggested Tier</dt><dd id="recommendedBundleTierOut" class="font-bold text-brand-300">30 GB+</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Safe Daily Cap</dt><dd id="safeDailyGbOut" class="font-semibold">0.63 GB / day</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Projected Remaining</dt><dd id="projectedRemainingUsageOut" class="font-semibold">16.2 GB</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Budget Status</dt><dd id="dataBudgetDeltaOut" class="font-bold text-amber-300">+₦935</dd></div>
+          </dl>
+          <p id="dataTipBox" class="rounded-xl bg-slate-800 p-3 text-xs text-slate-300"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 11: Exam Countdown -->
+    <section id="view-exam-countdown" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 11 · Exam Prep</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Exam Countdown &amp; Study Target Tracker</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shareExamPlanBtn" type="button" class="rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold px-3 py-2">Share Target</button>
+          <button type="button" data-open-view="home" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">All Tools</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="examNameInput" class="block text-xs font-bold text-slate-600 mb-1">Exam / Course</label>
+              <input id="examNameInput" type="text" maxlength="50" value="Semester Finals / JAMB Prep" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="examDateInput" class="block text-xs font-bold text-slate-600 mb-1">Exam Date</label>
+              <input id="examDateInput" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="totalTopicsInput" class="block text-xs font-bold text-slate-600 mb-1">Total Topics</label>
+              <input id="totalTopicsInput" type="number" min="1" max="500" step="1" value="24" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="completedTopicsInput" class="block text-xs font-bold text-slate-600 mb-1">Completed</label>
+              <input id="completedTopicsInput" type="number" min="0" max="500" step="1" value="6" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="incrementTopicBtn" type="button" class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2">+1 Topic Done</button>
+            <button id="resetExamSampleBtn" type="button" class="rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold px-3 py-2">Set +30 Days</button>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-slate-200">
+            <div class="flex justify-between text-xs font-bold"><span>Progress</span><span id="examCompletionPctOut">25% (6 of 24 topics)</span></div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div id="examProgressBar" class="bg-brand-600 h-2.5 rounded-full transition-all" style="width:25%"></div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 id="examCardTitleOut" class="text-base font-bold truncate">Semester Finals / JAMB Prep</h3>
+            <span id="examPaceBadge" class="rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1 shrink-0">Steady Pace</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-xl bg-slate-800 p-3">
+              <p class="text-xs text-slate-400">Days Left</p>
+              <p id="examDaysLeftOut" class="text-3xl font-extrabold text-brand-300 mt-0.5">30</p>
+            </div>
+            <div class="rounded-xl bg-brand-900/70 border border-brand-700/60 p-3">
+              <p class="text-xs text-brand-200">Target / Day</p>
+              <p id="examDailyTargetOut" class="text-3xl font-extrabold mt-0.5">0.6</p>
+              <p class="text-[11px] text-brand-200">topics / day</p>
+            </div>
+          </div>
+          <dl class="space-y-2 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-400">Remaining</dt><dd id="examRemainingTopicsOut" class="font-semibold">18 topics</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Weekly Pace</dt><dd id="examWeeklyTargetOut" class="font-semibold">4.2 topics / week</dd></div>
+          </dl>
+          <p id="examCoachNoteBox" class="rounded-xl bg-slate-800 p-3 text-xs text-slate-300"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 12: Naija Street & Hustle Word / Logic Blitz (60s) -->
+    <section id="view-word-blitz" class="app-view hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Tool 12 · 60s Game</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Naija Street &amp; Hustle Word / Logic Blitz</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="shareBlitzScoreBtn" type="button" class="rounded-xl bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold px-3 py-2">Share Best</button>
+          <button type="button" data-open-view="home" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2">All Tools</button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+          <div class="flex items-center gap-2">
+            <span id="blitzModeBadge" class="rounded-full bg-brand-100 text-brand-800 px-3 py-1">Word Scramble</span>
+            <span id="blitzClockBadge" class="rounded-lg bg-slate-900 text-white font-mono px-3 py-1">60s</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="blitzScoreOut">Points: 0</span>
+            <span id="blitzBestOut" class="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1">Best: 0</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900 text-white p-5 space-y-2.5">
+          <p class="text-xs uppercase tracking-wider text-brand-300 font-semibold">Challenge</p>
+          <p id="blitzPromptText" class="text-2xl sm:text-3xl font-extrabold tracking-wide">A G O L S</p>
+          <p id="blitzHintText" class="text-xs sm:text-sm text-slate-300"></p>
+        </div>
+
+        <form id="blitzAnswerForm" class="flex flex-col sm:flex-row gap-2.5">
+          <label for="blitzAnswerInput" class="sr-only">Your answer</label>
+          <input id="blitzAnswerInput" type="text" autocomplete="off" placeholder="Type answer and press Enter..." class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm sm:text-base font-semibold" />
+          <button id="blitzSubmitBtn" type="submit" class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold px-5 py-2.5 text-sm">Submit</button>
+          <button id="blitzSkipBtn" type="button" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 text-sm">Skip</button>
+        </form>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <p id="blitzFeedbackMsg" role="status" aria-live="polite" class="text-xs sm:text-sm font-semibold text-brand-700">
+            Type an answer to start the 60s timer!
+          </p>
+          <button id="blitzRestartBtn" type="button" class="text-xs font-bold text-slate-600 hover:text-brand-700 underline">
+            Restart Round
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom App Dock -->
+  <nav aria-label="Bottom App Bar" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-3 py-2 grid grid-cols-4 gap-1.5 text-center text-xs font-bold">
+      <button type="button" data-open-view="home" class="bottom-dock-btn rounded-xl bg-brand-50 text-brand-800 py-2">Home</button>
+      <button type="button" data-open-view="data-planner" class="bottom-dock-btn rounded-xl hover:bg-slate-100 text-slate-700 py-2">Data</button>
+      <button type="button" data-open-view="cgpa-tool" class="bottom-dock-btn rounded-xl hover:bg-slate-100 text-slate-700 py-2">CGPA</button>
+      <button type="button" data-open-view="flyer-tool" class="bottom-dock-btn rounded-xl hover:bg-slate-100 text-slate-700 py-2">Flyer</button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-16 right-4 z-50 hidden max-w-xs rounded-xl bg-slate-900 text-white border border-slate-700 px-4 py-3 text-xs sm:text-sm font-medium shadow-lg"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const toastEl = document.getElementById('toastBanner');
+      let toastTimeout = null;
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 3000);
+      }
+
+      function formatNaira(amount) {
+        const num = Number.isFinite(amount) ? amount : 0;
+        const sign = num < 0 ? '-' : '';
+        return sign + '₦' + Math.abs(Math.round(num)).toLocaleString('en-NG');
+      }
+
+      async function copyToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'absolute';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+          }
+          showToast(successMsg || 'Copied!');
+        } catch (_) {
+          showToast('Copy failed — please copy manually.');
+        }
+      }
+
+      function shareOnWhatsApp(text) {
+        const pageUrl = window.location.href.startsWith('http') ? window.location.href : 'https://naijapulse.example';
+        const fullText = `${text} ${pageUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener,noreferrer');
+      }
+
+      document.querySelectorAll('.share-hub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          shareOnWhatsApp(btn.getAttribute('data-share-tool') || 'Check out NaijaPulse Hub:');
+        });
+      });
+
+      // App View Router (Home + 12 Single-Screen Tools)
+      const VIEW_TITLES = {
+        home: 'App View · 12 Tools Ready',
+        calculator: 'Tool 01 · Profit & Capital Calc',
+        'pos-tool': 'Tool 02 · POS Fee Calc',
+        'budget-splitter': 'Tool 03 · 50/30/20 Split',
+        'whatsapp-tool': 'Tool 04 · WhatsApp Link Maker',
+        'flyer-tool': 'Tool 05 · Status Flyer Maker',
+        'invoice-tool': 'Tool 06 · Receipt Maker',
+        'cgpa-tool': 'Tool 07 · CGPA Calculator',
+        'daily-quiz': 'Tool 08 · Daily Trivia Quiz',
+        'focus-timer': 'Tool 09 · Focus Timer',
+        'data-planner': 'Tool 10 · Data & Bundle Calc',
+        'exam-countdown': 'Tool 11 · Exam Countdown',
+        'word-blitz': 'Tool 12 · Word & Logic Blitz'
+      };
+
+      const views = document.querySelectorAll('.app-view');
+      const backToHomeTopBtn = document.getElementById('backToHomeTopBtn');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+
+      function openView(viewName) {
+        const target = VIEW_TITLES[viewName] ? viewName : 'home';
+        views.forEach((v) => {
+          v.classList.toggle('hidden', v.id !== `view-${target}`);
+        });
+
+        if (headerSubtitle) headerSubtitle.textContent = VIEW_TITLES[target];
+        if (backToHomeTopBtn) {
+          backToHomeTopBtn.classList.toggle('hidden', target === 'home');
+          backToHomeTopBtn.classList.toggle('inline-flex', target !== 'home');
+        }
+
+        document.querySelectorAll('.app-pill-btn').forEach((pill) => {
+          const active = pill.getAttribute('data-open-view') === target;
+          pill.classList.toggle('bg-brand-700', active);
+          pill.classList.toggle('text-white', active);
+          pill.classList.toggle('bg-white', !active);
+          pill.classList.toggle('text-slate-700', !active);
+          pill.classList.toggle('border', !active);
+          pill.classList.toggle('border-slate-200', !active);
+        });
+
+        document.querySelectorAll('.bottom-dock-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-open-view') === target;
+          btn.classList.toggle('bg-brand-50', active);
+          btn.classList.toggle('text-brand-800', active);
+          btn.classList.toggle('text-slate-700', !active);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('[data-open-view]').forEach((el) => {
+        el.addEventListener('click', () => {
+          openView(el.getAttribute('data-open-view') || 'home');
+        });
+      });
+
+      const brandHomeBtn = document.getElementById('brandHomeBtn');
+      if (brandHomeBtn) brandHomeBtn.addEventListener('click', () => openView('home'));
+      if (backToHomeTopBtn) backToHomeTopBtn.addEventListener('click', () => openView('home'));
+
+      // Home Launcher Category Filter
+      const homeCatBtns = document.querySelectorAll('.home-cat-btn');
+      const launcherTiles = document.querySelectorAll('.launcher-tile');
+
+      homeCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-home-filter') || 'all';
+          homeCatBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-brand-700', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-700', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-slate-200', !active);
+          });
+
+          launcherTiles.forEach((tile) => {
+            const cats = (tile.getAttribute('data-launcher-cat') || '').split(/\s+/);
+            tile.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+          });
+        });
+      });
+
+      // TOOL 01: Profit Calculator
+      const profitForm = document.getElementById('profitForm');
+      const costPriceEl = document.getElementById('costPrice');
+      const sellingPriceEl = document.getElementById('sellingPrice');
+      const unitsSoldEl = document.getElementById('unitsSold');
+      const extraExpensesEl = document.getElementById('extraExpenses');
+      const resetCalcBtn = document.getElementById('resetCalcBtn');
+      const calcFeedback = document.getElementById('calcFeedback');
+
+      function calculateProfit(showSuccessMsg) {
+        const cost = parseFloat(costPriceEl.value);
+        const sell = parseFloat(sellingPriceEl.value);
+        const units = parseFloat(unitsSoldEl.value);
+        const extra = parseFloat(extraExpensesEl.value) || 0;
+        if (!Number.isFinite(cost) || cost < 0 || !Number.isFinite(sell) || sell < 0 || !Number.isFinite(units) || units < 1 || extra < 0) return;
+
+        const unitProfit = sell - cost;
+        const revenue = sell * units;
+        const productCostTotal = cost * units;
+        const totalCost = productCostTotal + extra;
+        const netProfit = revenue - totalCost;
+        const marginPct = sell > 0 ? ((unitProfit / sell) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('unitProfitOut').textContent = formatNaira(unitProfit);
+        document.getElementById('revenueOut').textContent = formatNaira(revenue);
+        document.getElementById('totalCostOut').textContent = formatNaira(totalCost);
+        document.getElementById('netProfitOut').textContent = formatNaira(netProfit);
+        document.getElementById('reinvestOut').textContent = formatNaira(productCostTotal);
+        document.getElementById('marginBadge').textContent = `${marginPct}% margin`;
+
+        if (showSuccessMsg && calcFeedback) {
+          calcFeedback.textContent = 'Profit breakdown updated.';
+          calcFeedback.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-brand-50 text-brand-800 border border-brand-200';
+        }
+      }
+
+      profitForm.addEventListener('submit', (e) => { e.preventDefault(); calculateProfit(true); });
+      [costPriceEl, sellingPriceEl, unitsSoldEl, extraExpensesEl].forEach((i) => i.addEventListener('input', () => calculateProfit(false)));
+      resetCalcBtn.addEventListener('click', () => {
+        costPriceEl.value = '2500';
+        sellingPriceEl.value = '3500';
+        unitsSoldEl.value = '15';
+        extraExpensesEl.value = '1500';
+        calculateProfit(false);
+        showToast('Reset to sample numbers.');
+      });
+      calculateProfit(false);
+
+      // TOOL 02: POS Fee Calculator
+      const posAmountInput = document.getElementById('posAmountInput');
+      const posTxTypeSelect = document.getElementById('posTxTypeSelect');
+      const posCustomerChargeInput = document.getElementById('posCustomerChargeInput');
+      const posDailyCountInput = document.getElementById('posDailyCountInput');
+
+      function suggestPosFee(amount, txType) {
+        if (txType === 'transfer') {
+          if (amount <= 5000) return 100;
+          if (amount <= 20000) return 200;
+          if (amount <= 50000) return 500;
+          return 1000;
+        }
+        if (amount <= 2500) return 100;
+        if (amount <= 10000) return 200;
+        if (amount <= 20000) return 400;
+        if (amount <= 50000) return 1000;
+        return Math.round(amount * 0.02);
+      }
+
+      function updatePosCalculator(autoSuggest) {
+        const amount = Math.max(0, parseFloat(posAmountInput.value) || 0);
+        const txType = posTxTypeSelect.value;
+        if (autoSuggest) posCustomerChargeInput.value = String(suggestPosFee(amount, txType));
+        const fee = Math.max(0, parseFloat(posCustomerChargeInput.value) || 0);
+        const dailyCount = Math.max(1, parseInt(posDailyCountInput.value, 10) || 1);
+        const estTerminalCost = amount > 0 ? Math.min(100, Math.max(10, amount * 0.005)) : 0;
+        const netPerTx = fee - estTerminalCost;
+        const dailyProfit = netPerTx * dailyCount;
+        const effRate = amount > 0 ? ((fee / amount) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('posSuggestedTierNote').textContent = `Typical ${txType === 'transfer' ? 'transfer' : 'withdrawal'} tier: ${formatNaira(suggestPosFee(amount, txType))}`;
+        document.getElementById('posEffectiveRateBadge').textContent = `${effRate}% fee`;
+        document.getElementById('posTotalCustomerOut').textContent = formatNaira(amount + fee);
+        document.getElementById('posBankFeeOut').textContent = `-${formatNaira(estTerminalCost)}`;
+        document.getElementById('posNetPerTxOut').textContent = formatNaira(netPerTx);
+        document.getElementById('posDailyProfitOut').textContent = formatNaira(dailyProfit);
+        document.getElementById('posMonthlyProfitOut').textContent = formatNaira(dailyProfit * 26);
+      }
+
+      document.querySelectorAll('.pos-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          posAmountInput.value = btn.getAttribute('data-pos-preset') || '10000';
+          updatePosCalculator(true);
+        });
+      });
+      [posAmountInput, posTxTypeSelect].forEach((el) => el.addEventListener('input', () => updatePosCalculator(true)));
+      [posCustomerChargeInput, posDailyCountInput].forEach((el) => el.addEventListener('input', () => updatePosCalculator(false)));
+      updatePosCalculator(false);
+
+      // TOOL 03: 50/30/20 Splitter
+      const budgetIncomeInput = document.getElementById('budgetIncomeInput');
+      const budgetPeriodSelect = document.getElementById('budgetPeriodSelect');
+      const pctEssentialsInput = document.getElementById('pctEssentialsInput');
+      const pctSavingsInput = document.getElementById('pctSavingsInput');
+      const pctFlexInput = document.getElementById('pctFlexInput');
+      const BUDGET_STORAGE_KEY = 'naijapulse_budget_v1';
+
+      function updateBudgetSplitter() {
+        const income = Math.max(0, parseFloat(budgetIncomeInput.value) || 0);
+        const days = Math.max(1, parseInt(budgetPeriodSelect.value, 10) || 30);
+        const pE = Math.max(0, parseFloat(pctEssentialsInput.value) || 0);
+        const pS = Math.max(0, parseFloat(pctSavingsInput.value) || 0);
+        const pF = Math.max(0, parseFloat(pctFlexInput.value) || 0);
+        const sum = pE + pS + pF;
+        document.getElementById('budgetRatioTotalBadge').textContent = `Total: ${sum}%`;
+
+        const nE = sum > 0 ? pE / sum : 0.5;
+        const nS = sum > 0 ? pS / sum : 0.3;
+        const nF = sum > 0 ? pF / sum : 0.2;
+        const essAmt = income * nE;
+
+        document.getElementById('outEssentialsAmt').textContent = formatNaira(essAmt);
+        document.getElementById('outSavingsAmt').textContent = formatNaira(income * nS);
+        document.getElementById('outFlexAmt').textContent = formatNaira(income * nF);
+        document.getElementById('barEssentials').style.width = `${Math.round(nE * 100)}%`;
+        document.getElementById('barSavings').style.width = `${Math.round(nS * 100)}%`;
+        document.getElementById('barFlex').style.width = `${Math.round(nF * 100)}%`;
+        document.getElementById('budgetDailySafeBadge').textContent = `Daily Cap: ${formatNaira(essAmt / days)}/day`;
+        try {
+          localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify({ income: budgetIncomeInput.value, period: budgetPeriodSelect.value, ess: pctEssentialsInput.value, sav: pctSavingsInput.value, flex: pctFlexInput.value }));
+        } catch (_) {}
+      }
+
+      try {
+        const sb = JSON.parse(localStorage.getItem(BUDGET_STORAGE_KEY) || 'null');
+        if (sb) {
+          if (sb.income !== undefined) budgetIncomeInput.value = sb.income;
+          if (sb.period !== undefined) budgetPeriodSelect.value = sb.period;
+          if (sb.ess !== undefined) pctEssentialsInput.value = sb.ess;
+          if (sb.sav !== undefined) pctSavingsInput.value = sb.sav;
+          if (sb.flex !== undefined) pctFlexInput.value = sb.flex;
+        }
+      } catch (_) {}
+
+      document.querySelectorAll('.budget-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [e, s, f] = (btn.getAttribute('data-split-preset') || '50,30,20').split(',');
+          pctEssentialsInput.value = e;
+          pctSavingsInput.value = s;
+          pctFlexInput.value = f;
+          updateBudgetSplitter();
+        });
+      });
+      [budgetIncomeInput, budgetPeriodSelect, pctEssentialsInput, pctSavingsInput, pctFlexInput].forEach((el) => el.addEventListener('input', updateBudgetSplitter));
+      document.getElementById('copyBudgetSummaryBtn').addEventListener('click', () => {
+        copyToClipboard(`Essentials: ${document.getElementById('outEssentialsAmt').textContent} | Savings: ${document.getElementById('outSavingsAmt').textContent} | Flex: ${document.getElementById('outFlexAmt').textContent}`, 'Budget plan copied!');
+      });
+      updateBudgetSplitter();
+
+      // TOOL 04: WhatsApp Link Maker
+      const waPhoneEl = document.getElementById('waPhone');
+      const waTemplatePresetEl = document.getElementById('waTemplatePreset');
+      const waMessageTextEl = document.getElementById('waMessageText');
+      const waGeneratedUrlEl = document.getElementById('waGeneratedUrl');
+      const testWaLinkBtn = document.getElementById('testWaLinkBtn');
+
+      const WA_TEMPLATES = {
+        order: 'Hello! I saw your post and I want to place an order. Please share available options and delivery fee.',
+        data: 'Hello! I want to buy data/airtime. Please share your available network plans and payment details.',
+        service: 'Hello! I would like to book your service/session. What days and rates are available?',
+        custom: ''
+      };
+
+      function normalizeNgPhone(raw) {
+        const digits = (raw || '').replace(/\D+/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('234') && digits.length >= 13) return digits.slice(0, 13);
+        if (digits.startsWith('0') && digits.length === 11) return '234' + digits.slice(1);
+        if (digits.length === 10 && /^[789]/.test(digits)) return '234' + digits;
+        return digits;
+      }
+
+      function updateWhatsAppLink() {
+        const norm = normalizeNgPhone(waPhoneEl.value);
+        const msg = (waMessageTextEl.value || '').trim();
+        document.getElementById('waFormattedNumberBadge').textContent = norm ? `+${norm}` : 'Check number';
+        const url = norm ? (msg ? `https://wa.me/${norm}?text=${encodeURIComponent(msg)}` : `https://wa.me/${norm}`) : '';
+        waGeneratedUrlEl.value = url;
+        testWaLinkBtn.setAttribute('href', url || '#');
+      }
+
+      waTemplatePresetEl.addEventListener('change', () => {
+        if (WA_TEMPLATES[waTemplatePresetEl.value]) waMessageTextEl.value = WA_TEMPLATES[waTemplatePresetEl.value];
+        updateWhatsAppLink();
+      });
+      waPhoneEl.addEventListener('input', updateWhatsAppLink);
+      waMessageTextEl.addEventListener('input', updateWhatsAppLink);
+      document.getElementById('copyWaLinkBtn').addEventListener('click', () => {
+        if (!waGeneratedUrlEl.value) return showToast('Enter a valid number first.');
+        copyToClipboard(waGeneratedUrlEl.value, 'WhatsApp link copied!');
+      });
+      updateWhatsAppLink();
+
+      // TOOL 05: Status Flyer Maker
+      const flyerCanvas = document.getElementById('statusFlyerCanvas');
+      const flyerCtx = flyerCanvas ? flyerCanvas.getContext('2d') : null;
+      const flyerBadgeInput = document.getElementById('flyerBadgeInput');
+      const flyerPriceInput = document.getElementById('flyerPriceInput');
+      const flyerHeadlineInput = document.getElementById('flyerHeadlineInput');
+      const flyerSubtextInput = document.getElementById('flyerSubtextInput');
+      const flyerBrandInput = document.getElementById('flyerBrandInput');
+      const flyerContactInput = document.getElementById('flyerContactInput');
+
+      const FLYER_THEMES = {
+        naija: { bg1: '#064e3b', bg2: '#022c22', accent: '#34d399', pillBg: '#065f46', pillText: '#ecfdf5', text: '#ffffff', muted: '#d1fae5' },
+        midnight: { bg1: '#0f172a', bg2: '#020617', accent: '#fbbf24', pillBg: '#1e293b', pillText: '#fde68a', text: '#ffffff', muted: '#cbd5e1' },
+        royal: { bg1: '#1e1b4b', bg2: '#090d16', accent: '#38bdf8', pillBg: '#312e81', pillText: '#e0f2fe', text: '#ffffff', muted: '#c7d2fe' },
+        sunset: { bg1: '#4c0519', bg2: '#1c040c', accent: '#fb923c', pillBg: '#881337', pillText: '#ffedd5', text: '#ffffff', muted: '#fecdd3' }
+      };
+      let activeFlyerTheme = 'naija';
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = (text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let current = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = current ? `${current} ${words[i]}` : words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = words[i];
+            if (maxLines && lines.length >= maxLines) break;
+          }
+        }
+        if (current && (!maxLines || lines.length < maxLines)) lines.push(current);
+        lines.forEach((line, idx) => ctx.fillText(line, x, y + idx * lineHeight));
+        return y + lines.length * lineHeight;
+      }
+
+      function renderStatusFlyer() {
+        if (!flyerCanvas || !flyerCtx) return;
+        const size = 1080;
+        flyerCanvas.width = size;
+        flyerCanvas.height = size;
+        const theme = FLYER_THEMES[activeFlyerTheme] || FLYER_THEMES.naija;
+        const grad = flyerCtx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, theme.bg1);
+        grad.addColorStop(1, theme.bg2);
+        flyerCtx.fillStyle = grad;
+        flyerCtx.fillRect(0, 0, size, size);
+
+        const badgeText = (flyerBadgeInput.value || 'OFFER').toUpperCase();
+        flyerCtx.font = 'bold 28px Inter, sans-serif';
+        const badgeW = Math.min(size - 180, flyerCtx.measureText(badgeText).width + 56);
+        flyerCtx.fillStyle = theme.pillBg;
+        flyerCtx.beginPath();
+        flyerCtx.roundRect(96, 96, badgeW, 56, 28);
+        flyerCtx.fill();
+        flyerCtx.fillStyle = theme.pillText;
+        flyerCtx.fillText(badgeText, 124, 134);
+
+        flyerCtx.fillStyle = theme.text;
+        flyerCtx.font = '800 60px Inter, sans-serif';
+        const nextY = drawWrappedText(flyerCtx, flyerHeadlineInput.value || '', 96, 250, size - 192, 74, 4);
+
+        const boxY = Math.max(nextY + 24, 520);
+        flyerCtx.fillStyle = 'rgba(255,255,255,0.08)';
+        flyerCtx.beginPath();
+        flyerCtx.roundRect(96, boxY, size - 192, 130, 24);
+        flyerCtx.fill();
+        flyerCtx.fillStyle = theme.accent;
+        flyerCtx.font = '800 66px Inter, sans-serif';
+        flyerCtx.fillText(flyerPriceInput.value || '', 132, boxY + 88);
+
+        flyerCtx.fillStyle = theme.muted;
+        flyerCtx.font = '500 34px Inter, sans-serif';
+        drawWrappedText(flyerCtx, flyerSubtextInput.value || '', 96, boxY + 170, size - 192, 48, 3);
+
+        flyerCtx.fillStyle = 'rgba(0,0,0,0.28)';
+        flyerCtx.fillRect(44, size - 170, size - 88, 126);
+        flyerCtx.fillStyle = theme.text;
+        flyerCtx.font = '700 34px Inter, sans-serif';
+        flyerCtx.fillText(flyerBrandInput.value || '', 96, size - 108);
+        flyerCtx.fillStyle = theme.accent;
+        flyerCtx.font = '700 30px Inter, sans-serif';
+        const cText = flyerContactInput.value || '';
+        flyerCtx.fillText(cText, Math.max(96, size - 96 - flyerCtx.measureText(cText).width), size - 108);
+      }
+
+      document.querySelectorAll('.flyer-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFlyerTheme = btn.getAttribute('data-flyer-theme') || 'naija';
+          document.querySelectorAll('.flyer-theme-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-brand-600', active);
+            b.classList.toggle('border-transparent', !active);
+          });
+          renderStatusFlyer();
+        });
+      });
+      [flyerBadgeInput, flyerPriceInput, flyerHeadlineInput, flyerSubtextInput, flyerBrandInput, flyerContactInput].forEach((el) => el.addEventListener('input', renderStatusFlyer));
+      document.getElementById('downloadFlyerPngBtn').addEventListener('click', () => {
+        renderStatusFlyer();
+        const a = document.createElement('a');
+        a.download = 'naijapulse-status-flyer.png';
+        a.href = flyerCanvas.toDataURL('image/png');
+        a.click();
+        showToast('Flyer PNG downloaded!');
+      });
+      renderStatusFlyer();
+
+      // TOOL 06: Receipt Maker
+      const bizNameInput = document.getElementById('bizNameInput');
+      const customerNameInput = document.getElementById('customerNameInput');
+      const receiptStatusSelect = document.getElementById('receiptStatusSelect');
+      const deliveryFeeInput = document.getElementById('deliveryFeeInput');
+      const receiptItemsContainer = document.getElementById('receiptItemsContainer');
+      document.getElementById('previewReceiptDate').textContent = new Date().toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric' });
+      document.getElementById('previewReceiptRef').textContent = 'NPH-' + String(Date.now()).slice(-5);
+
+      let receiptItems = [
+        { name: '20,000mAh Fast Powerbank', qty: 1, price: 18500 },
+        { name: 'Type-C Braided Cable', qty: 2, price: 2500 }
+      ];
+
+      function renderReceiptBuilderAndPreview() {
+        receiptItemsContainer.innerHTML = '';
+        receiptItems.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-12 gap-2 items-center';
+          row.innerHTML = `
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" data-r-idx="${idx}" data-r-field="name" class="r-item-input col-span-5 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+            <input type="number" min="1" value="${item.qty}" data-r-idx="${idx}" data-r-field="qty" class="r-item-input col-span-2 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs text-center" />
+            <input type="number" min="0" value="${item.price}" data-r-idx="${idx}" data-r-field="price" class="r-item-input col-span-3 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs text-right" />
+            <button type="button" data-r-del="${idx}" class="r-item-del col-span-2 rounded-xl bg-rose-50 text-rose-700 font-bold py-2 text-xs">✕</button>
+          `;
+          receiptItemsContainer.appendChild(row);
+        });
+
+        receiptItemsContainer.querySelectorAll('.r-item-input').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const i = Number(inp.getAttribute('data-r-idx'));
+            const f = inp.getAttribute('data-r-field');
+            if (f === 'name') receiptItems[i].name = inp.value;
+            if (f === 'qty') receiptItems[i].qty = Math.max(1, parseInt(inp.value, 10) || 1);
+            if (f === 'price') receiptItems[i].price = Math.max(0, parseFloat(inp.value) || 0);
+            updateReceiptTotalsOnly();
+          });
+        });
+
+        receiptItemsContainer.querySelectorAll('.r-item-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (receiptItems.length > 1) {
+              receiptItems.splice(Number(btn.getAttribute('data-r-del')), 1);
+              renderReceiptBuilderAndPreview();
+            }
+          });
+        });
+        updateReceiptTotalsOnly();
+      }
+
+      function updateReceiptTotalsOnly() {
+        document.getElementById('previewBizName').textContent = (bizNameInput.value || 'Business Receipt').trim();
+        document.getElementById('previewCustomerName').textContent = (customerNameInput.value || 'Customer').trim();
+        document.getElementById('previewStatusBadge').textContent = receiptStatusSelect.value;
+        const tbody = document.getElementById('previewItemsTableBody');
+        tbody.innerHTML = '';
+        let subtotal = 0;
+        receiptItems.forEach((it) => {
+          const line = (it.qty || 1) * (it.price || 0);
+          subtotal += line;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class="py-1.5 pr-2">${(it.name || 'Item').replace(/</g, '&lt;')}</td><td class="py-1.5 text-center">${it.qty || 1}</td><td class="py-1.5 text-right font-semibold">${formatNaira(line)}</td>`;
+          tbody.appendChild(tr);
+        });
+        const del = Math.max(0, parseFloat(deliveryFeeInput.value) || 0);
+        document.getElementById('previewSubtotal').textContent = formatNaira(subtotal);
+        document.getElementById('previewDelivery').textContent = formatNaira(del);
+        document.getElementById('previewGrandTotal').textContent = formatNaira(subtotal + del);
+      }
+
+      document.getElementById('addReceiptItemBtn').addEventListener('click', () => {
+        receiptItems.push({ name: 'New Item', qty: 1, price: 2000 });
+        renderReceiptBuilderAndPreview();
+      });
+      [bizNameInput, customerNameInput, receiptStatusSelect, deliveryFeeInput].forEach((el) => el.addEventListener('input', updateReceiptTotalsOnly));
+      document.getElementById('printReceiptBtn').addEventListener('click', () => window.print());
+      document.getElementById('shareReceiptWaBtn').addEventListener('click', () => {
+        const lines = receiptItems.map((it) => `- ${it.name} x${it.qty}: ${formatNaira((it.qty || 1) * (it.price || 0))}`).join('\n');
+        const msg = `*${document.getElementById('previewBizName').textContent}* (${receiptStatusSelect.value})\nCustomer: ${document.getElementById('previewCustomerName').textContent}\n${lines}\nTotal: ${document.getElementById('previewGrandTotal').textContent}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+      renderReceiptBuilderAndPreview();
+
+      // TOOL 07: CGPA Calculator
+      const cgpaScaleSelect = document.getElementById('cgpaScaleSelect');
+      const prevCgpaInput = document.getElementById('prevCgpaInput');
+      const prevUnitsInput = document.getElementById('prevUnitsInput');
+      const cgpaCoursesContainer = document.getElementById('cgpaCoursesContainer');
+      const CGPA_STORAGE_KEY = 'naijapulse_cgpa_v1';
+
+      const GRADE_TABLES = {
+        '5.0': [
+          { label: 'A (70–100)', pts: 5.0 },
+          { label: 'B (60–69)', pts: 4.0 },
+          { label: 'C (50–59)', pts: 3.0 },
+          { label: 'D (45–49)', pts: 2.0 },
+          { label: 'E (40–44)', pts: 1.0 },
+          { label: 'F (0–39)', pts: 0.0 }
+        ],
+        '4.0': [
+          { label: 'A (75–100)', pts: 4.0 },
+          { label: 'AB (70–74)', pts: 3.5 },
+          { label: 'B (65–69)', pts: 3.25 },
+          { label: 'BC (60–64)', pts: 3.0 },
+          { label: 'C (55–59)', pts: 2.75 },
+          { label: 'CD (50–54)', pts: 2.5 },
+          { label: 'D (45–49)', pts: 2.25 },
+          { label: 'E (40–44)', pts: 2.0 },
+          { label: 'F (0–39)', pts: 0.0 }
+        ]
+      };
+      const DEFAULT_COURSES = [
+        { code: 'CSC 201', units: 3, pts: 5.0 },
+        { code: 'MTH 201', units: 3, pts: 4.0 },
+        { code: 'GST 201', units: 2, pts: 5.0 },
+        { code: 'STA 205', units: 3, pts: 4.0 },
+        { code: 'PHY 203', units: 3, pts: 5.0 }
+      ];
+      let courses = DEFAULT_COURSES.map((c) => ({ ...c }));
+
+      function getStandingLabel(cgpa, scale) {
+        if (scale === '4.0') {
+          if (cgpa >= 3.5) return 'Distinction';
+          if (cgpa >= 3.0) return 'Upper Credit';
+          if (cgpa >= 2.5) return 'Lower Credit';
+          if (cgpa >= 2.0) return 'Pass';
+          return 'Probation';
+        }
+        if (cgpa >= 4.5) return 'First Class';
+        if (cgpa >= 3.5) return 'Second Class Upper';
+        if (cgpa >= 2.4) return 'Second Class Lower';
+        if (cgpa >= 1.5) return 'Third Class';
+        return 'Pass / Probation';
+      }
+
+      function renderCgpaRows() {
+        const scale = cgpaScaleSelect.value;
+        const grades = GRADE_TABLES[scale] || GRADE_TABLES['5.0'];
+        cgpaCoursesContainer.innerHTML = '';
+        courses.forEach((c, idx) => {
+          const opts = grades.map((g) => `<option value="${g.pts}" ${Math.abs(Number(c.pts) - g.pts) < 0.01 ? 'selected' : ''}>${g.label}</option>`).join('');
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-12 gap-2 items-center';
+          row.innerHTML = `
+            <input type="text" value="${c.code.replace(/"/g, '&quot;')}" data-c-idx="${idx}" data-c-field="code" class="c-inp col-span-4 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold" />
+            <input type="number" min="1" max="10" value="${c.units}" data-c-idx="${idx}" data-c-field="units" class="c-inp col-span-2 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs text-center" />
+            <select data-c-idx="${idx}" data-c-field="pts" class="c-inp col-span-4 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs">${opts}</select>
+            <button type="button" data-c-del="${idx}" class="c-del col-span-2 rounded-xl bg-rose-50 text-rose-700 font-bold py-2 text-xs">✕</button>
+          `;
+          cgpaCoursesContainer.appendChild(row);
+        });
+
+        cgpaCoursesContainer.querySelectorAll('.c-inp').forEach((el) => {
+          el.addEventListener('input', () => {
+            const i = Number(el.getAttribute('data-c-idx'));
+            const f = el.getAttribute('data-c-field');
+            if (f === 'code') courses[i].code = el.value;
+            if (f === 'units') courses[i].units = Math.max(1, parseInt(el.value, 10) || 1);
+            if (f === 'pts') courses[i].pts = parseFloat(el.value) || 0;
+            recalculateCgpa();
+          });
+          el.addEventListener('change', () => {
+            const i = Number(el.getAttribute('data-c-idx'));
+            if (el.getAttribute('data-c-field') === 'pts') {
+              courses[i].pts = parseFloat(el.value) || 0;
+              recalculateCgpa();
+            }
+          });
+        });
+
+        cgpaCoursesContainer.querySelectorAll('.c-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (courses.length > 1) {
+              courses.splice(Number(btn.getAttribute('data-c-del')), 1);
+              renderCgpaRows();
+            }
+          });
+        });
+        recalculateCgpa();
+      }
+
+      function recalculateCgpa() {
+        const scale = cgpaScaleSelect.value;
+        const maxScale = parseFloat(scale) || 5.0;
+        let semUnits = 0;
+        let semPoints = 0;
+        courses.forEach((c) => {
+          const u = Math.max(1, Number(c.units) || 1);
+          semUnits += u;
+          semPoints += u * Math.min(maxScale, Math.max(0, Number(c.pts) || 0));
+        });
+        const semGpa = semUnits > 0 ? semPoints / semUnits : 0;
+        const prevC = parseFloat(prevCgpaInput.value);
+        const prevU = parseFloat(prevUnitsInput.value);
+        const hasPrev = Number.isFinite(prevC) && Number.isFinite(prevU) && prevU > 0;
+        const totalUnits = semUnits + (hasPrev ? prevU : 0);
+        const cumCgpa = totalUnits > 0 ? (semPoints + (hasPrev ? Math.min(maxScale, Math.max(0, prevC)) * prevU : 0)) / totalUnits : semGpa;
+
+        document.getElementById('semesterGpaOut').textContent = semGpa.toFixed(2);
+        document.getElementById('cumulativeCgpaOut').textContent = cumCgpa.toFixed(2);
+        document.getElementById('semesterUnitsOut').textContent = `${semUnits} Units`;
+        document.getElementById('semesterPointsOut').textContent = semPoints.toFixed(2);
+        document.getElementById('totalCumulativeUnitsOut').textContent = `${totalUnits} Units`;
+        document.getElementById('cgpaClassBadge').textContent = getStandingLabel(cumCgpa, scale);
+        document.getElementById('cgpaAdviceBox').textContent = 'Focus on high-unit courses (3–4 units) early in the semester.';
+        try {
+          localStorage.setItem(CGPA_STORAGE_KEY, JSON.stringify({ scale, prevCgpa: prevCgpaInput.value, prevUnits: prevUnitsInput.value, courses }));
+        } catch (_) {}
+      }
+
+      try {
+        const sc = JSON.parse(localStorage.getItem(CGPA_STORAGE_KEY) || 'null');
+        if (sc) {
+          if (sc.scale) cgpaScaleSelect.value = sc.scale;
+          if (sc.prevCgpa !== undefined) prevCgpaInput.value = sc.prevCgpa;
+          if (sc.prevUnits !== undefined) prevUnitsInput.value = sc.prevUnits;
+          if (Array.isArray(sc.courses) && sc.courses.length) courses = sc.courses;
+        }
+      } catch (_) {}
+
+      cgpaScaleSelect.addEventListener('change', renderCgpaRows);
+      prevCgpaInput.addEventListener('input', recalculateCgpa);
+      prevUnitsInput.addEventListener('input', recalculateCgpa);
+      document.getElementById('addCourseRowBtn').addEventListener('click', () => {
+        courses.push({ code: `NEW ${100 + courses.length}`, units: 2, pts: 4.0 });
+        renderCgpaRows();
+      });
+      document.getElementById('clearCoursesBtn').addEventListener('click', () => {
+        courses = DEFAULT_COURSES.map((c) => ({ ...c }));
+        prevCgpaInput.value = '';
+        prevUnitsInput.value = '';
+        renderCgpaRows();
+      });
+      document.getElementById('shareCgpaBtn').addEventListener('click', () => {
+        shareOnWhatsApp(`My GPA is ${document.getElementById('semesterGpaOut').textContent} & CGPA is ${document.getElementById('cumulativeCgpaOut').textContent} on NaijaPulse Hub:`);
+      });
+      renderCgpaRows();
+
+      // TOOL 08: Daily Trivia Quiz
+      const QUIZ_BANK = [
+        { tag: 'Naija Facts', q: 'Which Nigerian centres are famous for ancient bronze and terracotta artistry?', options: ['Ife & Benin', 'Calabar', 'Enugu', 'Jos'], ans: 0, why: 'Ife and Benin have historic bronze and terracotta traditions.' },
+        { tag: 'Hustle Smarts', q: 'Buy at ₦4,000, sell at ₦5,200 — what is gross profit per unit?', options: ['₦800', '₦1,200', '₦1,500', '₦9,200'], ans: 1, why: '₦5,200 minus ₦4,000 equals ₦1,200 gross profit.' },
+        { tag: 'Campus', q: 'Why do 3-unit courses weigh more on GPA than 1-unit courses?', options: ['Higher credit weight in quality points', 'Graded out of 200', '1-unit never counts', 'No exams'], ans: 0, why: 'Quality points multiply course units by grade point.' }
+      ];
+      const QUIZ_STORAGE_KEY = 'naijapulse_quiz_v1';
+      let quizState = { idx: 0, score: 0, streak: 0, lastDay: '' };
+      try {
+        const pq = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || 'null');
+        if (pq) quizState = { ...quizState, ...pq };
+      } catch (_) {}
+      let answeredCurrent = false;
+
+      function saveQuizState() {
+        try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(quizState)); } catch (_) {}
+        document.getElementById('quizScoreDisplay').textContent = `Score: ${quizState.score}`;
+        document.getElementById('quizStreakDisplay').textContent = `Streak: ${quizState.streak}d`;
+        const hb = document.getElementById('heroStreakBadge');
+        if (hb) hb.textContent = `Quiz Streak: ${quizState.streak} days`;
+      }
+
+      function renderQuizQuestion() {
+        answeredCurrent = false;
+        const item = QUIZ_BANK[quizState.idx % QUIZ_BANK.length];
+        document.getElementById('quizQuestionTag').textContent = `Q${(quizState.idx % QUIZ_BANK.length) + 1}`;
+        document.getElementById('quizCategoryLabel').textContent = item.tag;
+        document.getElementById('quizQuestionText').textContent = item.q;
+        const expBox = document.getElementById('quizExplanationBox');
+        expBox.classList.add('hidden');
+        const optsEl = document.getElementById('quizOptionsContainer');
+        optsEl.innerHTML = '';
+
+        item.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-xl border border-slate-300 hover:border-brand-600 px-4 py-2.5 text-sm font-medium';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const ok = optIdx === item.ans;
+            const today = new Date().toISOString().slice(0, 10);
+            optsEl.querySelectorAll('button').forEach((b, i) => {
+              b.disabled = true;
+              if (i === item.ans) b.className = 'w-full text-left rounded-xl border-2 border-brand-600 bg-brand-50 px-4 py-2.5 text-sm font-bold text-brand-900';
+              else if (i === optIdx && !ok) b.className = 'w-full text-left rounded-xl border-2 border-rose-500 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-900';
+            });
+            expBox.classList.remove('hidden');
+            if (ok) {
+              quizState.score += 10;
+              if (quizState.lastDay !== today) { quizState.streak += 1; quizState.lastDay = today; }
+              expBox.className = 'rounded-xl p-3.5 text-sm bg-brand-50 text-brand-900 border border-brand-200';
+              expBox.textContent = `Correct (+10 pts)! ${item.why}`;
+            } else {
+              expBox.className = 'rounded-xl p-3.5 text-sm bg-amber-50 text-amber-900 border border-amber-200';
+              expBox.textContent = `Not quite. ${item.why}`;
+            }
+            saveQuizState();
+          });
+          optsEl.appendChild(btn);
+        });
+        saveQuizState();
+      }
+
+      document.getElementById('nextQuizBtn').addEventListener('click', () => { quizState.idx = (quizState.idx + 1) % QUIZ_BANK.length; renderQuizQuestion(); });
+      document.getElementById('practiceBankBtn').addEventListener('click', () => { quizState.idx = Math.floor(Math.random() * QUIZ_BANK.length); renderQuizQuestion(); });
+      document.getElementById('shareQuizResultBtn').addEventListener('click', () => shareOnWhatsApp(`My NaijaPulse Quiz score is ${quizState.score} pts (${quizState.streak}d streak) — beat me:`));
+      renderQuizQuestion();
+
+      // TOOL 09: Focus Timer + Tasks
+      const FOCUS_STORAGE_KEY = 'naijapulse_focus_v1';
+      let selectedMinutes = 25;
+      let secondsLeft = 25 * 60;
+      let timerInterval = null;
+      let completedSessions = 0;
+      let focusTasks = [
+        { text: 'Revise 15 past questions', done: false },
+        { text: 'Reply pending orders', done: false }
+      ];
+      try {
+        const sf = JSON.parse(localStorage.getItem(FOCUS_STORAGE_KEY) || 'null');
+        if (sf) {
+          if (typeof sf.sessions === 'number') completedSessions = sf.sessions;
+          if (Array.isArray(sf.tasks)) focusTasks = sf.tasks;
+        }
+      } catch (_) {}
+
+      function saveFocusState() {
+        try { localStorage.setItem(FOCUS_STORAGE_KEY, JSON.stringify({ sessions: completedSessions, tasks: focusTasks })); } catch (_) {}
+        document.getElementById('completedSessionsOut').textContent = String(completedSessions);
+      }
+
+      function renderTimerDisplay() {
+        const m = Math.floor(secondsLeft / 60);
+        const s = secondsLeft % 60;
+        document.getElementById('timerCountdownDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function stopTimer() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        document.getElementById('toggleTimerBtn').textContent = 'Start';
+      }
+
+      document.getElementById('toggleTimerBtn').addEventListener('click', function () {
+        if (timerInterval) { stopTimer(); return; }
+        this.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            secondsLeft = 0;
+            renderTimerDisplay();
+            stopTimer();
+            if (selectedMinutes >= 20) { completedSessions += 1; saveFocusState(); }
+            showToast('Focus session done!');
+            secondsLeft = selectedMinutes * 60;
+            renderTimerDisplay();
+            return;
+          }
+          renderTimerDisplay();
+        }, 1000);
+      });
+
+      document.getElementById('resetTimerBtn').addEventListener('click', () => {
+        stopTimer();
+        secondsLeft = selectedMinutes * 60;
+        renderTimerDisplay();
+      });
+
+      document.querySelectorAll('.timer-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          selectedMinutes = parseInt(btn.getAttribute('data-timer-mins') || '25', 10);
+          secondsLeft = selectedMinutes * 60;
+          document.getElementById('timerModeLabel').textContent = selectedMinutes === 5 ? 'Short Break' : 'Focus Session';
+          renderTimerDisplay();
+        });
+      });
+
+      function renderFocusTasks() {
+        const list = document.getElementById('focusTaskList');
+        list.innerHTML = '';
+        focusTasks.forEach((t, idx) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 rounded-xl bg-white border border-slate-200 px-3 py-2 text-sm';
+          li.innerHTML = `<label class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} data-t-idx="${idx}" class="t-check accent-brand-700" /><span class="${t.done ? 'line-through text-slate-400' : ''} truncate">${t.text.replace(/</g, '&lt;')}</span></label><button type="button" data-t-del="${idx}" class="t-del text-xs text-slate-400 hover:text-rose-600 px-2">✕</button>`;
+          list.appendChild(li);
+        });
+        list.querySelectorAll('.t-check').forEach((c) => c.addEventListener('change', () => { focusTasks[Number(c.getAttribute('data-t-idx'))].done = c.checked; saveFocusState(); renderFocusTasks(); }));
+        list.querySelectorAll('.t-del').forEach((b) => b.addEventListener('click', () => { focusTasks.splice(Number(b.getAttribute('data-t-del')), 1); saveFocusState(); renderFocusTasks(); }));
+      }
+
+      document.getElementById('focusTaskForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('focusTaskInput');
+        const val = (inp.value || '').trim();
+        if (!val) return;
+        focusTasks.unshift({ text: val, done: false });
+        inp.value = '';
+        saveFocusState();
+        renderFocusTasks();
+      });
+      saveFocusState();
+      renderTimerDisplay();
+      renderFocusTasks();
+
+      // TOOL 10: Data Planner
+      const dataHorizonSelect = document.getElementById('dataHorizonSelect');
+      const dataBudgetNairaInput = document.getElementById('dataBudgetNairaInput');
+      const bundleCostPerGbInput = document.getElementById('bundleCostPerGbInput');
+      const dailyVideoMinsInput = document.getElementById('dailyVideoMinsInput');
+      const dailyClassMinsInput = document.getElementById('dailyClassMinsInput');
+      const dailyBrowseMinsInput = document.getElementById('dailyBrowseMinsInput');
+      const weeklyDownloadMbInput = document.getElementById('weeklyDownloadMbInput');
+      const remainingBundleGbInput = document.getElementById('remainingBundleGbInput');
+      const daysRemainingInCycleInput = document.getElementById('daysRemainingInCycleInput');
+      const DATA_PLANNER_KEY = 'naijapulse_data_planner_v1';
+
+      function updateDataPlanner() {
+        const days = Math.max(1, parseInt(dataHorizonSelect.value, 10) || 30);
+        const budget = Math.max(0, parseFloat(dataBudgetNairaInput.value) || 0);
+        const costGb = Math.max(50, parseFloat(bundleCostPerGbInput.value) || 450);
+        const mbDay = (Math.max(0, parseFloat(dailyVideoMinsInput.value) || 0) * 8) +
+                      (Math.max(0, parseFloat(dailyClassMinsInput.value) || 0) * 3.5) +
+                      (Math.max(0, parseFloat(dailyBrowseMinsInput.value) || 0) * 1.5) +
+                      (Math.max(0, parseFloat(weeklyDownloadMbInput.value) || 0) / 7);
+        const totalGb = (mbDay * days) / 1024;
+        const estCost = totalGb * costGb;
+        const remGb = Math.max(0, parseFloat(remainingBundleGbInput.value) || 0);
+        const daysLeft = Math.max(1, parseInt(daysRemainingInCycleInput.value, 10) || 20);
+        const delta = estCost - budget;
+
+        document.getElementById('estDataNeededGbOut').textContent = `${totalGb.toFixed(1)} GB`;
+        document.getElementById('estDataCostNairaOut').textContent = formatNaira(estCost);
+        document.getElementById('dataDaysLeftLabel').textContent = `${daysLeft} days left in cycle`;
+        document.getElementById('safeDailyGbOut').textContent = `${(remGb / daysLeft).toFixed(2)} GB / day`;
+        document.getElementById('projectedRemainingUsageOut').textContent = `${((mbDay * daysLeft) / 1024).toFixed(1)} GB`;
+        document.getElementById('recommendedBundleTierOut').textContent = totalGb <= 5 ? '5 GB Tier' : `${Math.ceil(totalGb / 5) * 5} GB+ Tier`;
+
+        const badge = document.getElementById('dataBudgetFitBadge');
+        const deltaOut = document.getElementById('dataBudgetDeltaOut');
+        if (delta <= 0) {
+          badge.textContent = 'Within Budget';
+          badge.className = 'rounded-full bg-brand-800 text-brand-200 text-xs font-bold px-3 py-1';
+          deltaOut.textContent = `${formatNaira(delta)} saved`;
+          deltaOut.className = 'font-bold text-emerald-300';
+        } else {
+          badge.textContent = 'Over Budget';
+          badge.className = 'rounded-full bg-amber-900 text-amber-200 text-xs font-bold px-3 py-1';
+          deltaOut.textContent = `+${formatNaira(delta)}`;
+          deltaOut.className = 'font-bold text-amber-300';
+        }
+        document.getElementById('dataTipBox').textContent = `Estimated daily usage is ${(mbDay / 1024).toFixed(2)} GB/day.`;
+        try {
+          localStorage.setItem(DATA_PLANNER_KEY, JSON.stringify({
+            horizon: dataHorizonSelect.value, budget: dataBudgetNairaInput.value, costPerGb: bundleCostPerGbInput.value,
+            video: dailyVideoMinsInput.value, clazz: dailyClassMinsInput.value, browse: dailyBrowseMinsInput.value,
+            dlWeek: weeklyDownloadMbInput.value, remGb: remainingBundleGbInput.value, daysLeft: daysRemainingInCycleInput.value
+          }));
+        } catch (_) {}
+      }
+
+      try {
+        const dp = JSON.parse(localStorage.getItem(DATA_PLANNER_KEY) || 'null');
+        if (dp) {
+          if (dp.horizon) dataHorizonSelect.value = dp.horizon;
+          if (dp.budget !== undefined) dataBudgetNairaInput.value = dp.budget;
+          if (dp.costPerGb !== undefined) bundleCostPerGbInput.value = dp.costPerGb;
+          if (dp.video !== undefined) dailyVideoMinsInput.value = dp.video;
+          if (dp.clazz !== undefined) dailyClassMinsInput.value = dp.clazz;
+          if (dp.browse !== undefined) dailyBrowseMinsInput.value = dp.browse;
+          if (dp.dlWeek !== undefined) weeklyDownloadMbInput.value = dp.dlWeek;
+          if (dp.remGb !== undefined) remainingBundleGbInput.value = dp.remGb;
+          if (dp.daysLeft !== undefined) daysRemainingInCycleInput.value = dp.daysLeft;
+        }
+      } catch (_) {}
+
+      [dataHorizonSelect, dataBudgetNairaInput, bundleCostPerGbInput, dailyVideoMinsInput, dailyClassMinsInput, dailyBrowseMinsInput, weeklyDownloadMbInput, remainingBundleGbInput, daysRemainingInCycleInput].forEach((el) => el.addEventListener('input', updateDataPlanner));
+      document.getElementById('shareDataPlanBtn').addEventListener('click', () => shareOnWhatsApp(`My Data Plan: ${document.getElementById('estDataNeededGbOut').textContent} (${document.getElementById('estDataCostNairaOut').textContent}) on NaijaPulse Hub:`));
+      updateDataPlanner();
+
+      // TOOL 11: Exam Countdown
+      const examNameInput = document.getElementById('examNameInput');
+      const examDateInput = document.getElementById('examDateInput');
+      const totalTopicsInput = document.getElementById('totalTopicsInput');
+      const completedTopicsInput = document.getElementById('completedTopicsInput');
+      const EXAM_STORAGE_KEY = 'naijapulse_exam_v1';
+
+      function getDefaultExamDate() {
+        const d = new Date();
+        d.setDate(d.getDate() + 30);
+        return d.toISOString().slice(0, 10);
+      }
+      examDateInput.value = getDefaultExamDate();
+
+      function updateExamTracker() {
+        const title = (examNameInput.value || 'Exam').trim();
+        const total = Math.max(1, parseInt(totalTopicsInput.value, 10) || 1);
+        const done = Math.max(0, Math.min(total, parseInt(completedTopicsInput.value, 10) || 0));
+        completedTopicsInput.value = String(done);
+
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const target = examDateInput.value ? new Date(examDateInput.value + 'T00:00:00') : new Date(today.getTime() + 30 * 86400000);
+        const daysLeft = Math.max(0, Math.ceil((target.getTime() - today.getTime()) / 86400000));
+        const rem = Math.max(0, total - done);
+        const pct = Math.round((done / total) * 100);
+        const daily = daysLeft > 0 ? rem / daysLeft : rem;
+
+        document.getElementById('examCardTitleOut').textContent = title;
+        document.getElementById('examDaysLeftOut').textContent = String(daysLeft);
+        document.getElementById('examCompletionPctOut').textContent = `${pct}% (${done} of ${total} topics)`;
+        document.getElementById('examProgressBar').style.width = `${pct}%`;
+        document.getElementById('examRemainingTopicsOut').textContent = `${rem} topics`;
+        document.getElementById('examDailyTargetOut').textContent = daily >= 10 ? String(Math.round(daily)) : daily.toFixed(1);
+        document.getElementById('examWeeklyTargetOut').textContent = `${(daily * 7).toFixed(1)} topics / week`;
+        document.getElementById('examCoachNoteBox').textContent = 'Pair daily syllabus topics with short focus blocks.';
+        try { localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify({ name: examNameInput.value, date: examDateInput.value, total: totalTopicsInput.value, done: completedTopicsInput.value })); } catch (_) {}
+      }
+
+      try {
+        const se = JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || 'null');
+        if (se) {
+          if (se.name !== undefined) examNameInput.value = se.name;
+          if (se.date) examDateInput.value = se.date;
+          if (se.total !== undefined) totalTopicsInput.value = se.total;
+          if (se.done !== undefined) completedTopicsInput.value = se.done;
+        }
+      } catch (_) {}
+
+      [examNameInput, examDateInput, totalTopicsInput, completedTopicsInput].forEach((el) => el.addEventListener('input', updateExamTracker));
+      document.getElementById('incrementTopicBtn').addEventListener('click', () => {
+        const total = Math.max(1, parseInt(totalTopicsInput.value, 10) || 1);
+        const cur = Math.max(0, parseInt(completedTopicsInput.value, 10) || 0);
+        if (cur < total) { completedTopicsInput.value = String(cur + 1); updateExamTracker(); showToast('+1 topic completed!'); }
+      });
+      document.getElementById('resetExamSampleBtn').addEventListener('click', () => { examDateInput.value = getDefaultExamDate(); updateExamTracker(); });
+      document.getElementById('shareExamPlanBtn').addEventListener('click', () => shareOnWhatsApp(`${document.getElementById('examCardTitleOut').textContent}: ${document.getElementById('examDaysLeftOut').textContent} days left, target ${document.getElementById('examDailyTargetOut').textContent} topics/day:`));
+      updateExamTracker();
+
+      // TOOL 12: Word / Logic Blitz
+      const BLITZ_ITEMS = [
+        { type: 'Word Scramble', prompt: 'A G O L S', hint: 'Nigeria’s busy coastal commercial & hustle hub.', answers: ['LAGOS'] },
+        { type: 'Word Scramble', prompt: 'J O L L O F', hint: 'Classic smoky party rice.', answers: ['JOLLOF'] },
+        { type: 'Word Scramble', prompt: 'H U S T L E', hint: 'Grinding smartly for extra Naira or skills.', answers: ['HUSTLE'] },
+        { type: 'Logic Riddle', prompt: 'I come in 1GB, 5GB, or 30GB and vanish fast on auto-play video.', hint: 'Mobile internet bundle', answers: ['DATA', 'MOBILE DATA', 'DATA BUNDLE'] },
+        { type: 'Word Scramble', prompt: 'A B U J A', hint: 'Nigeria’s Federal Capital Territory.', answers: ['ABUJA'] }
+      ];
+      const BLITZ_STORAGE_KEY = 'naijapulse_blitz_v1';
+      let blitzBest = 0;
+      try { const sb = JSON.parse(localStorage.getItem(BLITZ_STORAGE_KEY) || 'null'); if (sb && typeof sb.best === 'number') blitzBest = sb.best; } catch (_) {}
+      let blitzIdx = 0, blitzScore = 0, blitzTimeLeft = 60, blitzTimer = null, blitzRunning = false;
+
+      function renderBlitzCard() {
+        const cur = BLITZ_ITEMS[blitzIdx % BLITZ_ITEMS.length];
+        document.getElementById('blitzModeBadge').textContent = cur.type;
+        document.getElementById('blitzPromptText').textContent = cur.prompt;
+        document.getElementById('blitzHintText').textContent = `Hint: ${cur.hint}`;
+        document.getElementById('blitzScoreOut').textContent = `Points: ${blitzScore}`;
+        document.getElementById('blitzBestOut').textContent = `Best: ${blitzBest}`;
+        document.getElementById('blitzClockBadge').textContent = `${blitzTimeLeft}s`;
+      }
+
+      function startBlitzIfNeeded() {
+        if (blitzRunning || blitzTimeLeft <= 0) return;
+        blitzRunning = true;
+        blitzTimer = setInterval(() => {
+          blitzTimeLeft -= 1;
+          document.getElementById('blitzClockBadge').textContent = `${blitzTimeLeft}s`;
+          if (blitzTimeLeft <= 0) {
+            blitzTimeLeft = 0;
+            clearInterval(blitzTimer); blitzTimer = null; blitzRunning = false;
+            document.getElementById('blitzFeedbackMsg').textContent = `Time up! Final score: ${blitzScore} pts.`;
+          }
+        }, 1000);
+      }
+
+      const blitzInput = document.getElementById('blitzAnswerInput');
+      blitzInput.addEventListener('input', startBlitzIfNeeded);
+      document.getElementById('blitzAnswerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (blitzTimeLeft <= 0) return;
+        startBlitzIfNeeded();
+        const guess = (blitzInput.value || '').trim().toUpperCase();
+        if (!guess) return;
+        const cur = BLITZ_ITEMS[blitzIdx % BLITZ_ITEMS.length];
+        if (cur.answers.includes(guess)) {
+          blitzScore += 15;
+          if (blitzScore > blitzBest) { blitzBest = blitzScore; try { localStorage.setItem(BLITZ_STORAGE_KEY, JSON.stringify({ best: blitzBest })); } catch (_) {} }
+          document.getElementById('blitzFeedbackMsg').textContent = `Correct! +15 pts (${cur.answers[0]})`;
+          blitzInput.value = '';
+          blitzIdx = (blitzIdx + 1) % BLITZ_ITEMS.length;
+          renderBlitzCard();
+        } else {
+          document.getElementById('blitzFeedbackMsg').textContent = `Try again or tap Skip.`;
+        }
+      });
+      document.getElementById('blitzSkipBtn').addEventListener('click', () => {
+        if (blitzTimeLeft <= 0) return;
+        const cur = BLITZ_ITEMS[blitzIdx % BLITZ_ITEMS.length];
+        document.getElementById('blitzFeedbackMsg').textContent = `Answer was ${cur.answers[0]}.`;
+        blitzInput.value = '';
+        blitzIdx = (blitzIdx + 1) % BLITZ_ITEMS.length;
+        renderBlitzCard();
+      });
+      document.getElementById('blitzRestartBtn').addEventListener('click', () => {
+        if (blitzTimer) { clearInterval(blitzTimer); blitzTimer = null; }
+        blitzRunning = false; blitzTimeLeft = 60; blitzScore = 0; blitzIdx = (blitzIdx + 1) % BLITZ_ITEMS.length;
+        blitzInput.value = '';
+        document.getElementById('blitzFeedbackMsg').textContent = 'Type an answer to start the 60s timer!';
+        renderBlitzCard();
+      });
+      document.getElementById('shareBlitzScoreBtn').addEventListener('click', () => shareOnWhatsApp(`My best score on NaijaPulse Blitz is ${blitzBest} pts — beat me:`));
+      renderBlitzCard();
+
+      // Backup & Restore
+      document.getElementById('exportWorkspaceBtn').addEventListener('click', () => {
+        const payload = {
+          app: 'NaijaPulse Hub',
+          exportedAt: new Date().toISOString(),
+          budget: JSON.parse(localStorage.getItem(BUDGET_STORAGE_KEY) || 'null'),
+          cgpa: JSON.parse(localStorage.getItem(CGPA_STORAGE_KEY) || 'null'),
+          quiz: JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || 'null'),
+          focus: JSON.parse(localStorage.getItem(FOCUS_STORAGE_KEY) || 'null'),
+          dataPlanner: JSON.parse(localStorage.getItem(DATA_PLANNER_KEY) || 'null'),
+          exam: JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || 'null'),
+          blitz: JSON.parse(localStorage.getItem(BLITZ_STORAGE_KEY) || 'null')
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'naijapulse-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded!');
+      });
+
+      document.getElementById('importWorkspaceInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            if (data.budget) localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(data.budget));
+            if (data.cgpa) localStorage.setItem(CGPA_STORAGE_KEY, JSON.stringify(data.cgpa));
+            if (data.quiz) localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(data.quiz));
+            if (data.focus) localStorage.setItem(FOCUS_STORAGE_KEY, JSON.stringify(data.focus));
+            if (data.dataPlanner) localStorage.setItem(DATA_PLANNER_KEY, JSON.stringify(data.dataPlanner));
+            if (data.exam) localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(data.exam));
+            if (data.blitz) localStorage.setItem(BLITZ_STORAGE_KEY, JSON.stringify(data.blitz));
+            showToast('Backup restored! Reloading...');
+            setTimeout(() => window.location.reload(), 500);
+          } catch (_) {
+            showToast('Invalid backup file.');
+          }
+        };
+        reader.readAsText(file);
+      });
+    })();
+  </script>
+</body>
+</html>
